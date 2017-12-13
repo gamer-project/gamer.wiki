@@ -1,0 +1,97 @@
+## Format
+
+All compile-time simulation options in the `Makefile` are in
+the following two formats:
+
+    SIMU_OPTION += -DOPTION1
+    SIMU_OPTION += -DOPTION2=OPTION2_ADOPTED
+
+which will enable `OPTION1` and assign `OPTION2_ADOPTED` to
+`OPTION2`. For example, to (i) enable gravity and (ii) adopt the
+CTU fluid scheme, set
+
+    SIMU_OPTION += -DGRAVITY
+    SIMU_OPTION += -DFLU_SCHEME=CTU
+
+To disable an option, just comment it out with `#`. For example,
+to disable gravity, use
+
+    #SIMU_OPTION += -DGRAVITY
+
+The option values (if any) must be set explicitly since there
+are no default values. For example, `SIMU_OPTION += -DFLU_SCHEME`
+without assigning any value to the option `FLU_SCHEME`is invalid.
+
+## Option List
+
+All compile-time simulation options are listed below. Some
+combinations are mandatory (e.g., `RSOLVER` must be set when
+`FLU_SCHEME=CTU`), while some combinations are prohibited
+(e.g., currently `PARTICLE` is not supported when `GRAVITY` is
+disabled). See the "Restriction" of each option carefully.
+
+### Physical Modules
+| Option | Accepted Value | Description | Restriction |
+|:---:|:---:|---|---|
+| MODEL  | HYDRO<br>MHD<br>ELBDM | Physical models, where ELBDM is for &psi;DM | Must be set in any cases; MHD and ELBDM are not released yet |
+| GRAVITY | | Enable [[gravity\|Gravity]] | May need to set [[FFTW_PATH\|Installation: External Libraries]] |
+| PARTICLE | | Enable [[particles\|Particles]] | Must enable GRAVITY |
+| SUPPORT_GRACKLE | | Enable [[GRACKLE\|Chemistry and Radiation]] | May need to set [[GRACKLE_PATH\|Installation: External Libraries]] |
+
+### Hydro Options
+-- see [[Hydro/MHD]] for the related runtime parameters and other settings
+
+| Option | Accepted Value | Description | Restriction |
+|:---:|:---:|---|---|
+| FLU_SCHEME | RTVD<br>MHM<br>MHM_RP<br>CTU | Hydro schemes. RTVD: relaxing TVD; MHM: MUSCL-Hancock; MHM_RP: VL scheme; CTU: corner transport upwind | Must be set when MODEL=HYDRO |
+| LR_SCHEME | PLM<br>PPM | Spatial reconstruction. PLM: piecewise linear; PPM: piecewise parabolic | Useless for FLU_SCHEME=RTVD |
+| RSOLVER | EXACT<br>ROE<br>HLLE<br>HLLC | Riemann solvers | Useless for FLU_SCHEME=RTVD; Exact solver is experimental |
+| DUAL_ENERGY | DE_ENPY | Enable dual energy formalism | Not supported for FLU_SCHEME=RTVD |
+| NCOMP_PASSIVE_MAKEFILE | &#8805; 0 | Number of user-defined passive scalars | Set to 0 when no passive scalars are required; not supported for FLU_SCHEME=RTVD |
+
+### Gravity Options
+-- see [[Gravity]] for the related runtime parameters and other settings
+
+| Option | Accepted Value | Description | Restriction |
+|:---:|:---:|---|---|
+| POT_SCHEME | SOR<br>MG | Poisson solver. SOR: successive-overrelaxation (recommended); MG: multigrid | Must be set when GRAVITY is enabled |
+| STORE_POT_GHOST | | Store the ghost-zone potential (recommended when PARTICLE is enabled) | Must be enabled when both STAR_FORMATION and STORE_PAR_ACC are adopted |
+| UNSPLIT_GRAVITY | | Use operator-unsplit method to couple gravity to the adopted physical model (recommended) | Not supported for MODEL=ELBDM |
+| COMOVING | | Cosmological simulations | Not supported when PARTICLE is enabled |
+
+### Particle Options
+-- see [[Particles]] for the related runtime parameters and other settings
+
+| Option | Accepted Value | Description | Restriction |
+|:---:|:---:|---|---|
+| STORE_PAR_ACC | | Store particle acceleration (recommended) | |
+| STAR_FORMATION | | Enable star formation | Must enable STORE_POT_GHOST when using STORE_PAR_ACC |
+| PAR_NPASSIVE_MAKEFILE | &#8805; 0 | Number of user-defined particle attributes | Set to 0 when no additional attributes are required |
+
+### Miscellaneous Options
+-- AMR, GPU, parallelization, optimizations, ...
+
+| Option | Accepted Value | Description | Restriction |
+|:---:|:---:|---|---|
+| NLEVEL | &#8805; 1 | Maximum number of AMR levels including the root level. Do not confuse with the "MAX_LEVEL" runtime parameter described in [[General Parameters]]. | |
+| MAX_PATCH | &#8805; 8 | Maximum number of patches that can be allocated on each AMR level (recommended value: 1000000 or even larger since it is not memory-consuming) | |
+| GPU | | Enable GPU acceleration | Must specify GPU_ARCH as well; may need to set [[CUDA_PATH\|Installation: External Libraries]] |
+| GPU_ARCH | FERMI<br>KEPLER<br>MAXWELL<br>PASCAL | GPU architecture (see [CUDA GPU list](https://developer.nvidia.com/cuda-gpus) and [CUDA compute capability](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability)) | Must enable GPU; the Volta architecture is not supported yet |
+| GAMER_DEBUG | | Run GAMER in a debug mode | |
+| BITWISE_REPRODUCIBILITY | | Enable [[bitwise reproducibility\|Bitwise Reproducibility]]. It may deteriorate performance, especially for the runs with a large number of particles. | |
+| TIMING | | Measure the wall time of various GAMER routines (recommended) |
+| TIMING_SOLVER | | Measure the wall time of individual GPU solvers. It will disable the CPU/GPU overlapping and thus deteriorate performance notably. | Must enable TIMING |
+| FLOAT8 | | Enable double precision floating-point accuracy. Note that it will have a serious impact on performance. | |
+| SERIAL | | Run GAMER in a serial mode (i.e., no MPI at all) | Must disable LOAD_BALANCE |
+| LOAD_BALANCE | HILBERT | Enable load balancing using a space-filling curve (see [[MPI/OpenMP]]) | Must disable SERIAL; may need to set [[MPI_PATH\|Installation: External Libraries]] |
+| OPENMP | | Enable OpenMP (see [[MPI/OpenMP]]) | Must set the compilation flag [[OPENMPFLAG\|Installation: Compiler and Flags]] |
+| SUPPORT_HDF5 | | Enable HDF5 output (see [[Output]]) | May need to set [[HDF5_PATH\|Installation: External Libraries]] |
+| SUPPORT_GSL | | Enable GNU scientific library | May need to set [[GSL_PATH\|Installation: External Libraries]] |
+| SUPPORT_LIBYT | | Enable inline analysis with [libyt](https://bitbucket.org/data-exp-lab/libyt) | Experimental |
+
+<br>
+
+## Links
+* [[Makefile configuration -- Compiler and Flags | Installation: Compiler and Flags]]
+* [[Makefile configuration -- External Libraries | Installation: External Libraries]]
+* [[Back to the main page of Installation | Installation]]
