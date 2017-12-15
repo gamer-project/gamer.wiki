@@ -1,5 +1,11 @@
 TBF.
 
+<a name="POT_GPU_NPGROUP"></a>
+* #### `POT_GPU_NPGROUP` &ensp; () &ensp; []
+    * **Description:**
+    * **Restriction:**
+
+
 <!---
 How to set the number of threads
 1) OMP_NUM_THREADS environment variable
