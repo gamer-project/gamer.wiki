@@ -10,4 +10,6 @@ Grackle must be compiled with OpenMP as well
 See optimization
 
 Validate different threads are bound to different CPU cores
+
+GPU parameters: NSTREAM, FLU_GPU_NPGROUP, POT_GPU_NPGROUP
 --->
