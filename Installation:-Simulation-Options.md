@@ -31,7 +31,7 @@ combinations are mandatory (e.g., `RSOLVER` must be set when
 disabled). See the "Restriction" of each option carefully.
 
 ### Physical Modules
-| Option | Accepted Value | Description | Restriction |
+| Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
 | MODEL  | HYDRO<br>MHD<br>ELBDM | Physical models, where ELBDM is for &psi;DM | Must be set in any cases; MHD and ELBDM are not released yet |
 | GRAVITY | | Enable [[gravity\|Gravity]] | May need to set [[FFTW_PATH\|Installation: External Libraries]] |
@@ -41,7 +41,7 @@ disabled). See the "Restriction" of each option carefully.
 ### Hydro Options
 -- see [[Hydro/MHD]] for the related runtime parameters and other settings
 
-| Option | Accepted Value | Description | Restriction |
+| Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
 | FLU_SCHEME | RTVD<br>MHM<br>MHM_RP<br>CTU | Hydro schemes. RTVD: relaxing TVD; MHM: MUSCL-Hancock; MHM_RP: VL scheme; CTU: corner transport upwind | Must be set when MODEL=HYDRO |
 | LR_SCHEME | PLM<br>PPM | Spatial reconstruction. PLM: piecewise linear; PPM: piecewise parabolic | Useless for FLU_SCHEME=RTVD |
@@ -52,7 +52,7 @@ disabled). See the "Restriction" of each option carefully.
 ### Gravity Options
 -- see [[Gravity]] for the related runtime parameters and other settings
 
-| Option | Accepted Value | Description | Restriction |
+| Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
 | POT_SCHEME | SOR<br>MG | Poisson solver. SOR: successive-overrelaxation (recommended); MG: multigrid | Must be set when GRAVITY is enabled |
 | STORE_POT_GHOST | | Store the ghost-zone potential (recommended when PARTICLE is enabled) | Must be enabled when both STAR_FORMATION and STORE_PAR_ACC are adopted |
@@ -62,7 +62,7 @@ disabled). See the "Restriction" of each option carefully.
 ### Particle Options
 -- see [[Particles]] for the related runtime parameters and other settings
 
-| Option | Accepted Value | Description | Restriction |
+| Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
 | STORE_PAR_ACC | | Store particle acceleration (recommended) | |
 | STAR_FORMATION | | Enable star formation | Must enable STORE_POT_GHOST when using STORE_PAR_ACC |
@@ -71,7 +71,7 @@ disabled). See the "Restriction" of each option carefully.
 ### Miscellaneous Options
 -- AMR, GPU, parallelization, optimizations, ...
 
-| Option | Accepted Value | Description | Restriction |
+| Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
 | NLEVEL | &#8805; 1 | Maximum number of AMR levels including the root level. Do not confuse with the "MAX_LEVEL" runtime parameter described in [[General Parameters]]. | |
 | MAX_PATCH | &#8805; 8 | Maximum number of patches that can be allocated on each AMR level (recommended value: 1000000 or even larger since it is not memory-consuming) | |
