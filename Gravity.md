@@ -24,7 +24,7 @@ Related parameters described in this page:
 [OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT)
 
 Related parameters described in other pages:
-[[POT_GPU_NPGROUP | Hybrid-MPI-OpenMP-GPU#POT_GPU_NPGROUP]] &nbsp;
+[[POT_GPU_NPGROUP | GPU#POT_GPU_NPGROUP]] &nbsp;
 
 Parameters below are shown in the format: **`Name` (Valid Values) [Default Value]**. See also [[Runtime Parameters]] for the input file format and other details.
 
