@@ -32,11 +32,17 @@ Mean molecular weight. It is currently only used for post-processing
 gas temperature).
     * **Restriction:**
 
+<a name="OPT__LR_LIMITER"></a>
+* #### `OPT__LR_LIMITER` &ensp; (0=none, 1=van Leer, 2=generalized minmod, 3=van Albada, 4=van Leer+generalized minmod) &ensp; [4]
+    * **Description:**
+Slope limiter for data reconstruction.
+    * **Restriction:** Applicable only for `FLU_SCHEME=MHM/MHM_RP/CTU`.
+
 <a name="MINMOD_COEFF"></a>
 * #### `MINMOD_COEFF` &ensp; (1.0 &#8804; input &#8804; 2.0) &ensp; [1.5]
     * **Description:**
-Coefficient of the generalized MinMod limiter (`OPT__LR_LIMITER=2/4`)
-for data reconstruction.
+Coefficient of the generalized minmod limiter for data reconstruction
+(`OPT__LR_LIMITER=2/4`).
 Smaller values lead to more diffusive but also more stable
 solutions.
     * **Restriction:**
