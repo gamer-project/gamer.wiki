@@ -14,7 +14,7 @@
   * [[From Simulation Snapshots]]
 * [[Runtime Parameters]]
 * [[Hybrid MPI-OpenMP-GPU]]
-* [[Hydro/MHD]]
+* [[Hydro]]
 * [[Gravity]]
 * [[Particles]]
 * [[Chemistry and Radiation]]
