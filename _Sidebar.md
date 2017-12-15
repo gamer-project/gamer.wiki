@@ -13,13 +13,14 @@
   * [[From IC Files]]
   * [[From Simulation Snapshots]]
 * [[Runtime Parameters]]
-* [[Hybrid MPI-OpenMP-GPU]]
+* [[Hybrid MPI and OpenMP]]
+* [[GPU]]
 * [[Hydro]]
 * [[Gravity]]
 * [[Particles]]
 * [[Chemistry and Radiation]]
 * [[Star Formation]]
-* [[Time-steps]]
+* [[Timestep]]
 * [[Refinement]]
 * [[Interpolation Schemes]]
 * [[Output]]
@@ -29,9 +30,9 @@
 
 **Advanced Topics**
 * [[Performance Optimizations]]
-  * [[GPU Optimization]]
-  * [[Hybrid MPI-OpenMP Optimization]]
-  * [[Load Balancing Optimization]]
+  * [[GPU]]
+  * [[Hybrid MPI and OpenMP]]
+  * [[Load Balancing]]
 * [[Bitwise Reproducibility]]
 
 **Developer Guide**
