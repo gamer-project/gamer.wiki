@@ -30,9 +30,6 @@
 
 **Advanced Topics**
 * [[Performance Optimizations]]
-  * [[GPU]]
-  * [[Hybrid MPI and OpenMP]]
-  * [[Load Balancing]]
 * [[Bitwise Reproducibility]]
 
 **Developer Guide**
