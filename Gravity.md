@@ -8,21 +8,25 @@ See [[Installation: Gravity Options | Installation: Simulation-Options#gravity-o
 
 ## Runtime Parameters
 
-Related parameters:
-[`OPT__BC_POT`](#OPT__BC_POT),
-[`GFUNC_COEFF0`](#GFUNC_COEFF0),
-[`NEWTON_G`](#NEWTON_G),
-[`SOR_OMEGA`](#SOR_OMEGA),
-[`SOR_MAX_ITER`](#SOR_MAX_ITER),
-[`SOR_MIN_ITER`](#SOR_MIN_ITER),
-[`MG_MAX_ITER`](#MG_MAX_ITER),
-[`MG_NPRE_SMOOTH`](#MG_NPRE_SMOOTH),
-[`MG_NPOST_SMOOTH`](#MG_NPOST_SMOOTH),
-[`MG_TOLERATED_ERROR`](#MG_TOLERATED_ERROR),
-[`OPT__GRA_P5_GRADIENT`](#OPT__GRA_P5_GRADIENT),
+Related parameters described in this page:
+[OPT__BC_POT](#OPT__BC_POT), &nbsp;
+[GFUNC_COEFF0](#GFUNC_COEFF0), &nbsp;
+[NEWTON_G](#NEWTON_G), &nbsp;
+[SOR_OMEGA](#SOR_OMEGA), &nbsp;
+[SOR_MAX_ITER](#SOR_MAX_ITER), &nbsp;
+[SOR_MIN_ITER](#SOR_MIN_ITER), &nbsp;
+[MG_MAX_ITER](#MG_MAX_ITER), &nbsp;
+[MG_NPRE_SMOOTH](#MG_NPRE_SMOOTH), &nbsp;
+[MG_NPOST_SMOOTH](#MG_NPOST_SMOOTH), &nbsp;
+[MG_TOLERATED_ERROR](#MG_TOLERATED_ERROR), &nbsp;
+[OPT__GRA_P5_GRADIENT](#OPT__GRA_P5_GRADIENT), &nbsp;
+[OPT__GRAVITY_TYPE](#OPT__GRAVITY_TYPE), &nbsp;
+[OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT)
 
+Related parameters described in other pages:
+[[POT_GPU_NPGROUP | Hybrid-MPI-OpenMP-GPU#POT_GPU_NPGROUP]] &nbsp;
 
-Parameters below are shown in the format: **`name` (valid values) [default value]**. See also [[Runtime Parameters]] for the input file format and other details.
+Parameters below are shown in the format: **`Name` (Valid Values) [Default Value]**. See also [[Runtime Parameters]] for the input file format and other details.
 
  <a name="OPT__BC_POT"></a>
 * #### `OPT__BC_POT` &ensp; (1=periodic, 2=isolated) &ensp; [none]
@@ -108,7 +112,7 @@ gravitational acceleration from potential.
 *This functionality is only experimental.*
     * **Restriction:**
 Must manually set `#define GRA_GHOST_SIZE 2` (and `#define USG_GHOST_SIZE 2`
-as well when adopting the compilatin option `UNSPLIT_GRAVITY`) in the
+as well when adopting the compilation option `UNSPLIT_GRAVITY`) in the
 header file `Macro.h`. Unsupported for particle update.
 
 <a name="OPT__GRAVITY_TYPE"></a>
@@ -116,15 +120,26 @@ header file `Macro.h`. Unsupported for particle update.
     * **Description:**
 Gravity source. See
 [External Acceleration/Potential](#external-accelerationpotential)
-for how to setup an external acceleration field.
+for how to specify external acceleration.
     * **Restriction:**
+External acceleration (`OPT__GRAVITY_TYPE=2/3`) is only supported
+for hydro and MHD (`MODEL=HYDRO/MHD`).
 
-
+<a name="OPT__EXTERNAL_POT"></a>
+* #### `OPT__EXTERNAL_POT` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Add external potential. See
+[External Acceleration/Potential](#external-accelerationpotential)
+for how to specify external potential.
+    * **Restriction:**
+Only applicable to the wave dark matter simulations (`MODEL=ELBDM`).
 
 ## Remarks
 
 ### External Acceleration/Potential
+TBF.
 
 <br>
 
 ## Links
+* [[Main page of Runtime Parameters | Runtime Parameters]]
