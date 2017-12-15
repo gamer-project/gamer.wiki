@@ -8,7 +8,7 @@ See [[Installation: Gravity Options | Installation: Simulation-Options#gravity-o
 
 ## Runtime Parameters
 
-Related parameters described in this page:
+Related parameters described on this page:
 [OPT__BC_POT](#OPT__BC_POT), &nbsp;
 [GFUNC_COEFF0](#GFUNC_COEFF0), &nbsp;
 [NEWTON_G](#NEWTON_G), &nbsp;
@@ -23,7 +23,7 @@ Related parameters described in this page:
 [OPT__GRAVITY_TYPE](#OPT__GRAVITY_TYPE), &nbsp;
 [OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT)
 
-Related parameters described in other pages:
+Related parameters described on other pages:
 [[POT_GPU_NPGROUP | GPU#POT_GPU_NPGROUP]] &nbsp;
 
 Parameters below are shown in the format: **`Name` (Valid Values) [Default Value]**. See also [[Runtime Parameters]] for the input file format and other details.
