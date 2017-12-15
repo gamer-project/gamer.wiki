@@ -12,5 +12,4 @@ Grackle must be compiled with OpenMP as well
 See optimization
 
 Validate different threads are bound to different CPU cores
-
 --->
