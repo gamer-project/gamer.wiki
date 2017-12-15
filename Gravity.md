@@ -19,6 +19,7 @@ Related parameters:
 [`MG_NPRE_SMOOTH`](#MG_NPRE_SMOOTH),
 [`MG_NPOST_SMOOTH`](#MG_NPOST_SMOOTH),
 [`MG_TOLERATED_ERROR`](#MG_TOLERATED_ERROR),
+[`OPT__GRA_P5_GRADIENT`](#OPT__GRA_P5_GRADIENT),
 
 
 Parameters below are shown in the format: **`name` (valid values) [default value]**. See also [[Runtime Parameters]] for the input file format and other details.
@@ -99,12 +100,30 @@ Maximum tolerable error in the multigrid Poisson solver.
     * **Restriction:**
 Only applicable when adopting the compilation option `POT_SCHEME=MG`.
 
+<a name="OPT__GRA_P5_GRADIENT"></a>
+* #### `OPT__GRA_P5_GRADIENT` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Use 5-point instead of 3-point gradient for calculating the
+gravitational acceleration from potential.
+*This functionality is only experimental.*
+    * **Restriction:**
+Must manually set `#define GRA_GHOST_SIZE 2` (and `#define USG_GHOST_SIZE 2`
+as well when adopting the compilatin option `UNSPLIT_GRAVITY`) in the
+header file `Macro.h`. Unsupported for particle update.
+
+<a name="OPT__GRAVITY_TYPE"></a>
+* #### `OPT__GRAVITY_TYPE` &ensp; (1=self gravity, 2=external gravity, 3=both) &ensp; [none]
+    * **Description:**
+Gravity source. See
+[External Acceleration/Potential](#external-accelerationpotential)
+for how to setup an external acceleration field.
+    * **Restriction:**
 
 
 
+## Remarks
 
-## Notes
-
+### External Acceleration/Potential
 
 <br>
 
