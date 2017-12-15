@@ -32,6 +32,14 @@ Mean molecular weight. It is currently only used for post-processing
 gas temperature).
     * **Restriction:**
 
+<a name="MINMOD_COEFF"></a>
+* #### `MINMOD_COEFF` &ensp; (1.0 &#8804; input &#8804; 2.0) &ensp; [1.5]
+    * **Description:**
+Coefficient of the generalized MinMod limiter (`OPT__LR_LIMITER=2/4`)
+for data reconstruction.
+Smaller values lead to more diffusive but also more stable
+solutions.
+    * **Restriction:**
 
 
 ## Remarks
