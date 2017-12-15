@@ -13,7 +13,7 @@
   * [[From IC Files]]
   * [[From Simulation Snapshots]]
 * [[Runtime Parameters]]
-* [[Hybrid MPI/OpenMP/GPU]]
+* [[Hybrid MPI-OpenMP-GPU]]
 * [[Hydro/MHD]]
 * [[Gravity]]
 * [[Particles]]
@@ -30,7 +30,7 @@
 **Advanced Topics**
 * [[Performance Optimizations]]
   * [[GPU Optimization]]
-  * [[Hybrid MPI/OpenMP Optimization]]
+  * [[Hybrid MPI-OpenMP Optimization]]
   * [[Load Balancing Optimization]]
 * [[Bitwise Reproducibility]]
 
