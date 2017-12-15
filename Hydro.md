@@ -10,6 +10,9 @@ See [[Installation: Hydro Options | Installation: Simulation-Options#hydro-optio
 
 Related parameters described on this page:
 [GAMMA](#GAMMA), &nbsp;
+[MOLECULAR_WEIGHT](#MOLECULAR_WEIGHT), &nbsp;
+[OPT__LR_LIMITER](#OPT__LR_LIMITER), &nbsp;
+[MINMOD_COEFF](#MINMOD_COEFF), &nbsp;
 
 
 Related parameters described on other pages:
