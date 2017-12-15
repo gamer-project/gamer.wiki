@@ -251,6 +251,6 @@ Total Processing Time : 9.417532 s
 <br>
 
 ## Links
-* [[Next demo -- 3D Blast Wave: hybrid MPI/OpenMP/GPU + yt analysis | Quick Start: 3D Blast Wave ]]
+* [[Next demo -- 3D Blast Wave: hybrid MPI/OpenMP/GPU + yt analysis | Quick Start: 3D Blast Wave]]
 * [[Back to the main page of Quick Start | Quick Start]]
 
