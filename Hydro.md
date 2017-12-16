@@ -50,7 +50,7 @@ Mean molecular weight. It is currently only used for post-processing
 * #### `OPT__LR_LIMITER` &ensp; (1=van Leer, 2=generalized minmod, 3=van Albada, 4=van Leer+generalized minmod) &ensp; [4]
     * **Description:**
 Slope limiter for data reconstruction. The coefficient of the
-generalized minmod limiter can be set by `MINMOD_COEFF`.
+generalized minmod limiter can be set by [`MINMOD_COEFF`](#MINMOD_COEFF).
     * **Restriction:**
 Only applicable when adopting the compilation option `FLU_SCHEME=MHM/MHM_RP/CTU`.
 
@@ -58,7 +58,7 @@ Only applicable when adopting the compilation option `FLU_SCHEME=MHM/MHM_RP/CTU`
 * #### `MINMOD_COEFF` &ensp; (1.0 &#8804; input &#8804; 2.0) &ensp; [1.5]
     * **Description:**
 Coefficient of the generalized minmod limiter for data reconstruction
-(`OPT__LR_LIMITER=2/4`).
+([`OPT__LR_LIMITER`](#OPT__LR_LIMITER)=2/4).
 Smaller values lead to more diffusive but also more stable
 solutions.
     * **Restriction:**
