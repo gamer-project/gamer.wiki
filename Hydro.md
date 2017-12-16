@@ -120,7 +120,7 @@ passive scalars should be renormalized, edit the source file
     * **Restriction:**
 
 <a name="OPT__RESET_FLUID"></a>
-* #### `OPT__RESET_FLUID` &ensp; (0=off, 1=on) &ensp; [1]
+* #### `OPT__RESET_FLUID` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
 Reset fluid variables after each update. It can be useful for adding
 sources or sinks to a simulation. To specify how to reset fluid variables,
