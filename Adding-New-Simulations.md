@@ -6,7 +6,11 @@ TBF.
 
 ## Set Initial Condition
 ### From Analytical Function
+#### Grids
+#### Particles
 ### From IC File
+#### Grids
+#### Particles
 
 ## Set Problem-specific Functions
 ### Refinement Criteria
