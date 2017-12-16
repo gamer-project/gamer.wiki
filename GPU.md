@@ -12,3 +12,8 @@
 * #### `NSTREAM` &ensp; () &ensp; []
     * **Description:**
     * **Restriction:**
+
+<a name="OPT__GPUID_SELECT"></a>
+* #### `OPT__GPUID_SELECT` &ensp; () &ensp; []
+    * **Description:**
+    * **Restriction:**
