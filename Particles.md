@@ -1,10 +1,11 @@
 
 ## Compilation Options
 
-Related options: `PARTICLE`, `STORE_PAR_ACC`, `STAR_FORMATION`, `PAR_NPASSIVE_MAKEFILE`
-
-See [[Installation: Particle Options | Installation: Simulation-Options#particle-options]] for details.
-
+Related options:
+[[PARTICLE | Installation: Simulation-Options#PARTICLE]], &nbsp;
+[[STORE_PAR_ACC | Installation: Simulation-Options#STORE_PAR_ACC]], &nbsp;
+[[STAR_FORMATION | Installation: Simulation-Options#STAR_FORMATION]], &nbsp;
+[[PAR_NPASSIVE_MAKEFILE | Installation: Simulation-Options#PAR_NPASSIVE_MAKEFILE]] &nbsp;
 
 ## Runtime Parameters
 
@@ -42,16 +43,35 @@ It will be automatically reset to `PAR_INIT=2` when adopting
     * **Description:**
 Total number of particles.
     * **Restriction:**
-Must be set when [`PAR_INIT`](#PAR_INIT)=1/3;
+Must be set when [PAR_INIT](#PAR_INIT)=1/3;
 must be consistent with the number of particles loaded from an initial
-condition file (e.g., for [`PAR_INIT`](#PAR_INIT)=3 and test problems
+condition file (e.g., for [PAR_INIT](#PAR_INIT)=3 and test problems
 with their own particle initializers);
-useless when restarting from a snapshot (i.e., [`PAR_INIT`](#PAR_INIT)=2).
+useless when restarting from a snapshot (i.e., [PAR_INIT](#PAR_INIT)=2).
 
-<a name=""></a>
-* #### `` &ensp; () &ensp; []
+<a name="PAR_INTERP"></a>
+* #### `PAR_INTERP` &ensp; (1=NGP, 2=CIC, 3=TSC) &ensp; [2]
     * **Description:**
+Particle interpolation schemes:
+NGP=nearest-grid-point, CIC=cloud-in-cell, TSC=triangular-shape cloud.
+Accuracy: TSC > CIC > NGP. Performance: NGP > CIC > TSC. In general,
+NGP is not recommended.
     * **Restriction:**
+
+<a name="PAR_INTEG"></a>
+* #### `PAR_INTEG` &ensp; (1=Euler, 2=KDK) &ensp; [2]
+    * **Description:**
+Particle integration scheme. Euler integration is only first-order accurate
+and is generally not recommended.
+    * **Restriction:**
+
+<a name="PAR_IMPROVE_ACC"></a>
+* #### `PAR_IMPROVE_ACC` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Improve the force accuracy for particles close to the patch boundaries.
+    * **Restriction:**
+Only applicable when adopting [PAR_INTERP](#PAR_INTERP)=2/3 and
+enabling the compilation option [[STORE_POT_GHOST | Installation: Simulation-Options#STORE_POT_GHOST]].
 
 <a name=""></a>
 * #### `` &ensp; () &ensp; []
