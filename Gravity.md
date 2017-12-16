@@ -38,7 +38,7 @@ Gravity boundary condition.
     * **Restriction:**
 
 <a name="GFUNC_COEFF0"></a>
-* #### `GFUNC_COEFF0` &ensp; (&#8805;0; <0.0 &#8594; set to default) &ensp; [depend]
+* #### `GFUNC_COEFF0` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [depend]
     * **Description:**
 Green's function coefficient for calculating the "self"
 gravitational potential of each cell (i.e., the gravitational
