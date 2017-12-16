@@ -46,12 +46,12 @@ The default value depends on the particle interpolation scheme
 Only applicable to the isolated boundary condition.
 
 <a name="NEWTON_G"></a>
-* #### `NEWTON_G` &ensp; (>0.0) &ensp; [conform to the unit system set by `OPT__UNIT`]
+* #### `NEWTON_G` &ensp; (>0.0) &ensp; [conform to the unit system set by [[OPT__UNIT | Units#OPT__UNIT]]]
     * **Description:**
 Gravitational constant.
     * **Restriction:**
-It will be overwritten by the default value when `OPT__UNIT` is on;
-no default when `OPT__UNIT` is off.
+It will be overwritten by the default value when [[OPT__UNIT | Units#OPT__UNIT]]
+is on; no default when [[OPT__UNIT | Units#OPT__UNIT]] is off.
 
 <a name="SOR_OMEGA"></a>
 * #### `SOR_OMEGA` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [1.69]
