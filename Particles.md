@@ -15,6 +15,10 @@ Other related parameters:
 [[DT__PARVEL | Timestep#DT__PARVEL]], &nbsp;
 [[DT__PARVEL_MAX | Timestep#DT__PARVEL_MAX ]], &nbsp;
 [[DT__PARACC | Timestep#DT__PARACC]], &nbsp;
+[[OPT__FLAG_NPAR_PATCH | Refinement#OPT__FLAG_NPAR_PATCH]], &nbsp;
+[[OPT__FLAG_NPAR_CELL | Refinement#OPT__FLAG_NPAR_CELL]], &nbsp;
+[[OPT__FLAG_PAR_MASS_CELL | Refinement#OPT__FLAG_PAR_MASS_CELL]], &nbsp;
+[[OPT__PARTICLE_COUNT | Refinement#OPT__PARTICLE_COUNT]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
@@ -30,6 +34,8 @@ For `PAR_INIT=1/3`, see
 [[Adding New Simulations: Set Initial Condition | Adding New Simulations#set-initial-condition]]
 for details.
     * **Restriction:**
+It will be automatically reset to `PAR_INIT=2` when adopting
+[[OPT__INIT | Runtime Parameters: Initialization#OPT__INIT ]]=2.
 
 <a name="PAR_NPAR"></a>
 * #### `PAR_NPAR` &ensp; (&#8805;0) &ensp; [none]
@@ -71,4 +77,4 @@ TBF.
 <br>
 
 ## Links
-* [[Runtime Parameters -- input file format and other details| Runtime Parameters]]
+* [[Runtime Parameters -- input file format and other details | Runtime Parameters]]
