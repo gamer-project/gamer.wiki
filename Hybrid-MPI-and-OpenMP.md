@@ -12,4 +12,6 @@ Grackle must be compiled with OpenMP as well
 See optimization
 
 Validate different threads are bound to different CPU cores
+
+Related parameter: OPT__INIT_GRID_WITH_OMP
 --->
