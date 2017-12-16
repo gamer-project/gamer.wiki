@@ -74,26 +74,30 @@ Improve the force accuracy for particles close to the patch boundaries.
 Only applicable when adopting [PAR_INTERP](#PAR_INTERP)=2/3 and
 enabling the compilation option [[STORE_POT_GHOST | Installation: Simulation-Options#STORE_POT_GHOST]].
 
-<a name=""></a>
-* #### `` &ensp; () &ensp; []
+<a name="PAR_PREDICT_POS"></a>
+* #### `PAR_PREDICT_POS` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Predict particle position during mass assignment to
+synchronize particles and grids.
     * **Restriction:**
 
-<a name=""></a>
-* #### `` &ensp; () &ensp; []
+<a name="PAR_REMOVE_CELL"></a>
+* #### `PAR_REMOVE_CELL` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [depend]
     * **Description:**
+Remove particles too close to the simulation boundaries when adopting
+non-periodic boundary conditions. It is necessary because the force
+accuracy around the simulation boundaries may be deteriorated due
+to the potential extrapolation. Specifically, we remove particles
+located in the outermost `PAR_REMOVE_CELL` root cells in the simulation
+box. The default value is 1.0 ~ 2.0 depending on the adopted particle
+interpolation scheme ([PAR_INTERP](#PAR_INTERP)).
     * **Restriction:**
+Only applicable when adopting the isolated gravity boundary condition
+(i.e., [[OPT__BC_POT | Gravity#OPT__BC_POT]]=2).
 
 
 ## Remarks
 
-### Particle Initializer
-TBF.
-<!---
-1. Parallel initializer
-2. Test problem initializer
-3. PAR_START format
---->
 
 <br>
 
