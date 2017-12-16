@@ -26,7 +26,7 @@ Parameters described on this page:
 Other related parameters:
 [[POT_GPU_NPGROUP | GPU#POT_GPU_NPGROUP]] &nbsp;
 
-Parameters below are shown in the format: **`Name` (Valid Values) [Default Value]**. See also [[Runtime Parameters]] for the input file format and other details.
+Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
  <a name="OPT__BC_POT"></a>
 * #### `OPT__BC_POT` &ensp; (1=periodic, 2=isolated) &ensp; [none]
@@ -142,4 +142,4 @@ TBF.
 <br>
 
 ## Links
-* [[Runtime Parameters | Runtime Parameters]]
+* [[Runtime Parameters -- input file format and other details| Runtime Parameters]]
