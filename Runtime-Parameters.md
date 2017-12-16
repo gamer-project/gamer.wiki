@@ -5,6 +5,7 @@
 * [[All]]
 * [[General]]
 * [[Units]]
+* [[Initialization | Runtime Parameters: Initialization]]
 * [[Hydro]]
 * [[Gravity]]
 * [[Miscellaneous]]
