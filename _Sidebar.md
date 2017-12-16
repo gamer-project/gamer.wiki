@@ -6,12 +6,8 @@
 
 **User Guide**
 * [[Installation]]
-* [[Running Test Problems]]
+* [[Running the Code]]
 * [[Adding New Simulations]]
-* [[Setting Initial Conditions]]
-  * [[From Analytical Functions]]
-  * [[From IC Files]]
-  * [[From Simulation Snapshots]]
 * [[Runtime Parameters]]
 * [[Hybrid MPI and OpenMP]]
 * [[GPU]]
@@ -27,6 +23,8 @@
   * [[Log Files]]
   * [[Snapshots]]
 * [[Data Analysis]]
+* [[Test Problems]]
+
 
 **Advanced Topics**
 * [[Performance Optimizations]]
