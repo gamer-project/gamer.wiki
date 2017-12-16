@@ -1,9 +1,13 @@
 
 ## Compilation Options
 
-Related options: `MODEL`, `FLU_SCHEME`, `LR_SCHEME`, `RSOLVER`, `DUAL_ENERGY`, `NCOMP_PASSIVE_MAKEFILE`
-
-See [[Installation: Hydro Options | Installation: Simulation-Options#hydro-options]] for details.
+Related options:
+[[MODEL | Installation: Simulation-Options#MODEL]], &nbsp;
+[[FLU_SCHEME | Installation: Simulation-Options#FLU_SCHEME]], &nbsp;
+[[LR_SCHEME | Installation: Simulation-Options#LR_SCHEME]], &nbsp;
+[[RSOLVER | Installation: Simulation-Options#RSOLVER]], &nbsp;
+[[DUAL_ENERGY | Installation: Simulation-Options#DUAL_ENERGY]], &nbsp;
+[[NCOMP_PASSIVE_MAKEFILE | Installation: Simulation-Options#NCOMP_PASSIVE_MAKEFILE]] &nbsp;
 
 
 ## Runtime Parameters
@@ -52,7 +56,8 @@ Mean molecular weight. It is currently only used for post-processing
 Slope limiter for data reconstruction. The coefficient of the
 generalized minmod limiter can be set by [MINMOD_COEFF](#MINMOD_COEFF).
     * **Restriction:**
-Only applicable when adopting the compilation option `FLU_SCHEME=MHM/MHM_RP/CTU`.
+Only applicable when adopting the compilation option
+[[FLU_SCHEME | Installation: Simulation-Options#FLU_SCHEME]]=MHM/MHM_RP/CTU.
 
 <a name="MINMOD_COEFF"></a>
 * #### `MINMOD_COEFF` &ensp; (1.0 &#8804; input &#8804; 2.0) &ensp; [1.5]
@@ -74,7 +79,8 @@ accuracy in space and time.
 and if it fails, switch to dimensionally split update.
 
     * **Restriction:**
-Only applicable when adopting the compilation option `FLU_SCHEME=MHM/MHM_RP/CTU`.
+Only applicable when adopting the compilation option
+[[FLU_SCHEME | Installation: Simulation-Options#FLU_SCHEME]]=MHM/MHM_RP/CTU.
 
 <a name="OPT__1ST_FLUX_CORR_SCHEME"></a>
 * #### `OPT__1ST_FLUX_CORR_SCHEME` &ensp; (1=Roe, 2=HLLC, 3=HLLE) &ensp; [1]
@@ -93,7 +99,8 @@ the dual energy formalism for cells with
 <var>E</var><sub><var>kin<var></sub> is gas kinematic energy,
 and <var>&xi;</var>=`DUAL_ENERGY_SWITCH`.
     * **Restriction:**
-Only applicable when enabling the compilation option `DUAL_ENERGY`.
+Only applicable when enabling the compilation option
+[[DUAL_ENERGY | Installation: Simulation-Options#DUAL_ENERGY]].
 
 <a name="OPT__FIXUP_FLUX"></a>
 * #### `OPT__FIXUP_FLUX` &ensp; (0=off, 1=on) &ensp; [1]
@@ -116,16 +123,19 @@ See `Fluid/Flu_CorrAfterAllSync.cpp` for details. This functionality
 is mainly for achieving [[bitwise reproducibility | Bitwise Reproducibility]].
 `OPT__CORR_AFTER_ALL_SYNC=1`: apply corrections after each root-level update.
 `OPT__CORR_AFTER_ALL_SYNC=2`: apply corrections before each data dump.
-The default depends on the compilation option `GAMER_DEBUG`.
+The default depends on the compilation option
+[[GAMER_DEBUG | Installation: Simulation-Options#GAMER_DEBUG]].
     * **Restriction:**
-Must be turned on when enabling the compilation option `BITWISE_REPRODUCIBILITY`.
+Must be turned on when enabling the compilation option
+[[BITWISE_REPRODUCIBILITY | Installation: Simulation-Options#BITWISE_REPRODUCIBILITY]].
 
 <a name="OPT__NORMALIZE_PASSIVE"></a>
 * #### `OPT__NORMALIZE_PASSIVE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
 Renormalize passively advected scalars after every update to ensure that
 the sum of their mass fractions equals unity. The total number of passive
-scalars is specified by the compilation option `NCOMP_PASSIVE_MAKEFILE`.
+scalars is specified by the compilation option
+[[NCOMP_PASSIVE_MAKEFILE | Installation: Simulation-Options#NCOMP_PASSIVE_MAKEFILE]].
 By default, all passive scalars are renormalized. To specify which 
 passive scalars should be renormalized, edit the source file
 `Init/Init_PassiveVariable.cpp`.
@@ -162,7 +172,8 @@ a width equal to
 [JEANS_MIN_PRES_NCELL](#JEANS_MIN_PRES_NCELL) cells on level
 [JEANS_MIN_PRES_LEVEL](#JEANS_MIN_PRES_LEVEL).
     * **Restriction:**
-Only applicable when enabling the compilation option `GRAVITY`.
+Only applicable when enabling the compilation option
+[[GRAVITY | Installation: Simulation-Options#GRAVITY]].
 
 <a name="JEANS_MIN_PRES_LEVEL"></a>
 * #### `JEANS_MIN_PRES_LEVEL` &ensp; (&#8805;0; <0 &#8594; set to default) &ensp; [ [[MAX_LEVEL | Refinement#MAX_LEVEL]] ]
