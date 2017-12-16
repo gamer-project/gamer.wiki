@@ -24,11 +24,19 @@ without assigning any value to the option `FLU_SCHEME`is invalid.
 
 ## Option List
 
-All compile-time simulation options are listed below. Some
-combinations are mandatory (e.g., `RSOLVER` must be set when
+All compile-time simulation options are listed below. They are
+classified the following categories:
+* [Physical Modules](#physical-modules)
+* [Hydro](#hydro-options)
+* [Gravity](#gravity-options)
+* [Particles](#particle-options)
+* [Miscellaneous](#miscellaneous-options)
+
+**Caution:
+some combinations are mandatory (e.g., `RSOLVER` must be set when
 `FLU_SCHEME=CTU`), while some combinations are prohibited
 (e.g., currently `PARTICLE` is not supported when `GRAVITY` is
-disabled). See the "Restriction" of each option carefully.
+disabled). See the "Restriction" of each option carefully.**
 
 ### Physical Modules
 | Option | Value | Description | Restriction |
@@ -39,7 +47,7 @@ disabled). See the "Restriction" of each option carefully.
 | SUPPORT_GRACKLE | | Enable [[GRACKLE\|Chemistry and Radiation]] | May need to set [[GRACKLE_PATH\|Installation: External Libraries]] |
 
 ### Hydro Options
--- see [[Hydro/MHD]] for the related runtime parameters and other settings
+-- see [[Hydro]] for the related runtime parameters and other settings
 
 | Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
