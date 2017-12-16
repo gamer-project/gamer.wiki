@@ -13,7 +13,19 @@ Parameters described on this page:
 [MOLECULAR_WEIGHT](#MOLECULAR_WEIGHT), &nbsp;
 [OPT__LR_LIMITER](#OPT__LR_LIMITER), &nbsp;
 [MINMOD_COEFF](#MINMOD_COEFF), &nbsp;
-
+[OPT__1ST_FLUX_CORR](#OPT__1ST_FLUX_CORR), &nbsp;
+[OPT__1ST_FLUX_CORR_SCHEME](#OPT__1ST_FLUX_CORR_SCHEME), &nbsp;
+[DUAL_ENERGY_SWITCH](#DUAL_ENERGY_SWITCH), &nbsp;
+[OPT__FIXUP_FLUX](#OPT__FIXUP_FLUX), &nbsp;
+[OPT__FIXUP_RESTRICT](#OPT__FIXUP_RESTRICT), &nbsp;
+[OPT__CORR_AFTER_ALL_SYNC](#OPT__CORR_AFTER_ALL_SYNC), &nbsp;
+[OPT__NORMALIZE_PASSIVE](#OPT__NORMALIZE_PASSIVE), &nbsp;
+[OPT__RESET_FLUID](#OPT__RESET_FLUID), &nbsp;
+[MIN_DENS](#MIN_DENS), &nbsp;
+[MIN_PRES](#MIN_PRES), &nbsp;
+[JEANS_MIN_PRES](#JEANS_MIN_PRES), &nbsp;
+[JEANS_MIN_PRES_LEVEL](#JEANS_MIN_PRES_LEVEL), &nbsp;
+[JEANS_MIN_PRES_NCELL](#JEANS_MIN_PRES_NCELL)
 
 Other related parameters:
 [[FLU_GPU_NPGROUP | GPU#FLU_GPU_NPGROUP]] &nbsp;
@@ -71,7 +83,7 @@ Riemann solver for `OPT__1ST_FLUX_CORR`.
     * **Restriction:**
 
 <a name="DUAL_ENERGY_SWITCH"></a>
-* #### `DUAL_ENERGY_SWITCH` &ensp; (&#8805; 0.0) &ensp; [2e-2]
+* #### `DUAL_ENERGY_SWITCH` &ensp; (&#8805;0.0) &ensp; [2e-2]
     * **Description:**
 Switch threshold of the dual energy formalism. Specifically, we enable
 the dual energy formalism for cells with
@@ -79,7 +91,7 @@ the dual energy formalism for cells with
 &#8287;&lt;&#8287; <var>&xi;</var>, where
 <var>E</var><sub><var>int<var></sub> is gas internal energy,
 <var>E</var><sub><var>kin<var></sub> is gas kinematic energy,
-and <var>&xi;</var> is the switch threshold.
+and <var>&xi;</var>=`DUAL_ENERGY_SWITCH`.
     * **Restriction:**
 Only applicable when enabling the compilation option `DUAL_ENERGY`.
 
@@ -129,10 +141,38 @@ specific routine to your test problem files. See [[Adding New Simulations]]
 for details.
     * **Restriction:**
 
+<a name="MIN_DENS"></a>
+* #### `MIN_DENS` &ensp; (&#8805;0.0) &ensp; [0.0]
+    * **Description:**
+Gas density floor.
+    * **Restriction:**
 
+<a name="MIN_PRES"></a>
+* #### `MIN_PRES` &ensp; (&#8805;0.0) &ensp; [0.0]
+    * **Description:**
+Gas pressure floor.
+    * **Restriction:**
 
+<a name="JEANS_MIN_PRES"></a>
+* #### `JEANS_MIN_PRES` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Employ a pressure floor in the hydrodynamic solver to ensure that the
+local Jeans length of all cells on all levels is resolved by at least
+a width equal to `JEANS_MIN_PRES_NCELL` level-`JEANS_MIN_PRES_LEVEL` cells.
+    * **Restriction:**
+Only applicable when enabling the compilation option `GRAVITY`.
 
+<a name="JEANS_MIN_PRES_LEVEL"></a>
+* #### `JEANS_MIN_PRES_LEVEL` &ensp; (&#8805;0; <0 &#8594; set to default) &ensp; [ [[MAX_LEVEL | Refinement#MAX_LEVEL]] ]
+    * **Description:**
+See [JEANS_MIN_PRES](#JEANS_MIN_PRES).
+    * **Restriction:**
 
+<a name="JEANS_MIN_PRES_NCELL"></a>
+* #### `JEANS_MIN_PRES_NCELL` &ensp; (&#8805;1) &ensp; [4]
+    * **Description:**
+See [JEANS_MIN_PRES](#JEANS_MIN_PRES).
+    * **Restriction:**
 
 
 ## Remarks
