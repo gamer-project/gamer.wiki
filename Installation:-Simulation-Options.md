@@ -63,7 +63,7 @@ disabled). See the "Restriction" of each option carefully.**
 | Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
 | POT_SCHEME | SOR<br>MG | Poisson solver. SOR: successive-overrelaxation (recommended); MG: multigrid | Must be set when GRAVITY is enabled |
-| STORE_POT_GHOST | | Store the ghost-zone potential (recommended when PARTICLE is enabled) | Must be enabled when both STAR_FORMATION and STORE_PAR_ACC are adopted |
+| <a name="STORE_POT_GHOST"></a> STORE_POT_GHOST | | Store the ghost-zone potential (recommended when PARTICLE is enabled) | Must be enabled when both STAR_FORMATION and STORE_PAR_ACC are adopted |
 | UNSPLIT_GRAVITY | | Use operator-unsplit method to couple gravity to the adopted physical model (recommended) | Not supported for MODEL=ELBDM |
 | COMOVING | | Cosmological simulations | Not supported when PARTICLE is enabled |
 
