@@ -158,7 +158,9 @@ Gas pressure floor.
     * **Description:**
 Employ a pressure floor in the hydrodynamic solver to ensure that the
 local Jeans length of all cells on all levels is resolved by at least
-a width equal to `JEANS_MIN_PRES_NCELL` level-`JEANS_MIN_PRES_LEVEL` cells.
+a width equal to
+[`JEANS_MIN_PRES_NCELL`](#JEANS_MIN_PRES_NCELL) cells on level
+[`JEANS_MIN_PRES_LEVEL`](#JEANS_MIN_PRES_LEVEL).
     * **Restriction:**
 Only applicable when enabling the compilation option `GRAVITY`.
 
