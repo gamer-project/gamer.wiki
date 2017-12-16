@@ -8,14 +8,14 @@ See [[Installation: Hydro Options | Installation: Simulation-Options#hydro-optio
 
 ## Runtime Parameters
 
-Related parameters described on this page:
+Parameters described on this page:
 [GAMMA](#GAMMA), &nbsp;
 [MOLECULAR_WEIGHT](#MOLECULAR_WEIGHT), &nbsp;
 [OPT__LR_LIMITER](#OPT__LR_LIMITER), &nbsp;
 [MINMOD_COEFF](#MINMOD_COEFF), &nbsp;
 
 
-Related parameters described on other pages:
+Other related parameters:
 [[FLU_GPU_NPGROUP | GPU#FLU_GPU_NPGROUP]] &nbsp;
 
 Parameters below are shown in the format: **`Name` (Valid Values) [Default Value]**. See also [[Runtime Parameters]] for the input file format and other details.
@@ -57,9 +57,9 @@ solutions.
 Correct unphysical results (e.g., negative density or pressure) by
 recalculating the solutions of failed cells with only first-order
 accuracy in space and time.
-3D: only use dimensionally unsplit update.
-3D+1D: use dimensionally unsplit update first; and if it fails, switch to
-dimensionally split update.
+`OPT__1ST_FLUX_CORR=1`: only use dimensionally unsplit update.
+`OPT__1ST_FLUX_CORR=2`: use dimensionally unsplit update first;
+and if it fails, switch to dimensionally split update.
 
     * **Restriction:**
 Only applicable when adopting the compilation option `FLU_SCHEME=MHM/MHM_RP/CTU`.
@@ -82,6 +82,58 @@ the dual energy formalism for cells with
 and <var>&xi;</var> is the switch threshold.
     * **Restriction:**
 Only applicable when enabling the compilation option `DUAL_ENERGY`.
+
+<a name="OPT__FIXUP_FLUX"></a>
+* #### `OPT__FIXUP_FLUX` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Enable the correction of coarse-grid data by the coarse-fine boundary fluxes.
+    * **Restriction:**
+
+<a name="OPT__FIXUP_RESTRICT"></a>
+* #### `OPT__FIXUP_RESTRICT` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Enable the correction of coarse-grid data by the volume-weighted average of
+the child patch data.
+    * **Restriction:**
+
+<a name="OPT__CORR_AFTER_ALL_SYNC"></a>
+* #### `OPT__CORR_AFTER_ALL_SYNC` &ensp; (-1=set to default, 0=off, 1=every step, 2=before dump) &ensp; [depend]
+    * **Description:**
+Apply additional corrections when all levels are synchronized.
+See `Fluid/Flu_CorrAfterAllSync.cpp` for details. This functionality
+is mainly for achieving [[bitwise reproducibility | Bitwise Reproducibility]].
+`OPT__CORR_AFTER_ALL_SYNC=1`: apply corrections after each root-level update.
+`OPT__CORR_AFTER_ALL_SYNC=2`: apply corrections before each data dump.
+The default depends on the compilation option `GAMER_DEBUG`.
+    * **Restriction:**
+Must be turned on when enabling the compilation option `BITWISE_REPRODUCIBILITY`.
+
+<a name="OPT__NORMALIZE_PASSIVE"></a>
+* #### `OPT__NORMALIZE_PASSIVE` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Renormalize passively advected scalars after every update to ensure that
+the sum of their mass fractions equals unity. The total number of passive
+scalars is specified by the compilation option `NCOMP_PASSIVE_MAKEFILE`.
+By default, all passive scalars are renormalized. To specify which 
+passive scalars should be renormalized, edit the source file
+`Init/Init_PassiveVariable.cpp`.
+    * **Restriction:**
+
+<a name="OPT__RESET_FLUID"></a>
+* #### `OPT__RESET_FLUID` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Reset fluid variables after each update. It can be useful for adding
+sources or sinks to a simulation. To specify how to reset fluid variables,
+edit the source file `Fluid/Flu_ResetByUser.cpp` directly or add a
+specific routine to your test problem files. See [[Adding New Simulations]]
+for details.
+    * **Restriction:**
+
+
+
+
+
+
 
 ## Remarks
 TBF.
