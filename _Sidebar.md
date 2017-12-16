@@ -9,6 +9,7 @@
 * [[Running the Code]]
 * [[Adding New Simulations]]
 * [[Runtime Parameters]]
+* [[Units]]
 * [[Hybrid MPI and OpenMP]]
 * [[GPU]]
 * [[Hydro]]
