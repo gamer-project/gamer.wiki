@@ -73,8 +73,20 @@ for details.
 ## Remarks
 
 ### Constraints on the Number of MPI Processes
+One must ensure
+* **`MPI_NRANK == MPI_NRANK_X*MPI_NRANK_Y*MPI_NRANK_Z`**
+* **`(NX0_TOT_? / MPI_NRANK_?) % 16 == 0`, where `?` represents `X/Y/Z`
+and `%` is the integer modulus operator.**
 
+For example, for
+```
+NX0_TOT_X        32      # number of root-level cells along x
+NX0_TOT_Y        32      # number of root-level cells along y
+NX0_TOT_Z        32      # number of root-level cells along z
+```
 
+one must set `NX0_TOT_?` to 1 or 2. These restrictions will
+be removed in the near future.
 
 
 <br>
