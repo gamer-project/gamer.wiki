@@ -16,6 +16,8 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 * #### `NX0_TOT_X` &ensp; () &ensp; []
     * **Description:**
     * **Restriction:**
+See [[Constraints On the Number of MPI Processes | MPI-and-OpenMP#constraints-on-the-number-of-mpi-processes]]
+for details.
 
 <a name="NX0_TOT_Y"></a>
 * #### `NX0_TOT_Y` &ensp; () &ensp; []
