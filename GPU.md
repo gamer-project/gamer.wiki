@@ -8,6 +8,11 @@
     * **Description:**
     * **Restriction:**
 
+<a name="CHE_GPU_NPGROUP"></a>
+* #### `CHE_GPU_NPGROUP` &ensp; () &ensp; []
+    * **Description:**
+    * **Restriction:**
+
 <a name="NSTREAM"></a>
 * #### `NSTREAM` &ensp; () &ensp; []
     * **Description:**
