@@ -27,6 +27,7 @@ Parameters described on this page:
 [OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT)
 
 Other related parameters:
+[[DT__GRAVITY | Timestep#DT__GRAVITY]], &nbsp;
 [[POT_GPU_NPGROUP | GPU#POT_GPU_NPGROUP]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
