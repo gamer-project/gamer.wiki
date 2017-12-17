@@ -4,8 +4,8 @@ TBF.
 
 
 ## Parameter List
-* [[All]]
-* [[General]]
+* [[All]] -- List all parameters in alphabetical order.
+* [[General | Runtime Parameters:-General]] -- General parameters like simulation box size, root-level grid, end time...
 * [[Units]]
 * [[Initialization | Runtime Parameters: Initialization]]
 * [[Hydro]]
