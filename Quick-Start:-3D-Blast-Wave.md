@@ -73,7 +73,7 @@ OMP_NTHREAD      10      # number of OpenMP threads (<=0=auto -> omp_get_max_thr
 ```
 
 **Caution 1: currently there are several restrictions on 
-`MPI_NRANK` and `MPI_NRANK_X/Y/Z`. See [[Hybrid MPI/OpenMP/GPU]]
+`MPI_NRANK` and `MPI_NRANK_X/Y/Z`. See [[MPI and OpenMP]]
 for details. In short, one must ensure**
 * **`MPI_NRANK == MPI_NRANK_X*MPI_NRANK_Y*MPI_NRANK_Z`**
 * **`(NX0_TOT_? / MPI_NRANK_?) % 16 == 0`, where `?` represents `X/Y/Z`
