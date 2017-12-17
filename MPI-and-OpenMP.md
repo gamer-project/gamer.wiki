@@ -104,6 +104,10 @@ If adopting `MPI_NRANK_X=3`, `MPI_NRANK_Y=2`, and `MPI_NRANK_Z=1`, one must set
 These restrictions will be removed in the near future.
 
 
+### Hybrid MPI/OpenMP/GPU
+
+
+
 <br>
 
 ## Links
