@@ -47,12 +47,53 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 <a name="OPT__BC_FLU_XM"></a>
 * #### `OPT__BC_FLU_XM` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
     * **Description:**
-Fluid boundary conditions on the -x face of the simulation box.
+Fluid boundary conditions on the -x face.
 For the user-specified (i.e., inflow) boundary conditions, edit
 `Fluid/Flu_BoundaryCondition_User.cpp` or a problem-specific function.
     * **Restriction:**
-Periodic boundary conditions cannot be used together with other types of
-boundary conditions.
+When adopting periodic conditions, they must be applied to all six faces.
+See also [[OPT__BC_POT | Gravity#OPT__BC_POT]] for the restriction when
+including gravity.
+
+<a name="OPT__BC_FLU_XP"></a>
+* #### `OPT__BC_FLU_XP` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+    * **Description:**
+Fluid boundary conditions on the +x face.
+See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
+    * **Restriction:**
+See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
+
+<a name="OPT__BC_FLU_YM"></a>
+* #### `OPT__BC_FLU_YM` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+    * **Description:**
+Fluid boundary conditions on the -y face.
+See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
+    * **Restriction:**
+See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
+
+<a name="OPT__BC_FLU_YP"></a>
+* #### `OPT__BC_FLU_YP` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+    * **Description:**
+Fluid boundary conditions on the +y face.
+See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
+    * **Restriction:**
+See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
+
+<a name="OPT__BC_FLU_ZM"></a>
+* #### `OPT__BC_FLU_ZM` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+    * **Description:**
+Fluid boundary conditions on the -z face.
+See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
+    * **Restriction:**
+See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
+
+<a name="OPT__BC_FLU_ZP"></a>
+* #### `OPT__BC_FLU_ZP` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+    * **Description:**
+Fluid boundary conditions on the +z face.
+See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
+    * **Restriction:**
+See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 
 <a name="MOLECULAR_WEIGHT"></a>
 * #### `MOLECULAR_WEIGHT` &ensp; (>0.0) &ensp; [0.6]
