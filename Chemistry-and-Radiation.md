@@ -95,7 +95,7 @@ Map to the "grackle_data_file" runtime parameter in GRACKLE.
 ### GRACKLE Configuration
 The floating-point accuracy and OpenMP support between GRACKLE and GAMER
 must be consistent with each other. See
-[[How to install GRACKLE | Installation:-External-Libraries#grackle]]
+[[Library Configurations -- GRACKLE | Installation:-External-Libraries#grackle]]
 for details.
 
 ### Limitations
