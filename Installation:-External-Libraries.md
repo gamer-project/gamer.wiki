@@ -19,8 +19,9 @@ in a Cray computer system).
 ## Library Configurations
 
 ### FFTW
-GAMER uses [FFTW2](http://www.fftw.org/download.html) for the
-root-level Poisson solver. It must be configured with
+GAMER uses FFTW2 (not FFTW3) for the root-level Poisson solver.
+Follow the installation instructions in the [FFTW website](http://www.fftw.org/download.html).
+Note that it must be configured with
 floating-point type prefix and MPI support using
 `./configure --enable-mpi --enable-type-prefix`. Here is an
 example installation script using the GNU compiler:
@@ -44,8 +45,10 @@ make install
 ```
 
 ### GRACKLE
-GAMER uses [GRACKLE](http://grackle.readthedocs.io/en/latest/index.html)
-for the chemistry and radiative processes. It must be configured with a
+GAMER uses GRACKLE for the chemistry and radiative processes.
+Follow the installation instructions in the
+[GRACKLE website](http://grackle.readthedocs.io/en/latest/index.html).
+Note that it must be configured with a
 consistent floating-point accuracy as GAMER using
 
     > make precision-{32,64}
