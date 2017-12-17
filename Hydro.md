@@ -13,6 +13,12 @@ Related options:
 ## Runtime Parameters
 
 Parameters described on this page:
+[OPT__BC_FLU_XM](#OPT__BC_FLU_XM), &nbsp;
+[OPT__BC_FLU_XP](#OPT__BC_FLU_XP), &nbsp;
+[OPT__BC_FLU_YM](#OPT__BC_FLU_YM), &nbsp;
+[OPT__BC_FLU_YP](#OPT__BC_FLU_YP), &nbsp;
+[OPT__BC_FLU_ZM](#OPT__BC_FLU_ZM), &nbsp;
+[OPT__BC_FLU_ZP](#OPT__BC_FLU_ZP), &nbsp;
 [GAMMA](#GAMMA), &nbsp;
 [MOLECULAR_WEIGHT](#MOLECULAR_WEIGHT), &nbsp;
 [OPT__LR_LIMITER](#OPT__LR_LIMITER), &nbsp;
@@ -29,19 +35,24 @@ Parameters described on this page:
 [MIN_PRES](#MIN_PRES), &nbsp;
 [JEANS_MIN_PRES](#JEANS_MIN_PRES), &nbsp;
 [JEANS_MIN_PRES_LEVEL](#JEANS_MIN_PRES_LEVEL), &nbsp;
-[JEANS_MIN_PRES_NCELL](#JEANS_MIN_PRES_NCELL)
+[JEANS_MIN_PRES_NCELL](#JEANS_MIN_PRES_NCELL) &nbsp;
 
 Other related parameters:
+[[DT__FLUID | Timestep#DT__FLUID]], &nbsp;
+[[DT__FLUID_INIT | Timestep#DT__FLUID_INIT]], &nbsp;
 [[FLU_GPU_NPGROUP | GPU#FLU_GPU_NPGROUP]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
-<a name="GAMMA"></a>
-* #### `GAMMA` &ensp; (>1.0) &ensp; [none]
+<a name="OPT__BC_FLU_XM"></a>
+* #### `OPT__BC_FLU_XM` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
     * **Description:**
-Ideal gas ratio of specific heats (i.e., adiabatic index).
+Fluid boundary conditions on the -x face of the simulation box.
+For the user-specified (i.e., inflow) boundary conditions, edit
+`Fluid/Flu_BoundaryCondition_User.cpp` or a problem-specific function.
     * **Restriction:**
-Isothermal equation of state (i.e., `GAMMA=1.0`) is not supported.
+Periodic boundary conditions cannot be used together with other types of
+boundary conditions.
 
 <a name="MOLECULAR_WEIGHT"></a>
 * #### `MOLECULAR_WEIGHT` &ensp; (>0.0) &ensp; [0.6]
