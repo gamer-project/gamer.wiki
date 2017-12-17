@@ -22,27 +22,33 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
     * **Description:**
 Total number of MPI processes.
     * **Restriction:**
-Currently there are several restrictions on the combination of
-([MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
-[MPI_NRANK_Y](#MPI_NRANK_Y), [MPI_NRANK_Z](#MPI_NRANK_Z)).
 See [Constraints on the Number of MPI Processes](#constraints-on-the-number-of-mpi-processes)
 for details. 
 
-
 <a name="MPI_NRANK_X"></a>
-* #### `MPI_NRANK_X` &ensp; () &ensp; []
+* #### `MPI_NRANK_X` &ensp; (&#8805;1) &ensp; [none]
     * **Description:**
+Number of MPI processes along the x-direction for the rectangular
+domain decomposition adopted when constructing the initial condition.
     * **Restriction:**
+See [Constraints on the Number of MPI Processes](#constraints-on-the-number-of-mpi-processes)
+for details. This parameter is useless during restart (i.e.,
+[[OPT__INIT | Runtime Parameters:-Initialization#OPT__INIT]]=2).
 
 <a name="MPI_NRANK_Y"></a>
-* #### `MPI_NRANK_Y` &ensp; () &ensp; []
+* #### `MPI_NRANK_Y` &ensp; (&#8805;1) &ensp; [none]
     * **Description:**
+Similar to [MPI_NRANK_X](#MPI_NRANK_X), but along the y-direction.
     * **Restriction:**
+Same as the restriction on [MPI_NRANK_X](#MPI_NRANK_X).
 
 <a name="MPI_NRANK_Z"></a>
-* #### `MPI_NRANK_Z` &ensp; () &ensp; []
+* #### `MPI_NRANK_Z` &ensp; (&#8805;1) &ensp; [none]
     * **Description:**
+Similar to [MPI_NRANK_X](#MPI_NRANK_X), but along the z-direction.
     * **Restriction:**
+Same as the restriction on [MPI_NRANK_X](#MPI_NRANK_X).
+
 
 <a name="OMP_NTHREAD"></a>
 * #### `OMP_NTHREAD` &ensp; () &ensp; []
@@ -73,20 +79,29 @@ for details.
 ## Remarks
 
 ### Constraints on the Number of MPI Processes
+There are currently several restrictions on the adopted combination of
+([MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
+[MPI_NRANK_Y](#MPI_NRANK_Y), [MPI_NRANK_Z](#MPI_NRANK_Z)) and
+([[NX0_TOT_X | Runtime Parameters:-General#NX0_TOT_X]],
+ [[NX0_TOT_Y | Runtime Parameters:-General#NX0_TOT_Y]],
+ [[NX0_TOT_Z | Runtime Parameters:-General#NX0_TOT_Z]]).
 One must ensure
 * **`MPI_NRANK == MPI_NRANK_X*MPI_NRANK_Y*MPI_NRANK_Z`**
 * **`(NX0_TOT_? / MPI_NRANK_?) % 16 == 0`, where `?` represents `X/Y/Z`
-and `%` is the integer modulus operator.**
+and `%` is the integer modulus operator**
+* **`MPI_NRANK` must be the same as the number of MPI processes specified by `mpirun` (or other similar commands)**
 
 For example, for
 ```
-NX0_TOT_X        32      # number of root-level cells along x
-NX0_TOT_Y        32      # number of root-level cells along y
-NX0_TOT_Z        32      # number of root-level cells along z
+NX0_TOT_X        96      # number of root-level cells along x
+NX0_TOT_Y        64      # number of root-level cells along y
+NX0_TOT_Z        16      # number of root-level cells along z
 ```
+one can only set `MPI_NRANK_X=1/2/3`, `MPI_NRANK_Y=1/2/4`, and `MPI_NRANK_Z=1`.
+If adopting `MPI_NRANK_X=3`, `MPI_NRANK_Y=2`, and `MPI_NRANK_Z=1`, one must set
+`MPI_NRANK=3*2*1=6` and run the program with `mpirun -np 6` (or other similar commands).
 
-one must set `NX0_TOT_?` to 1 or 2. These restrictions will
-be removed in the near future.
+These restrictions will be removed in the near future.
 
 
 <br>
