@@ -61,4 +61,4 @@ TBF.
 <br>
 
 ## Links
-* [[Runtime Parameters -- input file format and other details | Runtime Parameters]]
+* [[Main page of Runtime Parameters | Runtime Parameters]]
