@@ -26,7 +26,9 @@ Other related parameters:
 [[OPT__FLAG_NPAR_PATCH | Refinement#OPT__FLAG_NPAR_PATCH]], &nbsp;
 [[OPT__FLAG_NPAR_CELL | Refinement#OPT__FLAG_NPAR_CELL]], &nbsp;
 [[OPT__FLAG_PAR_MASS_CELL | Refinement#OPT__FLAG_PAR_MASS_CELL]], &nbsp;
-[[OPT__PARTICLE_COUNT | Refinement#OPT__PARTICLE_COUNT]] &nbsp;
+[[OPT__PARTICLE_COUNT | Refinement#OPT__PARTICLE_COUNT]], &nbsp;
+[[LB_INPUT__PAR_WEIGHT | MPI and OpenMP#LB_INPUT__PAR_WEIGHT]], &nbsp;
+[[OPT__CK_PARTICLE | Runtime Parameters:-Miscellaneous#OPT__CK_PARTICLE]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
