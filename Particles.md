@@ -24,7 +24,7 @@ Other related parameters:
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
- <a name="PAR_INIT"></a>
+<a name="PAR_INIT"></a>
 * #### `PAR_INIT` &ensp; (1=function, 2=restart, 3="PAR_START" file) &ensp; [none]
     * **Description:**
 Initialization methods for particles.
