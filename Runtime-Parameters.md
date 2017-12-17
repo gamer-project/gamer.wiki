@@ -4,13 +4,22 @@ TBF.
 
 
 ## Parameter List
-* [[All]] -- List all parameters in alphabetical order.
-* [[General | Runtime Parameters:-General]] -- General parameters like simulation box size, root-level grid, end time...
+* [[All]]
+-- List all parameters in alphabetical order.
+
+* [[General | Runtime Parameters:-General]]
+-- General parameters such as simulation box size, root-level grid, end time...
+
 * [[Units]]
-* [[Initialization | Runtime Parameters: Initialization]]
+
+* [[Initialization | Runtime Parameters:-Initialization]]
+
 * [[Hydro]]
+
 * [[Gravity]]
-* [[Miscellaneous]]
+
+* [[Miscellaneous | Runtime Parameters:-Miscellaneous]]
+-- Miscellaneous parameters such as timing options, log file options, self-checking options...
 
 
 <!---
