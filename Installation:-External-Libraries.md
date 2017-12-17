@@ -48,16 +48,18 @@ GAMER uses [GRACKLE](http://grackle.readthedocs.io/en/latest/index.html)
 for the chemistry and radiative processes. It must be configured with a
 consistent floating-point accuracy as GAMER using
 
-    make precision-{32,64}
+    > make precision-{32,64}
 
 Specifically, configure GRACKLE with `make precision-64/32` when
-GAMER is compiled with/without the option `FLOAT8`, respectively.
+compiling GAMER with/without the option
+[[FLOAT8 | Installation: Simulation-Options#FLOAT8]], respectively.
 
-In addition, when OpenMP is enabled in GAMER (i.e., with the
-compile-time option `OPENMP`), GRACKLE must be configured with OpenMP
+In addition, when enabling OpenMP in GAMER (i.e., with the
+compile-time option [[OPENMP | Installation: Simulation-Options#OPENMP]]),
+GRACKLE must be configured with OpenMP
 support as well using
 
-    make omp-on
+    > make omp-on
 
 <br>
 
