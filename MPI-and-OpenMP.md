@@ -62,11 +62,6 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
     * **Description:**
     * **Restriction:**
 
-<a name=""></a>
-* #### `` &ensp; () &ensp; []
-    * **Description:**
-    * **Restriction:**
-
 
 ## Remarks
 
