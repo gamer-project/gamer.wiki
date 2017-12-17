@@ -18,9 +18,16 @@ Other related parameters:
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="MPI_NRANK"></a>
-* #### `MPI_NRANK` &ensp; () &ensp; []
+* #### `MPI_NRANK` &ensp; (&#8805;1) &ensp; [none]
     * **Description:**
+Total number of MPI processes.
     * **Restriction:**
+Currently there are several restrictions on the combination of
+([MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
+[MPI_NRANK_Y](#MPI_NRANK_Y), [MPI_NRANK_Z](#MPI_NRANK_Z)).
+See [Constraints on the Number of MPI Processes](#constraints-on-the-number-of-mpi-processes)
+for details. 
+
 
 <a name="MPI_NRANK_X"></a>
 * #### `MPI_NRANK_X` &ensp; () &ensp; []
@@ -65,14 +72,8 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 
 ## Remarks
 
-### External Library Configurations
-Make sure that both the external libraries FFTW2
-(required by the compile-time option [[GRAVITY | Installation: Simulation-Options#GRAVITY]])
-and GRACKLE
-(required by the compile-time option [[SUPPORT_GRACKLE| Installation: Simulation-Options#SUPPORT_GRACKLE]])
-are configured consistently with GAMER. See
-[[Library Configurations | Installation:-External-Libraries#library-configurations]]
-for details.
+### Constraints on the Number of MPI Processes
+
 
 
 
