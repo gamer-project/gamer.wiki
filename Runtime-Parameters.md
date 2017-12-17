@@ -8,7 +8,7 @@ TBF.
 -- List all parameters in alphabetical order.
 
 * [[General | Runtime Parameters:-General]]
--- General parameters such as simulation box size, root-level grid, end time...
+-- General parameters such as simulation box size, root-level grid, simulation end time...
 
 * [[Units]]
 
@@ -19,7 +19,7 @@ TBF.
 * [[Gravity]]
 
 * [[Miscellaneous | Runtime Parameters:-Miscellaneous]]
--- Miscellaneous parameters such as timing options, log file options, self-checking options...
+-- Miscellaneous parameters such as timing, log file, and self-checking options...
 
 
 <!---
