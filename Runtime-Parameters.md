@@ -8,7 +8,7 @@ TBF.
 -- List all parameters in alphabetical order.
 
 * [[General | Runtime Parameters:-General]]
--- General parameters such as simulation domain, root-level grid, simulation end time...
+-- Parameters applicable to all simulations, such as simulation domain, root-level grid, simulation end time...
 
 * [[Units]]
 
