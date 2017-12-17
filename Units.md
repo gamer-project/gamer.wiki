@@ -1,19 +1,18 @@
-TBF.
 
 ## Compilation Options
 
-Related options: none
+Related options:
+[[COMOVING | Installation: Simulation-Options#COMOVING]] &nbsp;
 
 ## Runtime Parameters
 
 Parameters described on this page:
 [OPT__UNIT](#OPT__UNIT), &nbsp;
-[UNIT_L](#), &nbsp;
-[UNIT_M](#), &nbsp;
-[UNIT_T](#), &nbsp;
-[UNIT_V](#), &nbsp;
-[UNIT_D](#), &nbsp;
-
+[UNIT_L](#UNIT_L), &nbsp;
+[UNIT_M](#UNIT_M), &nbsp;
+[UNIT_T](#UNIT_T), &nbsp;
+[UNIT_V](#UNIT_V), &nbsp;
+[UNIT_D](#UNIT_D) &nbsp;
 
 Other related parameters: 
 [[NEWTON_G| GRAVITY#NEWTON_G]], &nbsp;
@@ -22,43 +21,95 @@ Other related parameters:
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
- <a name="OPT__UNIT"></a>
-* #### `OPT__UNIT` &ensp; () &ensp; []
+<a name="OPT__UNIT"></a>
+* #### `OPT__UNIT` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Enable code units. One must also set exactly *three* units among
+[UNIT_L](#UNIT_L), [UNIT_M](#UNIT_M), [UNIT_T](#UNIT_T), [UNIT_V](#UNIT_V), [UNIT_D](#UNIT_D)
+(unless the compilation option [[COMOVING | Installation: Simulation-Options#COMOVING]]
+is adopted; see [Units in Cosmological Simulations](#units-in-cosmological-simulations) for details).
     * **Restriction:**
+It will be turned on automatically when enabling the compilation option
+[[COMOVING | Installation: Simulation-Options#COMOVING]].
 
- <a name="UNIT_L"></a>
-* #### `UNIT_L` &ensp; () &ensp; []
+<a name="UNIT_L"></a>
+* #### `UNIT_L` &ensp; (>0.0; &#8804;0.0 &#8594; set by other units) &ensp; [none]
     * **Description:**
+Length unit in CGS.
     * **Restriction:**
+It will be overwritten when enabling the compilation option
+[[COMOVING | Installation: Simulation-Options#COMOVING]].
+See [Units in Cosmological Simulations](#units-in-cosmological-simulations)
+for details.
 
- <a name="UNIT_M"></a>
-* #### `UNIT_M` &ensp; () &ensp; []
+<a name="UNIT_M"></a>
+* #### `UNIT_M` &ensp; (>0.0; &#8804;0.0 &#8594; set by other units) &ensp; [none]
     * **Description:**
+Mass unit in CGS.
     * **Restriction:**
+It will be overwritten when enabling the compilation option
+[[COMOVING | Installation: Simulation-Options#COMOVING]].
+See [Units in Cosmological Simulations](#units-in-cosmological-simulations)
+for details.
 
- <a name="UNIT_T"></a>
-* #### `UNIT_T` &ensp; () &ensp; []
+<a name="UNIT_T"></a>
+* #### `UNIT_T` &ensp; (>0.0; &#8804;0.0 &#8594; set by other units) &ensp; [none]
     * **Description:**
+Time unit in CGS.
     * **Restriction:**
+It will be overwritten when enabling the compilation option
+[[COMOVING | Installation: Simulation-Options#COMOVING]].
+See [Units in Cosmological Simulations](#units-in-cosmological-simulations)
+for details.
 
- <a name="UNIT_V"></a>
-* #### `UNIT_V` &ensp; () &ensp; []
+<a name="UNIT_V"></a>
+* #### `UNIT_V` &ensp; (>0.0; &#8804;0.0 &#8594; set by other units) &ensp; [none]
     * **Description:**
+Velocity unit in CGS.
     * **Restriction:**
+It will be overwritten when enabling the compilation option
+[[COMOVING | Installation: Simulation-Options#COMOVING]].
+See [Units in Cosmological Simulations](#units-in-cosmological-simulations)
+for details.
 
- <a name="UNIT_D"></a>
-* #### `UNIT_D` &ensp; () &ensp; []
+<a name="UNIT_D"></a>
+* #### `UNIT_D` &ensp; (>0.0; &#8804;0.0 &#8594; set by other units) &ensp; [none]
     * **Description:**
+Mass density unit in CGS.
     * **Restriction:**
+It will be overwritten when enabling the compilation option
+[[COMOVING | Installation: Simulation-Options#COMOVING]].
+See [Units in Cosmological Simulations](#units-in-cosmological-simulations)
+for details.
+
 
 ## Remarks
 
 ### Unit Consistency
-TBF.
+When enabling units (i.e., [OPT__UNIT](#OPT__UNIT)=1), all input values
+(e.g., runtime parameters, refinement thresholds, and initial conditions)
+must be set consistently with the adopted unit system unless otherwise
+specified. All input physical constants (e.g.,
+[[NEWTON_G| GRAVITY#NEWTON_G]],
+[[ELBDM_MASS | Wave Dark Matter#ELBDM_MASS]], and
+[[ELBDM_PLANCK_CONST | Wave Dark Matter#ELBDM_PLANCK_CONST]])
+will be reset automatically to conform to the adopted unit system.
+
+The code does not distinguish external and internal units;
+In other words, all internal variables in the code should also conform to
+the same unit system (except for the predefined
+[physical constants](#physical-constants)).
 
 ### Physical Constants
+Some physical constants in CGS units are predefined in the header
+`include/PhysicalConstant.h` with the prefix `Const_`. They can be
+useful for unit conversion.
+For example, to convert particle velocity `vel_code` from code units
+to km/s, one can use `vel_kms = vel_code*UNIT_V*Const_s/Const_km;`.
+
+### Units in Cosmological Simulations
 TBF.
+
 
 <br>
 
