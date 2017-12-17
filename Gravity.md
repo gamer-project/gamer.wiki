@@ -37,6 +37,11 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
     * **Description:**
 Gravity boundary condition.
     * **Restriction:**
+Periodic boundary conditions in gravity cannot be used together with
+non-periodic boundary conditions in hydrodynamics. Similarly, isolated
+bounday conditions in gravity cannot be used together with periodic
+boundary conditions in hydrodynamics. See, e.g.,
+[[OPT__BC_FLU_XM | Hydro#OPT__BC_FLU_XM]].
 
 <a name="GFUNC_COEFF0"></a>
 * #### `GFUNC_COEFF0` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [depend]
