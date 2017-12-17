@@ -12,6 +12,12 @@ Related options:
 
 Parameters described on this page:
 [PAR_INIT](#PAR_INIT), &nbsp;
+[PAR_NPAR](#PAR_NPAR), &nbsp;
+[PAR_INTERP](#PAR_INTERP), &nbsp;
+[PAR_INTEG](#PAR_INTEG), &nbsp;
+[PAR_IMPROVE_ACC](#PAR_IMPROVE_ACC), &nbsp;
+[PAR_PREDICT_POS](#PAR_PREDICT_POS), &nbsp;
+[PAR_REMOVE_CELL](#PAR_REMOVE_CELL) &nbsp;
 
 Other related parameters:
 [[DT__PARVEL | Timestep#DT__PARVEL]], &nbsp;
