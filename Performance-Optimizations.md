@@ -2,9 +2,12 @@ TBF.
 
 
 <!---
-GPU
+# GPU
+Single/double precision
+GPU parameters
+CUDA MPS
 
-Hybrid MPI/OpenMP
+# Hybrid MPI/OpenMP
 
-Load balancing
+# Load balancing
 --->
