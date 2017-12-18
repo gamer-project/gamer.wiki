@@ -4,7 +4,8 @@ Parameters described on this page:
 [OPT__INIT](#OPT__INIT), &nbsp;
 
 Other related parameters:
-[[PAR_INIT | Particles#PAR_INIT]] &nbsp;
+[[PAR_INIT | Particles#PAR_INIT]], &nbsp;
+[[OPT__INIT_GRID_WITH_OMP | MPI and OpenMP#OPT__INIT_GRID_WITH_OMP]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
