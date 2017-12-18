@@ -75,10 +75,18 @@ Same as the restriction on [MPI_NRANK_X](#MPI_NRANK_X).
     * **Description:**
     * **Restriction:**
 
+<a name="OPT__INIT_GRID_WITH_OMP"></a>
+* #### `OPT__INIT_GRID_WITH_OMP` &ensp; () &ensp; []
+    * **Description:**
+    * **Restriction:**
+
+
+
 
 ## Remarks
 
 ### Constraints on the Number of MPI Processes
+
 There are currently several restrictions on the adopted combination of
 ([MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
 [MPI_NRANK_Y](#MPI_NRANK_Y), [MPI_NRANK_Z](#MPI_NRANK_Z)) and
@@ -105,6 +113,43 @@ These restrictions will be removed in the near future.
 
 
 ### Hybrid MPI/OpenMP/GPU
+
+The code does not pose any restrictions on the ratio between the number
+of MPI processes per node and the number of OpenMP threads associated
+with each MPI process. When using GPUs, the most straightforward way is
+to set the total number of MPI processes ([MPI_NRANK](#MPI_NRANK)) equal
+to the total number of GPUs you want to use, and then set the number of
+OpenMP threads per process ([OMP_NTHREAD](#OMP_NTHREAD)) equal to the
+ratio between the number of CPU cores per node and the number of GPUs per
+node.
+
+For example, to run a job using 8 nodes, each of which is composed of 2
+10-core CPUs and 2 GPUs, you could consider adopting `MPI_NRANK=16` and
+`OMP_NTHREAD=10`. This will allow different MPI processes to use different
+10-core CPUs and GPUs, and different OpenMP threads of the same MPI process
+to use different CPU cores of the same CPU.
+See also [MPI Binding and Thread Affinity](#mpi-binding-and-thread-affinity)
+carefully.
+
+Depending on your system specications, it might be beneficial to allow
+multiple MPI processes to access the same GPU, for example, using CUDA
+Multi-Process Service (MPS).
+
+
+See ... for GPU ID mapping
+
+
+### MPI Binding and Thread Affinity
+
+MPI binding
+
+It is also important
+to take into account thread anity and non-uniform
+memory access (NUMA). Generally, it is recommended to
+have OpenMP threads running in a same NUMA domain to
+improve memory anity. But one needs to experiment with
+dierent congurations to ne-tune the overall performance
+
 
 
 
