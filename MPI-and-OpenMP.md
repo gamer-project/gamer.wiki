@@ -52,9 +52,9 @@ Same as the restriction on [MPI_NRANK_X](#MPI_NRANK_X).
 <a name="OMP_NTHREAD"></a>
 * #### `OMP_NTHREAD` &ensp; (&#8805;1; <1 &#8594; set to default ) &ensp; [max]
     * **Description:**
-Number of OpenMP threads per MPI process. The default is set to the
-maximum number of threads available, which can be controlled by the
-environment variable `OMP_NUM_THREADS`.
+Number of OpenMP threads associated with each MPI process. The default
+is set to the maximum number of threads available, which can be controlled
+by the environment variable `OMP_NUM_THREADS`.
 Having `OMP_NTHREAD=1` is equivalent to disabling the OpenMP parallelization.
 See also [Hybrid MPI/OpenMP/GPU](#hybrid-mpiopenmpgpu) and
 [MPI Binding and Thread Affinity](#mpi-binding-and-thread-affinity).
@@ -151,12 +151,47 @@ carefully.
 
 ### MPI Binding and Thread Affinity
 
-MPI binding
+It is important to ensure that different MPI processes and OpenMP
+threads access different CPU cores. Please consult with the
+documentation of your system. One straightforward way to
+validate it is to use the Linux command `top` and type `1` to
+check whether the CPU usage of ALL cores is close to 100%.
+
+One can also validate the MPI and OpenMP binding by searching for the
+keyword "OpenMP" in the log file `Record__Note`. The following example
+adopts `MPI_NRANK=8` and `OMP_NTHREAD=10` to run a job on 4 nodes
+named golub121-124, each of which is composed of 2 10-core CPUs and 2 GPUs:
+```
+OpenMP Diagnosis
+***********************************************************************************
+OMP__SCHEDULE                   DYNAMIC
+OMP__SCHEDULE_CHUNK_SIZE        1
+OMP__NESTED                     OFF
+
+CPU core IDs of all OpenMP threads (tid == thread ID):
+------------------------------------------------------------------------
+ Rank        Host  NThread  tid-00  tid-01  tid-02  tid-03  tid-04  tid-05  tid-06  tid-07  tid-08  tid-09
+    0    golub121       10       0       2       4       6       8      10      12      14      16      18
+    1    golub121       10       1       3       5       7       9      11      13      15      17      19
+    2    golub122       10       0       2       4       6       8      10      12      14      16      18
+    3    golub122       10       1       3       5       7       9      11      13      15      17      19
+    4    golub123       10       0       2       4       6       8      10      12      14      16      18
+    5    golub123       10       1       3       5       7       9      11      13      15      17      19
+    6    golub124       10       0       2       4       6       8      10      12      14      16      18
+    7    golub124       10       1       3       5       7       9      11      13      15      17      19
+***********************************************************************************
+```
+Check the following things:
+* **The number under `NThread` is the same as the runtime parameter
+[OMP_NTHREAD](#OMP_NTHREAD)**
+* **Different OpenMP threads use different CPU cores**
+
+
 
 It is also important
-to take into account thread anity and non-uniform
+to take into account thread affinity and non-uniform
 memory access (NUMA). Generally, it is recommended to
-have OpenMP threads running in a same NUMA domain to
+have OpenMP threads running in the same NUMA domain to
 improve memory anity. But one needs to experiment with
 dierent congurations to ne-tune the overall performance
 
