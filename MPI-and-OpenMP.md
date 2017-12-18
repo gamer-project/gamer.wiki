@@ -152,10 +152,11 @@ carefully.
 ### MPI Binding and Thread Affinity
 
 It is important to ensure that different MPI processes and OpenMP
-threads access different CPU cores. Please consult with the
-documentation of your system. One straightforward way to
-validate it is to use the Linux command `top` and type `1` to
-check whether the CPU usage of ALL cores is close to 100%.
+threads access different CPU cores. The recommended setup can vary
+from system to system. So please check your system documentation.
+One straightforward way to validate it is to use the Linux command
+`top` and type `1` to check whether the CPU usage of ALL cores is
+close to 100%.
 
 One can also validate the MPI and OpenMP binding by searching for the
 keyword "OpenMP" in the log file `Record__Note`. The following example
@@ -186,16 +187,30 @@ Check the following things:
 [OMP_NTHREAD](#OMP_NTHREAD)**
 * **Different OpenMP threads use different CPU cores**
 
-To achieve an optimal performance, it is also important
-to take into account thread affinity and non-uniform
-memory access (NUMA). Generally, it is recommended to
-have OpenMP threads running in the same NUMA domain to
-improve memory anity. But one needs to experiment with
-dierent congurations to ne-tune the overall performance
-
-lscpu
-
-consult with the documentation of your system
+To achieve an optimal performance, it is also important to take into
+account thread affinity and non-uniform memory access (NUMA).
+Generally, it is recommended to have OpenMP threads running in the
+same NUMA domain to improve memory affinity. But one still needs
+to experiment with different congurations to fine-tune the performance.
+The Linux command `lscpu` can be used to display information about
+your CPU architecture. For example, on a node with 2 10-core CPUs
+(as the example given above), it shows
+```
+...
+CPU(s):                20
+On-line CPU(s) list:   0-19
+Thread(s) per core:    1
+Core(s) per socket:    10
+Socket(s):             2
+NUMA node(s):          2
+...
+NUMA node0 CPU(s):     0,2,4,6,8,10,12,14,16,18
+NUMA node1 CPU(s):     1,3,5,7,9,11,13,15,17,19
+```
+By comparing it with the thread binding information (recorded in
+the log file `Record__Note` as described above), it confirms that
+in this example different threads in the same MPI process run
+in the same NUM domain.
 
 
 <br>
