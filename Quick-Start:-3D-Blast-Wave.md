@@ -144,7 +144,7 @@ Data_000004  Data_000009  Diag_000003  Diag_000008  Input__TestProb     Record__
 ```
 
 8\. Validate the OpenMP configuration by following step 5 in
-[[Quick Start: 1D Shock Tube -- CPU-only with OpenMP | Quick-Start:-1D-Shock-Tube#cpy-only-with-openmp]].
+[[Quick Start: 1D Shock Tube -- CPU-only with OpenMP | Quick-Start:-1D-Shock-Tube#cpu-only-with-openmp]].
 The example setup given above leads to something like
 ```
 OpenMP Diagnosis
