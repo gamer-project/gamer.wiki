@@ -186,14 +186,14 @@ Check the following things:
 [OMP_NTHREAD](#OMP_NTHREAD)**
 * **Different OpenMP threads use different CPU cores**
 
-
-
-It is also important
+To achieve an optimal performance, it is also important
 to take into account thread affinity and non-uniform
 memory access (NUMA). Generally, it is recommended to
 have OpenMP threads running in the same NUMA domain to
 improve memory anity. But one needs to experiment with
 dierent congurations to ne-tune the overall performance
+
+lscpu
 
 consult with the documentation of your system
 
