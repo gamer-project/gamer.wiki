@@ -49,9 +49,19 @@ Similar to [MPI_NRANK_X](#MPI_NRANK_X), but along the z-direction.
     * **Restriction:**
 Same as the restriction on [MPI_NRANK_X](#MPI_NRANK_X).
 
-
 <a name="OMP_NTHREAD"></a>
-* #### `OMP_NTHREAD` &ensp; () &ensp; []
+* #### `OMP_NTHREAD` &ensp; (&#8805;1; <1 &#8594; set to default ) &ensp; [max]
+    * **Description:**
+Number of OpenMP threads per MPI process. Having `OMP_NTHREAD=1` is
+equivalent to disabling the OpenMP parallelization.
+See also [Hybrid MPI/OpenMP/GPU](#hybrid-mpiopenmpgpu) and
+[MPI Binding and Thread Affinity](#mpi-binding-and-thread-affinity).
+    * **Restriction:**
+Only applicable when enabling the compilation option
+[[OPENMP | Installation: Simulation-Options#OPENMP]].
+
+<a name="OPT__INIT_GRID_WITH_OMP"></a>
+* #### `OPT__INIT_GRID_WITH_OMP` &ensp; () &ensp; []
     * **Description:**
     * **Restriction:**
 
@@ -75,10 +85,6 @@ Same as the restriction on [MPI_NRANK_X](#MPI_NRANK_X).
     * **Description:**
     * **Restriction:**
 
-<a name="OPT__INIT_GRID_WITH_OMP"></a>
-* #### `OPT__INIT_GRID_WITH_OMP` &ensp; () &ensp; []
-    * **Description:**
-    * **Restriction:**
 
 
 
@@ -128,7 +134,6 @@ For example, to run a job using 8 nodes, each of which is composed of 2
 `OMP_NTHREAD=10`. This will allow different MPI processes to use different
 10-core CPUs and GPUs, and different OpenMP threads of the same MPI process
 to use different CPU cores of the same CPU.
-
 
 Depending on the system specifications, it might be beneficial to allow
 multiple MPI processes to access the same GPU. For instance, for the example
