@@ -152,7 +152,7 @@ CPU core IDs of all OpenMP threads (tid == thread ID):
 ```
 Check the following things:
 * The number under `NThread` is the same as the runtime
-parmameter `OMP_NTHREAD` you just set
+parameter `OMP_NTHREAD` you just set
 * Different threads use different CPU cores
 
 6\. Check the performance. It should be about `OMP_NTHREAD` times faster
