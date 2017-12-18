@@ -23,7 +23,10 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 Total number of MPI processes.
     * **Restriction:**
 See [Constraints on the Number of MPI Processes](#constraints-on-the-number-of-mpi-processes)
-for details. 
+for details.
+This parameter will be automatically reset to 1 when enabling the compilation option
+[[SERIAL | Installation: Simulation-Options#SERIAL]].
+
 
 <a name="MPI_NRANK_X"></a>
 * #### `MPI_NRANK_X` &ensp; (&#8805;1) &ensp; [none]
@@ -33,7 +36,9 @@ domain decomposition adopted when constructing the initial condition.
     * **Restriction:**
 See [Constraints on the Number of MPI Processes](#constraints-on-the-number-of-mpi-processes)
 for details. This parameter is useless during restart (i.e.,
-[[OPT__INIT | Runtime Parameters:-Initialization#OPT__INIT]]=2).
+[[OPT__INIT | Runtime Parameters:-Initialization#OPT__INIT]]=2)
+and will be automatically reset to 1 when enabling the compilation option
+[[SERIAL | Installation: Simulation-Options#SERIAL]].
 
 <a name="MPI_NRANK_Y"></a>
 * #### `MPI_NRANK_Y` &ensp; (&#8805;1) &ensp; [none]
