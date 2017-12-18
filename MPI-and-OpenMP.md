@@ -78,27 +78,50 @@ Only applicable when enabling the compilation option
 [[OPENMP | Installation: Simulation-Options#OPENMP]].
 
 <a name="LB_INPUT__WLI_MAX"></a>
-* #### `LB_INPUT__WLI_MAX` &ensp; () &ensp; []
+* #### `LB_INPUT__WLI_MAX` &ensp; (&#8805;0.0) &ensp; [0.1]
     * **Description:**
+Weighted load imbalancing (WLI) threshold. Patches on all levels will
+be redistributed among different MPI processes when the WLI factor is
+estimated to be higher than a given threshold. See
+[[Performance Optimizations: Load Balancing | Performance Optimizations:-Load-Balancing]]
+for details.
     * **Restriction:**
+Only applicable when enabling the compilation option
+[[LOAD_BALANCE | Installation: Simulation-Options#LOAD_BALANCE]].
 
 <a name="LB_INPUT__PAR_WEIGHT"></a>
-* #### `LB_INPUT__PAR_WEIGHT` &ensp; () &ensp; []
+* #### `LB_INPUT__PAR_WEIGHT` &ensp; (&#8805;0.0) &ensp; [0.0]
     * **Description:**
+Load balancing weight of one particle over one cell. It is used
+to improve load balancing for the simulations with particles. See
+[[Performance Optimizations: Load Balancing | Performance Optimizations:-Load-Balancing]]
+for details. The typical values are 1.0 ~ 2.0.
     * **Restriction:**
+Only applicable when enabling the compilation options
+[[LOAD_BALANCE | Installation: Simulation-Options#LOAD_BALANCE]] and
+[[PARTICLE | Installation: Simulation-Options#PARTICLE]].
 
 <a name="OPT__RECORD_LOAD_BALANCE"></a>
-* #### `OPT__RECORD_LOAD_BALANCE` &ensp; () &ensp; []
+* #### `OPT__RECORD_LOAD_BALANCE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Record the load balancing information in the log file `Record__LoadBalance`.
     * **Restriction:**
+Only applicable when enabling the compilation option
+[[LOAD_BALANCE | Installation: Simulation-Options#LOAD_BALANCE]].
 
 <a name="OPT__MINIMIZE_MPI_BARRIER"></a>
-* #### `OPT__MINIMIZE_MPI_BARRIER` &ensp; () &ensp; []
+* #### `OPT__MINIMIZE_MPI_BARRIER` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Minimize the MPI synchronization between grid and particle routines
+to improve load balancing. It can improve the performance notably,
+especially for the simulations with particles.
     * **Restriction:**
-
-
-
+For the simulations with particles, one must enable the compilation option
+[[STORE_POT_GHOST | Installation: Simulation-Options#STORE_POT_GHOST]]. and
+set [[PAR_IMPROVE_ACC | Particles#PAR_IMPROVE_ACC]]=1.
+[[OPT__TIMING_BALANCE | Runtime Parameters:-Miscellaneous#OPT__TIMING_BALANCE]]
+must be disabled. In addition, it is currently recommended to disable
+[[AUTO_REDUCE_DT | Timestep#AUTO_REDUCE_DT]].
 
 
 ## Remarks
@@ -223,22 +246,14 @@ in this example different threads in the same MPI process do run
 in the same NUM domain.
 
 
+### OpenMP Support in GRACKLE
+See [[Library Configurations -- GRACKLE | Installation:-External-Libraries#grackle]]
+for how to enable OpenMP in GRACKLE.
+
+
 <br>
 
 ## Links
 * [[How to run the code | Running the code]]
+* [[How to install GRACKLE | Installation:-External-Libraries#grackle]]
 * [[Main page of Runtime Parameters | Runtime Parameters]]
-
-
-
-<!---
-How to set the number of threads
-1) OMP_NUM_THREADS environment variable
-2) OMP_NTHREAD runtime variable
-
-Grackle must be compiled with OpenMP as well
-
-See optimization
-
-Validate different threads are bound to different CPU cores
---->
