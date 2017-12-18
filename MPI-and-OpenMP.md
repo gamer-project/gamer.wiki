@@ -52,8 +52,10 @@ Same as the restriction on [MPI_NRANK_X](#MPI_NRANK_X).
 <a name="OMP_NTHREAD"></a>
 * #### `OMP_NTHREAD` &ensp; (&#8805;1; <1 &#8594; set to default ) &ensp; [max]
     * **Description:**
-Number of OpenMP threads per MPI process. Having `OMP_NTHREAD=1` is
-equivalent to disabling the OpenMP parallelization.
+Number of OpenMP threads per MPI process. The default is set to the
+maximum number of threads available, which can be controlled by the
+environment variable `OMP_NUM_THREADS`.
+Having `OMP_NTHREAD=1` is equivalent to disabling the OpenMP parallelization.
 See also [Hybrid MPI/OpenMP/GPU](#hybrid-mpiopenmpgpu) and
 [MPI Binding and Thread Affinity](#mpi-binding-and-thread-affinity).
     * **Restriction:**
