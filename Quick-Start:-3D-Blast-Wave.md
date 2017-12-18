@@ -77,14 +77,8 @@ OMP_NTHREAD      10      # number of OpenMP threads (<=0=auto -> omp_get_max_thr
 [[Constraints On the Number of MPI Processes | MPI-and-OpenMP#constraints-on-the-number-of-mpi-processes]]
 for details.**
 
-**Caution 2: the code does not pose any restrictions on the ratio
-between the number of MPI processes per node and the number of OpenMP
-threads associated with each MPI process. The most straightforward
-way is to set the total number of MPI processes (`MPI_NRANK`) equal to
-the total number of GPUs you want to use, and then set the number of
-OpenMP threads per process (`OMP_NTHREAD`) equal to the ratio between
-the number of CPU cores per node and the number of GPUs per node.
-See [[Hybrid MPI/OpenMP/GPU]] for details**
+**Caution 2: see [[Hybrid MPI/OpenMP/GPU | MPI-and-OpenMP#hybrid-mpiopenmpgpu]]
+for the recommended configuration of `MPI_NRANK` and `OMP_NTHREAD`.**
 
 6\. Run the code with MPI (e.g., `mpirun, mpiexec, aprun`).
 Please consult the documentation of your system, especially about
