@@ -1,5 +1,7 @@
 TBF.
 
+* [[Load Balancing | Performance Optimizations:-Load-Balancing]]
+
 
 <!---
 # GPU
@@ -8,6 +10,4 @@ GPU parameters
 CUDA MPS
 
 # Hybrid MPI/OpenMP
-
-# Load balancing
 --->
