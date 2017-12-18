@@ -63,9 +63,14 @@ Only applicable when enabling the compilation option
 [[OPENMP | Installation: Simulation-Options#OPENMP]].
 
 <a name="OPT__INIT_GRID_WITH_OMP"></a>
-* #### `OPT__INIT_GRID_WITH_OMP` &ensp; () &ensp; []
+* #### `OPT__INIT_GRID_WITH_OMP` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Whether or not to enable OpenMP when assigning the initial condition
+of different grid patches. In can be enabled in most cases unless,
+for example, the initial condition setup involves random numbers.
     * **Restriction:**
+Only applicable when enabling the compilation option
+[[OPENMP | Installation: Simulation-Options#OPENMP]].
 
 <a name="LB_INPUT__WLI_MAX"></a>
 * #### `LB_INPUT__WLI_MAX` &ensp; () &ensp; []
@@ -207,9 +212,9 @@ NUMA node(s):          2
 NUMA node0 CPU(s):     0,2,4,6,8,10,12,14,16,18
 NUMA node1 CPU(s):     1,3,5,7,9,11,13,15,17,19
 ```
-By comparing it with the thread binding information (recorded in
-the log file `Record__Note` as described above), it confirms that
-in this example different threads in the same MPI process run
+By comparing it with the thread binding information recorded in
+the log file `Record__Note` (as described above), it confirms that
+in this example different threads in the same MPI process do run
 in the same NUM domain.
 
 
