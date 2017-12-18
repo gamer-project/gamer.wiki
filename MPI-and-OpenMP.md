@@ -128,15 +128,18 @@ For example, to run a job using 8 nodes, each of which is composed of 2
 `OMP_NTHREAD=10`. This will allow different MPI processes to use different
 10-core CPUs and GPUs, and different OpenMP threads of the same MPI process
 to use different CPU cores of the same CPU.
-See also [MPI Binding and Thread Affinity](#mpi-binding-and-thread-affinity)
+
+
+Depending on the system specifications, it might be beneficial to allow
+multiple MPI processes to access the same GPU. For instance, for the example
+above, you could adopt `MPI_NRANK=32` and `OMP_NTHREAD=5`. This will allow
+two MPI processes to share the same GPUs while still allow different OpenMP
+threads of the same MPI process to use different CPU cores of the same CPU.
+See also [[Set and Validate GPU IDs | GPU#set-and-validate-gpu-ids]].
+
+Please also check
+[MPI Binding and Thread Affinity](#mpi-binding-and-thread-affinity)
 carefully.
-
-Depending on your system specications, it might be beneficial to allow
-multiple MPI processes to access the same GPU, for example, using CUDA
-Multi-Process Service (MPS).
-
-
-See ... for GPU ID mapping
 
 
 ### MPI Binding and Thread Affinity
@@ -150,7 +153,7 @@ have OpenMP threads running in a same NUMA domain to
 improve memory anity. But one needs to experiment with
 dierent congurations to ne-tune the overall performance
 
-
+consult with the documentation of your system
 
 
 <br>
@@ -171,6 +174,4 @@ Grackle must be compiled with OpenMP as well
 See optimization
 
 Validate different threads are bound to different CPU cores
-
-Related parameter: OPT__INIT_GRID_WITH_OMP
 --->
