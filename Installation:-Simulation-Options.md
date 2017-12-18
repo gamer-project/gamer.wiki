@@ -81,7 +81,7 @@ disabled). See the "Restriction" of each option carefully.**
 
 | Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
-| <a name="NLEVEL"></a> NLEVEL | &#8805; 1 | Maximum number of AMR levels including the root level. Do not confuse with the "MAX_LEVEL" runtime parameter described in [[General Parameters]]. | |
+| <a name="NLEVEL"></a> NLEVEL | &#8805; 1 | Maximum number of AMR levels including the root level. Do not confuse with the [[MAX_LEVEL \| Refinement#MAX_LEVEL]] runtime parameter. | |
 | <a name="MAX_PATCH"></a> MAX_PATCH | &#8805; 8 | Maximum number of patches that can be allocated on each AMR level (recommended value: 1000000 or even larger since it is not memory-consuming) | |
 | <a name="GPU"></a> GPU | | Enable GPU acceleration | Must specify GPU_ARCH as well; may need to set [[CUDA_PATH\|Installation: External Libraries]] |
 | <a name="GPU_ARCH"></a> GPU_ARCH | FERMI<br>KEPLER<br>MAXWELL<br>PASCAL | GPU architecture (see [CUDA GPU list](https://developer.nvidia.com/cuda-gpus) and [CUDA compute capability](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability)) | Must enable GPU; the Volta architecture is not supported yet |
@@ -90,9 +90,9 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="TIMING"></a> TIMING | | Measure the wall time of various GAMER routines (recommended) |
 | <a name="TIMING_SOLVER"></a> TIMING_SOLVER | | Measure the wall time of individual GPU solvers. It will disable the CPU/GPU overlapping and thus deteriorate performance notably. | Must enable TIMING |
 | <a name="FLOAT8"></a> FLOAT8 | | Enable double precision floating-point accuracy. Note that it will have a serious impact on performance. | |
-| <a name="SERIAL"></a> SERIAL | | Run GAMER in a serial mode (i.e., no MPI at all) | Must disable LOAD_BALANCE |
-| <a name="LOAD_BALANC"></a> LOAD_BALANCE | HILBERT | Enable load balancing using a space-filling curve (see [[MPI/OpenMP]]) | Must disable SERIAL; may need to set [[MPI_PATH\|Installation: External Libraries]] |
-| <a name="OPENMP"></a> OPENMP | | Enable OpenMP (see [[MPI/OpenMP]]) | Must set the compilation flag [[OPENMPFLAG\|Installation: Compiler and Flags]] |
+| <a name="SERIAL"></a> SERIAL | | Run GAMER in a serial mode (i.e., no MPI; but OpenMP is still supported) | Must disable LOAD_BALANCE |
+| <a name="LOAD_BALANC"></a> LOAD_BALANCE | HILBERT | Enable load balancing using a space-filling curve (see [[MPI and OpenMP]]) | Must disable SERIAL; may need to set [[MPI_PATH\|Installation: External Libraries]] |
+| <a name="OPENMP"></a> OPENMP | | Enable OpenMP (see [[MPI and OpenMP]]) | Must set the compilation flag [[OPENMPFLAG\|Installation: Compiler and Flags]] |
 | <a name="SUPPORT_HDF5"></a> SUPPORT_HDF5 | | Enable HDF5 output (see [[Output]]) | May need to set [[HDF5_PATH\|Installation: External Libraries]] |
 | <a name="SUPPORT_GSL"></a> SUPPORT_GSL | | Enable GNU scientific library | May need to set [[GSL_PATH\|Installation: External Libraries]] |
 | <a name="SUPPORT_LIBYT"></a> SUPPORT_LIBYT | | Enable inline analysis with [libyt](https://bitbucket.org/data-exp-lab/libyt) | Experimental |
