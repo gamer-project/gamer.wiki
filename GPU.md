@@ -22,3 +22,22 @@
 * #### `OPT__GPUID_SELECT` &ensp; () &ensp; []
     * **Description:**
     * **Restriction:**
+
+
+
+
+## Remarks
+
+### Set and Validate GPU IDs
+
+nvidia-smi -c (require root)
+
+
+
+
+
+<br>
+
+## Links
+* [[MPI and OpenMP | MPI and OpenMP]]
+* [[Main page of Runtime Parameters | Runtime Parameters]]
