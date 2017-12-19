@@ -28,16 +28,56 @@
 
 ## Remarks
 
+### Query GPUs
+
+To query all GPUs in a node, use the command
+``` bash
+> nvidiam-smi
+```
+Here is an example on a node with 2 Tesla K40m GPUs:
+```
++-----------------------------------------------------------------------------+
+| NVIDIA-SMI 375.66                 Driver Version: 375.66                    |
+|-------------------------------+----------------------+----------------------+
+| GPU  Name        Persistence-M| Bus-Id        Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp  Perf  Pwr:Usage/Cap|         Memory-Usage | GPU-Util  Compute M. |
+|===============================+======================+======================|
+|   0  Tesla K40m          Off  | 0000:05:00.0     Off |                    0 |
+| N/A   28C    P0    72W / 235W |   1071MiB / 11439MiB |     30%      Default |
++-------------------------------+----------------------+----------------------+
+|   1  Tesla K40m          Off  | 0000:42:00.0     Off |                    0 |
+| N/A   26C    P0    75W / 235W |   1071MiB / 11439MiB |     36%      Default |
++-------------------------------+----------------------+----------------------+
+
++-----------------------------------------------------------------------------+
+| Processes:                                                       GPU Memory |
+|  GPU       PID  Type  Process name                               Usage      |
+|=============================================================================|
+|    0     35286    C   ./gamer                                       1067MiB |
+|    1     35287    C   ./gamer                                       1067MiB |
++-----------------------------------------------------------------------------+
+```
+
+It shows that the
+[CUDA device compute mode](http://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html#group__CUDART__TYPES_1g7eb25f5413a962faad0956d92bae10d0)
+of both GPUs are set to `Default` (corresponding to `cudaComputeModeDefault`),
+and there are currently two running jobs using GPU ID 0 and 1, respectively.
+
+
 ### Set and Validate GPU IDs
+
 On a node with <var>N</var><sub>GPU</sub>, each GPU has a unique
 ID in the range 0 to <var>N</var><sub>GPU</sub>-1. GAMER uses the runtime
 parameter [OPT__GPUID_SELECT](#OPT__GPUID_SELECT) to set the GPU ID
 associated with each MPI process.
 
-* `OPT__GPUID_SELECT = -2`: set by CUDA runtime automatically. In most
-cases, it will set GPU ID to 0 unless the
-[CUDA device compute mode](http://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html#group__CUDART__TYPES_1g7eb25f5413a962faad0956d92bae10d0)
-is not 0 (`cudaComputeModeDefault`).
+* `OPT__GPUID_SELECT = -2`: set by CUDA runtime. Typically, this
+option should work together with the `cudaComputeModeExclusive`
+[CUDA device compute mode](http://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html#group__CUDART__TYPES_1g7eb25f5413a962faad0956d92bae10d0),
+by which different MPI ranks in the same node will be assigned with
+different GPUs automatically. Otherwise, all MPI ranks will use GPU 0,
+which is likely undesirable. The `cudaComputeModeExclusive` compute
+mode can be set by `nvidia-smi -c 1`, which requires root privileges.
 
 * `OPT__GPUID_SELECT = -1`: set by MPI ranks. Specifically, it will set GPU ID
 to **MPI_Rank % <var>N</var><sub>GPU</sub>**, where % is the integer modulus
@@ -54,11 +94,15 @@ can be found in the
 [Blue Waters User Guide](https://bluewaters.ncsa.illinois.edu/topology-considerations).
 Please also consult your system documentation.
 
-* `OPT__GPUID_SELECT >= 0`: simply set GPU ID equal to `OPT__GPUID_SELECT`.
+* `OPT__GPUID_SELECT >= 0`: simply set GPU ID to `OPT__GPUID_SELECT`.
 Valid inputs are 0 to <var>N</var><sub>GPU</sub>-1.
 
-3\. Validate the GPU settings by searching for the keyword "Device Diagnosis"
-in the log file `Record__Note`. You should see something like
+See also [[Hybrid MPI/OpenMP/GPU | MPI-and-OpenMP#hybrid-mpiopenmpgpu]].
+
+To validate the ID and configuration of the GPU adopted by each
+MPI process, search for the keyword "Device Diagnosis" in the log file
+`Record__Note` generated during the initialization of GAMER. You should
+see something like
 ```
 Device Diagnosis
 ***********************************************************************************
@@ -97,15 +141,8 @@ Concurrent Kernel Execution       : Yes
 GPU has ECC Support Enabled       : Yes
 ***********************************************************************************
 ```
-This example shows that we are running on the computing node "golub123"
-with 2 GPUs, and we are using the one with "GPU ID = 0",
-a "Tesla K40m" GPU.
-
-
-nvidia-smi -c (require root)
-
-
-
+This example shows that the MPI rank 0 is using GPU 0
+on the node "golub123", which has 2 GPUs in total.
 
 
 <br>
