@@ -33,29 +33,29 @@ On a node with <var>N</var><sub>GPU</sub>, each GPU has a unique
 ID in the range 0 to <var>N</var><sub>GPU</sub>-1. GAMER uses the runtime
 parameter [OPT__GPUID_SELECT](#OPT__GPUID_SELECT) to set the GPU ID
 associated with each MPI process.
-* `OPT__GPUID_SELECT=-2`: set by CUDA runtime automatically. In most
+
+* `OPT__GPUID_SELECT = -2`: set by CUDA runtime automatically. In most
 cases, it will set GPU ID to 0 unless the
 [CUDA device compute mode](http://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html#group__CUDART__TYPES_1g7eb25f5413a962faad0956d92bae10d0)
-is not set to 0 (`cudaComputeModeDefault`).
-* `OPT__GPUID_SELECT=-1`: set by MPI ranks. Specifically, it will set GPU ID
+is not 0 (`cudaComputeModeDefault`).
+
+* `OPT__GPUID_SELECT = -1`: set by MPI ranks. Specifically, it will set GPU ID
 to **MPI_Rank % <var>N</var><sub>GPU</sub>**, where % is the integer modulus
-operator. This is the recommended method when running on a system with
-multiple GPUs on each node. However, one must be careful about the order
-of MPI ranks among different nodes to ensure full utilization of all GPUs
-on each node. For example, if you have two MPI ranks with MPI_Rank=0 and 2
-running a node with <var>N</var><sub>GPU</sub>=2, the two ranks will both
-access GPU 0 (since both 0%2 and 2%2 are equal 0) and GPU 1 will become idle,
+operator. **This is the recommended method when running on a system with
+multiple GPUs on each node.** However, one must be careful about the order
+of MPI ranks among different nodes to ensure full utilization of all GPUs.
+For example, if you have two MPI ranks with MPI_Rank=0 and 2 running a node
+with <var>N</var><sub>GPU</sub>=2, both ranks will access GPU 0
+(since both 0%2 and 2%2 are equal to 0) and GPU 1 will become idle,
 which is undesirable. One straightforward approach is to adopt a
 "SMP-style" rank ordering, by which ranks are placed consecutively until the
-node is filled up, then on to the next node. Please consult your system
-documentation. 
+node is filled up, then on to the next node. More detailed illustration
+can be found in the
+[Blue Waters User Guide](https://bluewaters.ncsa.illinois.edu/topology-considerations).
+Please also consult your system documentation.
 
-https://bluewaters.ncsa.illinois.edu/topology-considerations
-
-
-
-
-
+* `OPT__GPUID_SELECT >= 0`: simply set GPU ID equal to `OPT__GPUID_SELECT`.
+Valid inputs are 0 to <var>N</var><sub>GPU</sub>-1.
 
 3\. Validate the GPU settings by searching for the keyword "Device Diagnosis"
 in the log file `Record__Note`. You should see something like
