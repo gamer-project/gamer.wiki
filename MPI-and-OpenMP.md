@@ -9,11 +9,18 @@ Related options:
 ## Runtime Parameters
 
 Parameters described on this page:
-[](#), &nbsp;
+[MPI_NRANK](#MPI_NRANK), &nbsp;
+[MPI_NRANK_X](#MPI_NRANK_X), &nbsp;
+[MPI_NRANK_Y](#MPI_NRANK_Y), &nbsp;
+[MPI_NRANK_Z](#MPI_NRANK_Z), &nbsp;
+[OMP_NTHREAD](#OMP_NTHREAD), &nbsp;
+[OPT__INIT_GRID_WITH_OMP](#OPT__INIT_GRID_WITH_OMP), &nbsp;
+[LB_INPUT__WLI_MAX](#LB_INPUT__WLI_MAX), &nbsp;
+[LB_INPUT__PAR_WEIGHT](#LB_INPUT__PAR_WEIGHT), &nbsp;
+[OPT__RECORD_LOAD_BALANCE](#OPT__RECORD_LOAD_BALANCE), &nbsp;
+[OPT__MINIMIZE_MPI_BARRIER](#OPT__MINIMIZE_MPI_BARRIER) &nbsp;
 
-
-Other related parameters:
-[[ | #]], &nbsp;
+Other related parameters: none
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
