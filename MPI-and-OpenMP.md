@@ -165,9 +165,9 @@ ratio between the number of CPU cores per node and the number of GPUs per
 node.
 
 For example, to run a job using 8 nodes, each of which is composed of 2
-10-core CPUs and 2 GPUs, you could consider adopting `MPI_NRANK=16` and
+ten-core CPUs and 2 GPUs, you could consider adopting `MPI_NRANK=16` and
 `OMP_NTHREAD=10`. This will allow different MPI processes to use different
-10-core CPUs and GPUs, and different OpenMP threads of the same MPI process
+ten-core CPUs and GPUs, and different OpenMP threads of the same MPI process
 to use different CPU cores of the same CPU.
 
 Depending on the system specifications, it might be beneficial to allow
@@ -194,7 +194,7 @@ close to 100%.
 One can also validate the MPI and OpenMP binding by searching for the
 keyword "OpenMP" in the log file `Record__Note`. The following example
 adopts `MPI_NRANK=8` and `OMP_NTHREAD=10` to run a job on 4 nodes
-named golub121-124, each of which is composed of 2 10-core CPUs and 2 GPUs:
+named golub121-124, each of which is composed of 2 ten-core CPUs and 2 GPUs:
 ```
 OpenMP Diagnosis
 ***********************************************************************************
@@ -226,7 +226,7 @@ Generally, it is recommended to have OpenMP threads running in the
 same NUMA domain to improve memory affinity. But one still needs
 to experiment with different congurations to fine-tune the performance.
 The Linux command `lscpu` can be used to display information about
-your CPU architecture. For example, on a node with 2 10-core CPUs
+your CPU architecture. For example, on a node with 2 ten-core CPUs
 (as the example given above), it shows
 ```
 ...
