@@ -2,12 +2,6 @@ TBF.
 
 * [[Load Balancing | Performance Optimizations:-Load-Balancing]]
 
+* [[GPU | Performance Optimizations:-GPU]]
 
-<!---
-# GPU
-Single/double precision
-GPU parameters
-CUDA MPS
-
-# Hybrid MPI/OpenMP
---->
+* [[Hybrid MPI and OpenMP | Performance Optimizations:-Hybrid-MPI-and-OpenMP]]
