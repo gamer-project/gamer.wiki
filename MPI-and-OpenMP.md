@@ -3,8 +3,8 @@
 To enable MPI support, compile the code with
 [[SERIAL | Installation: Simulation-Options#SERIAL]]
 off and
-[[LOAD_BALANCE=HILBERT | Installation: Simulation-Options#LOAD_BALANCE]]
-(see [[Installation]] for details). Use the runtime parameters
+[[LOAD_BALANCE=HILBERT | Installation: Simulation-Options#LOAD_BALANCE]].
+Use the runtime parameters
 [MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
 [MPI_NRANK_Y](#MPI_NRANK_Y), and [MPI_NRANK_Z](#MPI_NRANK_Z)
 in the input file `Input__Parameter` to set the total number of MPI
