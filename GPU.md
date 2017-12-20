@@ -1,3 +1,14 @@
+## Enabling GPU
+
+To enable GPU, turn on the compilation option
+[[GPU | Installation: Simulation-Options#GPU]]
+and set
+[[GPU_ARCH | Installation: Simulation-Options#GPU_ARCH]]
+according to the GPU architecture in your system.
+Use the runtime parameter
+[OPT__GPUID_SELECT](#OPT__GPUID_SELECT)
+to control the GPUs used by different MPI processes.
+
 
 ## Compilation Options
 
