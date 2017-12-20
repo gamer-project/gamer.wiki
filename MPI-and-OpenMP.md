@@ -1,3 +1,36 @@
+## Running in Parallel
+
+To enable MPI support, compile the code with
+[[SERIAL | Installation: Simulation-Options#SERIAL]]
+off and
+[[LOAD_BALANCE=HILBERT | Installation: Simulation-Options#LOAD_BALANCE]].
+Use the runtime parameters
+[MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
+[MPI_NRANK_Y](#MPI_NRANK_Y), and [MPI_NRANK_Z](#MPI_NRANK_Z)
+in the input file `Input__Parameter` to set the total number of MPI
+processes. Launch the code with MPI (consult your system documentation),
+for instance,
+
+```bash
+> mpirun -np 10 ./gamer
+```
+
+To enable hybrid MPI/OpenMP, turn on both
+[[LOAD_BALANCE=HILBERT | Installation: Simulation-Options#LOAD_BALANCE]]
+and
+[[OPENMP | Installation: Simulation-Options#OPENMP]]
+and disable
+[[SERIAL | Installation: Simulation-Options#SERIAL]].
+Set the number of threads through the runtime parameter
+[[OMP_NTHREAD | MPI-and-OpenMP#OMP_NTHREAD]].
+The recommended way for launching hybrid MPI/OpenMP jobs can vary from
+system to system. So please consult your system documentation.
+
+**Caution: check carefully the descriptions and restrictions on
+[MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
+[MPI_NRANK_Y](#MPI_NRANK_Y), [MPI_NRANK_Z](#MPI_NRANK_Z), and
+[OMP_NTHREAD](#OMP_NTHREAD).**
+
 
 ## Compilation Options
 
@@ -5,6 +38,7 @@ Related options:
 [[SERIAL | Installation: Simulation-Options#SERIAL]], &nbsp;
 [[LOAD_BALANCE | Installation: Simulation-Options#LOAD_BALANCE]], &nbsp;
 [[OPENMP | Installation: Simulation-Options#OPENMP]] &nbsp;
+
 
 ## Runtime Parameters
 
@@ -177,7 +211,7 @@ ten-core CPUs and 2 GPUs, you could consider adopting `MPI_NRANK=16` and
 ten-core CPUs and GPUs, and different OpenMP threads of the same MPI process
 to use different CPU cores of the same CPU.
 
-Depending on the system specifications, it might be beneficial to allow
+Depending on the system specifications, it might be beneficial to allow
 multiple MPI processes to access the same GPU. For instance, for the example
 above, you could adopt `MPI_NRANK=32` and `OMP_NTHREAD=5`. This will allow
 two MPI processes to share the same GPUs while still allow different OpenMP
@@ -231,7 +265,7 @@ To achieve an optimal performance, it is also important to take into
 account thread affinity and non-uniform memory access (NUMA).
 Generally, it is recommended to have OpenMP threads running in the
 same NUMA domain to improve memory affinity. But one still needs
-to experiment with different congurations to fine-tune the performance.
+to experiment with different configurations to fine-tune the performance.
 The Linux command `lscpu` can be used to display information about
 your CPU architecture. For example, on a node with 2 ten-core CPUs
 (as the example given above), it shows
