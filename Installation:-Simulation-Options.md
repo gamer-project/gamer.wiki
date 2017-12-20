@@ -91,7 +91,7 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="TIMING_SOLVER"></a> TIMING_SOLVER | | Measure the wall time of individual GPU solvers. It will disable the CPU/GPU overlapping and thus deteriorate performance notably. | Must enable TIMING |
 | <a name="FLOAT8"></a> FLOAT8 | | Enable double precision floating-point accuracy. Note that it will have a serious impact on performance. | |
 | <a name="SERIAL"></a> SERIAL | | Run GAMER in a serial mode (i.e., no MPI; but OpenMP is still supported) | Must disable LOAD_BALANCE |
-| <a name="LOAD_BALANC"></a> LOAD_BALANCE | HILBERT | Enable load balancing using a space-filling curve (see [[MPI and OpenMP]]) | Must disable SERIAL; may need to set [[MPI_PATH\|Installation: External Libraries]] |
+| <a name="LOAD_BALANCE"></a> LOAD_BALANCE | HILBERT | Enable load balancing using a space-filling curve (see [[MPI and OpenMP]]) | Must disable SERIAL; may need to set [[MPI_PATH\|Installation: External Libraries]] |
 | <a name="OPENMP"></a> OPENMP | | Enable OpenMP (see [[MPI and OpenMP]]) | Must set the compilation flag [[OPENMPFLAG\|Installation: Compiler and Flags]] |
 | <a name="SUPPORT_HDF5"></a> SUPPORT_HDF5 | | Enable HDF5 output (see [[Output]]) | May need to set [[HDF5_PATH\|Installation: External Libraries]] |
 | <a name="SUPPORT_GSL"></a> SUPPORT_GSL | | Enable GNU scientific library | May need to set [[GSL_PATH\|Installation: External Libraries]] |
