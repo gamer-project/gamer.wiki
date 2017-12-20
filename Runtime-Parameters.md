@@ -10,6 +10,10 @@ TBF.
 * [[General | Runtime Parameters:-General]]
 -- Parameters applicable to all simulations, such as simulation domain, root-level grid, simulation end time...
 
+* [[MPI and OpenMP]]
+
+* [[GPU]]
+
 * [[Units]]
 
 * [[Initialization | Runtime Parameters:-Initialization]]
@@ -17,6 +21,20 @@ TBF.
 * [[Hydro]]
 
 * [[Gravity]]
+
+* [[Particles]]
+
+* [[Chemistry and Radiation]]
+
+* [[Star Formation]]
+
+* [[Timestep]]
+
+* [[Refinement]]
+
+* [[Interpolation Schemes]]
+
+* [[Output]]
 
 * [[Miscellaneous | Runtime Parameters:-Miscellaneous]]
 -- Miscellaneous parameters such as timing, log file, and self-checking options...
