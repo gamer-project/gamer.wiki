@@ -28,7 +28,7 @@ The code will output simulation progress to stdout, simulation
 diagnostics to various [[log files | Log Files]] `Record__*`, and
 simulation [[snapshots | Snapshots]] to `Data_??????`.
 
-See [[MPI and OpenMP]] for applying MPI and/or OpenMP parallelization
+See [[MPI and OpenMP]] for enabling MPI and/or OpenMP parallelization
 and [[GPU]] for enabling GPU acceleration.
 
 
