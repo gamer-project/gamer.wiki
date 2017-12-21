@@ -77,8 +77,8 @@ domain decomposition adopted when constructing the initial condition.
     * **Restriction:**
 See [Constraints on the Number of MPI Processes](#constraints-on-the-number-of-mpi-processes)
 for details. This parameter is useless during restart (i.e.,
-[[OPT__INIT | Runtime Parameters:-Initialization#OPT__INIT]]=2)
-and will be automatically reset to 1 when enabling the compilation option
+[[OPT__INIT | Runtime Parameters:-Initialization#OPT__INIT]]=2).
+Besides, it will be automatically reset to 1 when enabling the compilation option
 [[SERIAL | Installation: Simulation-Options#SERIAL]].
 
 <a name="MPI_NRANK_Y"></a>
@@ -191,7 +191,10 @@ one can only set `MPI_NRANK_X=1/2/3`, `MPI_NRANK_Y=1/2/4`, and `MPI_NRANK_Z=1`.
 If adopting `MPI_NRANK_X=3`, `MPI_NRANK_Y=2`, and `MPI_NRANK_Z=1`, one must set
 `MPI_NRANK=3*2*1=6` and run the program with `mpirun -np 6` (or other similar commands).
 
-These restrictions will be removed in the near future.
+Note that **when
+[[restarting from a snapshot | Running the Code#restarting-from-a-snapshot]]
+the first two restrictions no longer apply and one does not need to set
+MPI_NRANK_X/Y/Z at all**. All these restrictions will be removed in the near future.
 
 
 ### Hybrid MPI/OpenMP/GPU
