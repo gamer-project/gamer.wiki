@@ -28,8 +28,9 @@ The code will output simulation progress to stdout, simulation
 diagnostics to various [[log files | Log Files]] `Record__*`, and
 simulation [[snapshots | Snapshots]] to `Data_??????`.
 
-See [[MPI and OpenMP]] for enabling MPI and/or OpenMP parallelization
-and [[GPU]] for enabling GPU acceleration.
+Further readings:
+* [[Enable MPI and OpenMP parallelization | MPI and OpenMP]]
+* [[Enable GPU acceleration | GPU]]
 
 
 ## Restarting from a Snapshot
