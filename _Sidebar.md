@@ -32,6 +32,7 @@
 * [[Bitwise Reproducibility]]
 
 **Developer Guide**
+   * [[Adding Parameters]]
    * [[AMR Structure]]
    * [[Style Guide]]
    * [[How to Contribute]]
