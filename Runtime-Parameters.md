@@ -7,6 +7,8 @@ All runtime parameters are specified in the input files `Input__*`:
 * [Input__MemoryPool](#input__memorypool): memory pool table
 * [Input__Note](#input__note): simulation notes
 
+Input file templates are put in `example/input/`.
+
 
 ## Input__Parameter
 
@@ -138,6 +140,12 @@ See [[Adding Parameters]].
 
 
 ## Input__TestProb
+
+Problem-specific runtime parameters. This file follows the same
+syntax as [Input__Parameter](#file-format).
+
+You can find many examples
+in `example/test_problem/`.
 
 ## Input__Flag_*
 
