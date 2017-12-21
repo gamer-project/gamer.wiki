@@ -1,11 +1,82 @@
-TBF.
+All runtime parameters are specified in the input files `Input__*`:
 
-## Input File Format
+* [Input__Parameter](#input__parameter): **includes most of the runtime parameters**
+* [Input__TestProb](#input__testprob): problem-specific parameters
+* [Input__Flag_*](#input__flag_): grid refinement criteria
+* [Input__DumpTable](#input__dumptable): time table for dumping data
+* [Input__MemoryPool](#input__memorypool): memory pool table
+* [Input__Note](#input__note): simulation notes
 
 
-## Parameter List
+## Input__Parameter
+
+### File Format
+All parameters in this file follow the syntax:
+
+```
+NAME     VALUE     # COMMENTS
+```
+
+* Comment symbol: #.
+* Empty and comment lines (i.e., lines starting with #) are ignored.
+* Parameter defaults are described as [DEFAULT] in the commentary.
+For example, `REGRID_COUNT   1   # ... [4]`
+indicates that the default value of the parameter `REGRID_COUNT` is 4.
+* Parameters set to "auto" (usually by assigning a negative value) do
+not have deterministic defaults and will be reset later according to
+the adopted compilation options and/or other runtime parameters. For
+example, `DT__FLUID -1.0 # hydro CFL factor (<0.0=auto) [-1.0]` indicates
+that if the parameter `DT__FLUID` is assigned with a negative value
+(which is also the default value as suggested by `[-1.0]`),
+it will be reset later depending on other configurations
+(in this case, it's value depends on the adopted hydro scheme).
+* For boolean options, 0=off and 1=on.
+* All dimensional variables must be set consistently with the adopted unit
+system (set by [[OPT__UNIT | Units#OPT__UNIT]]) unless otherwise specified.
+* Parameter names are case sensitive.
+* The program will display warning messages to stderr when detecting
+duplicate or unrecognizable parameters. For example,
+
+    ```
+    WARNING : unrecognizable parameter [DUAL_ENERGY_SWITCH       ] at line  113 !!
+    WARNING : duplicate      parameter [OPT__VERBOSE             ] at line  160 !!
+    ```
+
+    It will display stdout messages when setting any parameters
+to defaults. For example
+
+    ```
+    NOTE : parameter [UNIT_L                   ] is set to the default value [-1.00000000000000e+00]
+    NOTE : parameter [UNIT_M                   ] is set to the default value [-1.00000000000000e+00]
+    ```
+
+    It will also display warning messages to stderr after resetting
+any parameters (usually because they are either useless or set to
+"auto" as described above). For example,
+
+    ```
+    WARNING : parameter [DT__FLUID                   ] is reset to [ 5.00000000000000e-01]
+    WARNING : parameter [GPU_NSTREAM                 ] is reset to [ 1                   ] since GPU is disabled
+    WARNING : parameter [OPT__NORMALIZE_PASSIVE      ] is reset to [ 0                   ] since there are no passive scalars
+    ```
+
+
+### Adding New Parameters
+
+4. To add new parameters, please edit "Init/Init_Load_Parameter.cpp"
+
+Add global variables
+
+Add note
+
+Add check
+
+Record in the HDF5
+
+
+### Parameter List
 * [[All]]
--- List all parameters in alphabetical order.
+-- List all parameters in alphabetical order
 
 * [[General | Runtime Parameters:-General]]
 -- Parameters applicable to all simulations, such as simulation domain, root-level grid, simulation end time...
@@ -40,13 +111,13 @@ TBF.
 -- Miscellaneous parameters such as timing, log file, and self-checking options...
 
 
-<!---
-# 1. Comment symbol: #
-# 2. [*]: defaults
-# 3. Parameters set to "auto" (usually by setting to a negative value) do not have deterministic default values
-#    and will be set according to the adopted compilation options and/or other runtime parameters
-# 4. To add new parameters, please edit "Init/Init_Load_Parameter.cpp"
-# 5. All dimensional variables should be set consistently with the code units (set by UNIT_L/M/T/V/D) unless
-#    otherwise specified (e.g., SF_CREATE_STAR_MIN_GAS_DENS & SF_CREATE_STAR_MIN_STAR_MASS)
-# 6. For boolean options: 0/1 -> off/on
---->
+## Input__TestProb
+
+## Input__Flag_*
+
+## Input__DumpTable
+
+## Input__MemoryPool
+
+## Input__Note
+
