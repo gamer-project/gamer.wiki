@@ -37,4 +37,9 @@ To have a quick test, jump to step X (setting IC directly)
 ### Analysis
 
 ## Validation
+
+### Particle Initializer
+1. Parallel initializer
+2. Test problem initializer
+3. PAR_START format
 --->
