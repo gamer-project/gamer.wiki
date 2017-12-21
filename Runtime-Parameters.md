@@ -61,19 +61,6 @@ any parameters (usually because they are either useless or set to
     ```
 
 
-### Adding New Parameters
-
-4. To add new parameters, please edit "Init/Init_Load_Parameter.cpp"
-
-Add global variables
-
-Add note
-
-Add check
-
-Record in the HDF5
-
-
 ### Parameter List
 * [[All]]
 -- List all parameters in alphabetical order
@@ -109,6 +96,19 @@ Record in the HDF5
 
 * [[Miscellaneous | Runtime Parameters:-Miscellaneous]]
 -- Miscellaneous parameters such as timing, log file, and self-checking options...
+
+
+### Adding New Parameters
+
+To add new parameters, please edit "Init/Init_Load_Parameter.cpp"
+
+Add global variables
+
+Add note
+
+Add check
+
+Record in the HDF5
 
 
 ## Input__TestProb
