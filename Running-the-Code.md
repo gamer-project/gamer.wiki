@@ -40,7 +40,7 @@ do the following steps:
 1. Set [[OPT__INIT | Runtime-Parameters:-Initialization#OPT__INIT]]=2
 2. Create a soft link named `RESTART` to a targeted snapshot:
 `ln -s Data_000123 RESTART`
-3. Run the code as usual.
+3. Run the code as usual
 
 Note that many runtime parameters can be changed during restart
 (e.g., number of MPI processes and OpenMP threads, maximum refinement level,
@@ -50,6 +50,21 @@ automatically set to the ID of the restart file plus one (unless specified by
 
 
 ## Terminating Simulations
+
+Typically, a simulation ends when reaching either
+[[END_T | Runtime-Parameters:-General#END_T]]
+or
+[[END_STEP | Runtime-Parameters:-General#END_STEP]].
+One can also forcibly terminate a simulation by creating a file named
+`STOP_GAMER_STOP` (e.g., using `touch STOP_GAMER_STOP`) in the same
+directory as the executable `gamer`. The program will check the existence
+of this file after every root-level update. If it is detected, the
+program will output the final data (assuming any of the output options
+described in [[OUTPUT]] is turned on), delete the file `STOP_GAMER_STOP`,
+and then be terminated. Note that this functionality is supported only
+when the runtime parameter
+[[OPT__MANUAL_CONTROL | Runtime-Parameters:-Miscellaneous#OPT__MANUAL_CONTROL]]
+is on.
 
 
 ## Taking Notes
