@@ -18,8 +18,8 @@ and turn off both
 and
 [[OPENMP | Installation: Simulation-Options#OPENMP]].
 Set `CXX` in the `Makefile` to a serial compiler (e.g., `g++` or `icpc`)
-and recompile the code (i.e., `make clean; make`; see
-[[Installation]] for details).
+and recompile the code (i.e., `make clean; make`).
+See [[Installation]] for details.
 Put all input files (e.g., `Input__Parameter`) in the same
 directory as the executable `gamer` and launch the code by
 
