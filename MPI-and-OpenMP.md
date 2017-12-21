@@ -1,9 +1,12 @@
 ## Running in Parallel
 
-To enable MPI support, compile the code with
+To enable MPI support, edit the `Makefile` to set `CXX` to an MPI
+compiler (e.g., `mpicxx`) and `MPI_PATH` to you MPI installation path.
+Turn off
 [[SERIAL | Installation: Simulation-Options#SERIAL]]
-off and
+and turn on
 [[LOAD_BALANCE=HILBERT | Installation: Simulation-Options#LOAD_BALANCE]].
+Recompile the code with `make clean; make`. See [[Installation]] for details.
 Use the runtime parameters
 [MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
 [MPI_NRANK_Y](#MPI_NRANK_Y), and [MPI_NRANK_Z](#MPI_NRANK_Z)
@@ -15,12 +18,11 @@ for instance,
 > mpirun -np 10 ./gamer
 ```
 
-To enable hybrid MPI/OpenMP, turn on both
-[[LOAD_BALANCE=HILBERT | Installation: Simulation-Options#LOAD_BALANCE]]
-and
+To enable hybrid MPI/OpenMP, you need to also turn on the
+compilation option
 [[OPENMP | Installation: Simulation-Options#OPENMP]]
-and disable
-[[SERIAL | Installation: Simulation-Options#SERIAL]].
+and set the OpenMP flag `OPENMPFLAG` properly in the `Makefile`.
+Recompile the code.
 Set the number of threads through the runtime parameter
 [[OMP_NTHREAD | MPI-and-OpenMP#OMP_NTHREAD]].
 The recommended way for launching hybrid MPI/OpenMP jobs can vary from
