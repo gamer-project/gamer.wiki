@@ -106,7 +106,7 @@ One can also enforce output by creating a file named
 directory as the executable `gamer`. The program will check the existence
 of this file after every root-level update. If it is detected, the
 program will output data (assuming at least one of the output options described
-in this page is enabled) and delete the file `DUMP_GAMER_DUMP`.
+on this page is enabled) and delete the file `DUMP_GAMER_DUMP`.
 Note that this functionality is supported only when the runtime parameter
 [[OPT__MANUAL_CONTROL | Runtime-Parameters:-Miscellaneous#OPT__MANUAL_CONTROL]]
 is on.
