@@ -69,6 +69,24 @@ is on.
 
 ## Taking Notes
 
+One can put simulation notes in a text file named `Input__Note`. The content
+of this file will be automatically copied to the top of the log file
+`Record__Note` during code initialization. For example,
+```bash
+> cat Input__Note
+
+~ PUT YOUR SIMULATION NOTES HERE ~
+
+> ./gamer
+> head Record__Note
+
+Simulation Note
+***********************************************************************************
+
+~ PUT YOUR SIMULATION NOTES HERE ~
+
+***********************************************************************************
+```
 
 <br>
 
