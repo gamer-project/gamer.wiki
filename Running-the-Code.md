@@ -35,6 +35,16 @@ Further readings:
 
 ## Restarting from a Snapshot
 
+To restart a simulation from a snapshot (e.g., `Data_000123`),
+do the following steps:
+1. Set [[OPT__INIT | Runtime-Parameters:-Initialization#OPT__INIT]]=2
+2. Create a soft link named `RESTART` to a targeted snapshot:
+`ln -s Data_000123 RESTART`
+3. Run the code as usual.
+
+
+Change variable
+
 
 ## Terminating Simulations
 
