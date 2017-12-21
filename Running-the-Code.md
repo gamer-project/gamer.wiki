@@ -62,8 +62,8 @@ One can also forcibly terminate a simulation by creating a file named
 `STOP_GAMER_STOP` (e.g., using `touch STOP_GAMER_STOP`) in the same
 directory as the executable `gamer`. The program will check the existence
 of this file after every root-level update. If it is detected, the
-program will output the final data (assuming any of the output options
-described in [[OUTPUT]] is turned on), delete the file `STOP_GAMER_STOP`,
+program will output the final data (assuming at least one the output options
+described in [[OUTPUT]] is enabled), delete the file `STOP_GAMER_STOP`,
 and then be terminated. Note that this functionality is supported only
 when the runtime parameter
 [[OPT__MANUAL_CONTROL | Runtime-Parameters:-Miscellaneous#OPT__MANUAL_CONTROL]]
