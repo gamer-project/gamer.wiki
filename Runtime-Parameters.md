@@ -10,6 +10,10 @@ All runtime parameters are specified in the input files `Input__*`:
 
 ## Input__Parameter
 
+* [File Format](#file-format)
+* [Parameter List](#parameter-list)
+* [Adding New Parameters](#adding-new-parameters)
+
 ### File Format
 All parameters in this file follow the syntax:
 
@@ -85,31 +89,44 @@ any parameters (usually because they are either useless or set to
 * [[General | Runtime Parameters:-General]]
 -- Parameters applicable to all simulations, such as simulation domain, root-level grid, simulation end time...
 
-* [[MPI and OpenMP]]
+* [[MPI and OpenMP | MPI and OpenMP#runtime-parameters]]
+-- Number of MPI processes and OpenMP threads, load-balancing parameters
 
-* [[GPU]]
+* [[GPU | GPU#runtime-parameters]]
+-- GPU IDs and optimization parameters
 
-* [[Units]]
+* [[Units | Units#runtime-parameters]]
+-- Unit system
 
 * [[Initialization | Runtime Parameters:-Initialization]]
+-- Initialization parameters, restarting simulations
 
-* [[Hydro]]
+* [[Hydro | Hydro#runtime-parameters]]
+-- Hydro solvers, physical constants, boundary conditions
 
-* [[Gravity]]
+* [[Gravity | Gravity#runtime-parameters]]
+-- Gravity solvers, physical constants, boundary conditions
 
-* [[Particles]]
+* [[Particles | Particles#runtime-parameters]]
+-- Particle parameters
 
-* [[Chemistry and Radiation]]
+* [[Chemistry and Radiation | Chemistry and Radiation#runtime-parameters]]
+-- GRACKLE parameters
 
-* [[Star Formation]]
+* [[Star Formation | Star Formation#runtime-parameters]]
+-- Star formation parameters
 
-* [[Timestep]]
+* [[Timestep | Timestep#runtime-parameters]]
+-- Timestep criteria
 
-* [[Refinement]]
+* [[Refinement | Refinement#runtime-parameters]]
+-- Grid refinement criteria
 
-* [[Interpolation Schemes]]
+* [[Interpolation | Interpolation#runtime-parameters]]
+-- Interpolation schemes
 
-* [[Output]]
+* [[Output | Output#runtime-parameters]]
+-- Data output parameters
 
 * [[Miscellaneous | Runtime Parameters:-Miscellaneous]]
 -- Miscellaneous parameters such as timing, log file, and self-checking options...
@@ -117,15 +134,7 @@ any parameters (usually because they are either useless or set to
 
 ### Adding New Parameters
 
-To add new parameters, please edit "Init/Init_Load_Parameter.cpp"
-
-Add global variables
-
-Add note
-
-Add check
-
-Record in the HDF5
+See [[Adding Parameters]].
 
 
 ## Input__TestProb
