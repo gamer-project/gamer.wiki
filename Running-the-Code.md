@@ -42,8 +42,11 @@ do the following steps:
 `ln -s Data_000123 RESTART`
 3. Run the code as usual.
 
-
-Change variable
+Note that many runtime parameters can be changed during restart
+(e.g., number of MPI processes and OpenMP threads, maximum refinement level,
+refinement criteria, time-step criteria). The next data dump ID will be
+automatically set to the ID of the restart file plus one (unless specified by
+[[INIT_DUMPID | Output#INIT_DUMPID]]).
 
 
 ## Terminating Simulations
