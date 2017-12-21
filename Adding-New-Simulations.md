@@ -1,10 +1,12 @@
-TBF.
+TBF. For now,
+1. Refer to any existing test problems in `src/TestProblem` and
+their corresponding input files in `example/test_problem`
 
-For now, please refer to the existing test problems in
-`src/TestProblem` and their corresponding input files in
-`example/test_problem`. Add the new problem ID with the variable
-type `TestProbID_t` in `include/Typedef.h`, and invoke the new
-problem in `Init/Init_TestProb.cpp`.
+2. Add a new problem ID to `include/Typedef.h` with the variable
+type `TestProbID_t`
+
+3. Invoke the new problem in `Init/Init_TestProb.cpp`
+
 
 
 <!---
