@@ -19,7 +19,7 @@
 * [[Star Formation]]
 * [[Timestep]]
 * [[Refinement]]
-* [[Interpolation Schemes]]
+* [[Interpolation]]
 * [[Output]]
   * [[Log Files]]
   * [[Snapshots]]
