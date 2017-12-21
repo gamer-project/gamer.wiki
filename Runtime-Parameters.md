@@ -3,7 +3,7 @@ All runtime parameters are specified in the input files `Input__*`:
 * [Input__Parameter](#input__parameter): **includes most of the runtime parameters**
 * [Input__TestProb](#input__testprob): problem-specific parameters
 * [Input__Flag_*](#input__flag_): grid refinement criteria
-* [Input__DumpTable](#input__dumptable): time table for dumping data
+* [Input__DumpTable](#input__dumptable): timetable for dumping data
 * [Input__MemoryPool](#input__memorypool): memory pool table
 * [Input__Note](#input__note): simulation notes
 
@@ -167,3 +167,4 @@ Riemann_XYZ      0     # wave propagation axis (0/1/2 --> x/y/z) [0]
 
 ## Input__Note
 
+See [[Taking Notes | Running-the-Code#taking-notes]].
