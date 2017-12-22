@@ -4,7 +4,7 @@ All runtime parameters are specified in the input files `Input__*`:
 * [Input__TestProb](#input__testprob): problem-specific parameters
 * [Input__Flag_*](#input__flag_): grid refinement criteria
 * [Input__DumpTable](#input__dumptable): timetable for dumping data
-* [Input__MemoryPool](#input__memorypool): memory pool table
+* [Input__MemoryPool](#input__memorypool): numbers of patches to be preallocated for the memory pool
 * [Input__Note](#input__note): simulation notes
 
 Input file templates are put in `example/input/`.
@@ -189,7 +189,7 @@ except in the first header line.
 
 * Timetable must be in ascending order.
 
-* The timetable loading routine will stop loading when detecting a line
+* The loading routine will stop loading when detecting a line
 starting with *. All remaining lines will be ignored.
 
 * Simulation end time [[END_T | Runtime Parameters:-General#END_T]]
@@ -198,6 +198,35 @@ time in the dump table if the latter is found to be smaller.
 
 
 ## Input__MemoryPool
+
+Number of patches to be preallocated on each AMR level when enabling
+[[OPT__MEMORY_POOL | Refinement#OPT__MEMORY_POOL]].
+The following example will preallocate 100, 800 and 6400 patches on
+levels 0, 1, and 2, respectively, and 0 patch above level 2.
+
+```
+# Level      Number of patches to be preallocated
+      0                                       100
+      1                                       800
+      2                                      6400
+```
+
+Table format:
+
+* Must have one and only one header line.
+
+* The first column (i.e., levels 0, 1, 2 in the example above)
+is actually useless and will not be loaded at all. The numbers of
+patches to be preallocated must be put in the second column.
+
+* Empty and comment lines (i.e., lines starting with #) are NOT allowed
+except in the first header line.
+
+* At most [[MAX_LEVEL | Refinement#MAX_LEVEL]]+1 lines will be loaded.
+If there are fewer than [[MAX_LEVEL | Refinement#MAX_LEVEL]]+1 lines
+in the input file, no patches will be preallocated on the unspecified
+levels.
+
 
 ## Input__Note
 
