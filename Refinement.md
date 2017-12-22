@@ -1,11 +1,22 @@
-TBF.
+## Enabling AMR
+
+It only takes three steps to enable AMR:
+
+* Set [MAX_LEVEL](#MAX_LEVEL)
+* Turn on at least one of the refinement criteria `OPT__FLAG_*`
+* Edit the corresponding input file
+[[Input__Flag_* | Runtime-Parameters#input__flag_]]
+to specify the refinement thresholds
+
+See the descriptions of various refinement criteria `OPT__FLAG_*`
+given on this page for details.
+
 
 ## Compilation Options
 
-Related options: `NLEVEL`, `MAX_PATCH`
-
-See [[Installation: Miscellaneous Options | Installation: Simulation-Options#miscellaneous-options]]
-for details.
+Related options:
+[[NLEVEL | Installation: Simulation-Options#NLEVEL]], &nbsp;
+[[MAX_PATCH | Installation: Simulation-Options#MAX_PATCH]] &nbsp;
 
 
 ## Runtime Parameters
@@ -18,13 +29,32 @@ Other related parameters: none
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="REGRID_COUNT"></a>
-* #### `REGRID_COUNT` &ensp; () &ensp; []
+* #### `REGRID_COUNT` &ensp; (&#8805;1) &ensp; [4]
     * **Description:**
+Check refinement on level <var>l</var> to create and remove patches on
+level <var>l+1</var> every `REGRID_COUNT` substeps on level <var>l</var>.
+Adopting a larger value can improve performance but may also increase the
+risk of allowing the phenomenon of interest leaving regions with adequate
+resolution. Setting this parameter to an extremely large value is essentially
+the same as conducting a static mesh refinement (SMR) simulation.
     * **Restriction:**
 
 <a name="FLAG_BUFFER_SIZE"></a>
-* #### `FLAG_BUFFER_SIZE` &ensp; () &ensp; []
+* #### `FLAG_BUFFER_SIZE` &ensp; (&#8805;0) &ensp; [8]
     * **Description:**
+Number of flag buffers (denoted as <var>N</var><sub>buf</sub>).
+When checking refinement, a patch is flagged for refinement if any of
+its cells satisfy the refinement criteria. In addition, we add
+<var>(1+2N</var><sub>buf</sub><var>)</var><sup>3</sup><var>-1</var>
+flag buffers around each flagged cell and refine the corresponding
+sibling patches as well if any of these flag buffers extend across
+the patch border. See Fig. 2 in
+[Schive et al. 2010](http://iopscience.iop.org/article/10.1088/0067-0049/186/2/457/pdf)
+for an illustration.
+Adopting a value smaller than 8 may increase the risk of allowing the
+phenomenon of interest leaving regions with adequate resolution. See also
+[FLAG_BUFFER_SIZE_MAXM1_LV](#FLAG_BUFFER_SIZE_MAXM1_LV) and
+[FLAG_BUFFER_SIZE_MAXM2_LV](#FLAG_BUFFER_SIZE_MAXM2_LV).
     * **Restriction:**
 
 <a name="FLAG_BUFFER_SIZE_MAXM1_LV"></a>
