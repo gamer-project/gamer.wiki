@@ -39,7 +39,7 @@ Gravity boundary condition.
     * **Restriction:**
 Periodic boundary conditions in gravity cannot be used together with
 non-periodic boundary conditions in hydrodynamics. Similarly, isolated
-bounday conditions in gravity cannot be used together with periodic
+boundary conditions in gravity cannot be used together with periodic
 boundary conditions in hydrodynamics. See, e.g.,
 [[OPT__BC_FLU_XM | Hydro#OPT__BC_FLU_XM]].
 
