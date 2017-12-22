@@ -48,8 +48,8 @@ its cells satisfy the refinement criteria. In addition, we add
 <var>(1+2N</var><sub>buf</sub><var>)</var><sup>3</sup><var>-1</var>
 flag buffers around each flagged cell and refine the corresponding
 sibling patches as well if any of these flag buffers extend across
-the patch border. See Fig. 2 in
-[Schive et al. 2010](http://iopscience.iop.org/article/10.1088/0067-0049/186/2/457/pdf)
+the patch border. See
+[Fig. 2 in Schive et al. 2010](http://iopscience.iop.org/article/10.1088/0067-0049/186/2/457/meta#apjs325434f2)
 for an illustration.
 Adopting a value smaller than 8 may increase the risk of allowing the
 phenomenon of interest leaving regions with adequate resolution.
@@ -172,13 +172,17 @@ bound of `MAX_LEVEL`.
     * **Restriction:**
 
 <a name="OPT__PATCH_COUNT"></a>
-* #### `OPT__PATCH_COUNT` &ensp; () &ensp; []
+* #### `OPT__PATCH_COUNT` &ensp; (0=off, 1=every root-level step, 2=every substep) &ensp; [1]
     * **Description:**
+Record the number of patches on each level in the log file
+[[Record__PatchCount | Log Files#record__patchcount]].
     * **Restriction:**
 
 <a name="OPT__PARTICLE_COUNT"></a>
-* #### `OPT__PARTICLE_COUNT` &ensp; () &ensp; []
+* #### `OPT__PARTICLE_COUNT` &ensp; (0=off, 1=every root-level step, 2=every substep) &ensp; [1]
     * **Description:**
+Record the number of particles on each level in the log file
+[[Record__ParticleCount | Log Files#record__particlecount]].
     * **Restriction:**
 
 <a name="OPT__REUSE_MEMORY"></a>
