@@ -52,19 +52,33 @@ the patch border. See Fig. 2 in
 [Schive et al. 2010](http://iopscience.iop.org/article/10.1088/0067-0049/186/2/457/pdf)
 for an illustration.
 Adopting a value smaller than 8 may increase the risk of allowing the
-phenomenon of interest leaving regions with adequate resolution. See also
+phenomenon of interest leaving regions with adequate resolution.
+
+        Note that to alleviate the issue of over-refinemenet resulting
+from a large <var>N</var><sub>buf</sub> (e.g., 8), we only apply this
+parameter to levels below [MAX_LEVEL](#MAX_LEVEL)-2.
+<var>N</var><sub>buf</sub> on levels [MAX_LEVEL](#MAX_LEVEL)-1 and
+[MAX_LEVEL](#MAX_LEVEL)-2 are set by
 [FLAG_BUFFER_SIZE_MAXM1_LV](#FLAG_BUFFER_SIZE_MAXM1_LV) and
-[FLAG_BUFFER_SIZE_MAXM2_LV](#FLAG_BUFFER_SIZE_MAXM2_LV).
+[FLAG_BUFFER_SIZE_MAXM2_LV](#FLAG_BUFFER_SIZE_MAXM2_LV), respectively,
+which can be safely set to smaller values.
     * **Restriction:**
 
 <a name="FLAG_BUFFER_SIZE_MAXM1_LV"></a>
-* #### `FLAG_BUFFER_SIZE_MAXM1_LV` &ensp; () &ensp; []
+* #### `FLAG_BUFFER_SIZE_MAXM1_LV` &ensp; (&#8805;0; <0 &#8594; set to default) &ensp; [ [FLAG_BUFFER_SIZE](#FLAG_BUFFER_SIZE) ]
     * **Description:**
+<var>N</var><sub>buf</sub> on level [MAX_LEVEL](#MAX_LEVEL)-1. See
+[FLAG_BUFFER_SIZE](#FLAG_BUFFER_SIZE) for details.
+*It is recommended to set this parameter to 2 ~ 4 for better performance.*
     * **Restriction:**
 
 <a name="FLAG_BUFFER_SIZE_MAXM2_LV"></a>
-* #### `FLAG_BUFFER_SIZE_MAXM2_LV` &ensp; () &ensp; []
+* #### `FLAG_BUFFER_SIZE_MAXM2_LV` &ensp; (&#8805;0; <0 &#8594; set to default) &ensp; [depend]
     * **Description:**
+<var>N</var><sub>buf</sub> on level [MAX_LEVEL](#MAX_LEVEL)-2. See
+[FLAG_BUFFER_SIZE](#FLAG_BUFFER_SIZE) for details. The default value
+depends on both [FLAG_BUFFER_SIZE](#FLAG_BUFFER_SIZE) and
+[FLAG_BUFFER_SIZE_MAXM1_LV](#FLAG_BUFFER_SIZE_MAXM1_LV).
     * **Restriction:**
 
 <a name="MAX_LEVEL"></a>
