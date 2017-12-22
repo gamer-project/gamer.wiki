@@ -82,8 +82,13 @@ depends on both [FLAG_BUFFER_SIZE](#FLAG_BUFFER_SIZE) and
     * **Restriction:**
 
 <a name="MAX_LEVEL"></a>
-* #### `MAX_LEVEL` &ensp; () &ensp; [ [[NLEVEL | Installation: Simulation-Options#NLEVEL]]-1 ]
+* #### `MAX_LEVEL` &ensp; (0 &#8804; input < [[NLEVEL | Installation: Simulation-Options#NLEVEL]]) &ensp; [ [[NLEVEL | Installation: Simulation-Options#NLEVEL]]-1 ]
     * **Description:**
+Maximum allowed AMR level. Do not confuse with the compilation option
+[[NLEVEL | Installation: Simulation-Options#NLEVEL]]. One can regard
+`MAX_LEVEL` as a runtime refinement criterion that simply forbids
+creating any patch above that level, and `NLEVEL-1` is the upper
+bound of `MAX_LEVEL`.
     * **Restriction:**
 
 <a name="OPT__FLAG_RHO"></a>
