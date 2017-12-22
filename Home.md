@@ -28,4 +28,4 @@ parallel scalability and supports a rich set of physical modules.
 ### Help
 * Project leader: Hsi-Yu Schive (hyschive@gmail.com)
 * Mailing list:
-* Code paper:    <a name="CODE_PAPER"></a> 
+* Code paper: [arXiv link](https://arxiv.org/abs/1712.07070) <a name="CODE_PAPER"></a> 
