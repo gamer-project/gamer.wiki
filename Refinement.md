@@ -186,19 +186,17 @@ Recommended values: &#8805;4.
 <a name="OPT__FLAG_LOHNER_FORM"></a>
 * #### `OPT__FLAG_LOHNER_FORM` &ensp; (1=FLASH-ghost1, 2=FLASH-ghost2, 3=form-invariant-ghost1, 4=form-invariant-ghost2) &ensp; [2]
     * **Description:**
-Loehner's error estimator forms. This method calculates the second
-derivative normalized by the first derivative with an additional
-filter term in the denominator to ignore small fluctuations.
+Different forms of the Loehner's error estimator. This method
+calculates the second derivative normalized by the first derivative, with
+an additional filter term in the denominator to ignore small fluctuations.
 `OPT__FLAG_LOHNER_FORM=2` corresponds to the form used by FLASH and
-Enzo (see Eq. 8.4 in the
-[FLASH User Guide](http://flash.uchicago.edu/site/flashcode/user_support/flash4_ug_4p5/node59.html#SECTION05163000000000000000)
-or Eq. 33 in the
-[Enzo Code Paper](http://iopscience.iop.org/article/10.1088/0067-0049/211/2/19/meta)).
+Enzo (see Eq. 8.4 in the [FLASH User Guide](http://flash.uchicago.edu/site/flashcode/user_support/flash4_ug_4p5/node59.html#SECTION05163000000000000000)
+or Eq. 33 in the [Enzo Code Paper](http://iopscience.iop.org/article/10.1088/0067-0049/211/2/19/meta)).
 `OPT__FLAG_LOHNER_FORM=1` is similar to `OPT__FLAG_LOHNER_FORM=2`
 except using only 1 instead of 2 ghost zones on each side when
 estimating spatial derivatives. `OPT__FLAG_LOHNER_FORM=3/4`
-slightly revises the original formula to become form-invariant
-using 1 and 2 ghost zones on each side when estimating spatial
+slightly revises the original formula to become form-invariant and
+uses 1 and 2 ghost zones on each side when estimating spatial
 derivatives, respectively.
 
         Specify the refinement thresholds on different levels in the input
@@ -215,20 +213,19 @@ An example file can be found at `example/input/Input__Flag_Lohner__FLASH2`
         ```
 
         Note that this input table takes 5 columns, where the 1st column
-(Level) is actually useless and the 4th column (Soften) is deprecated.
+(Level) is useless and the 4th column (Soften) is deprecated.
 
         * Threshold: refinement threshold (recommended values: 0.3 ~ 0.8).
-        * Filter: filter term in the denominator to ignore small fluctuations (recommended value: 0.01).
-        * Soften: floor in the denominator. Specifically, we have
-error = sqrt( N/max(D,Soften) ), where N and D are numerator and
-denominator in the Lohner's formula, respectively. This parameter
-is deprecated.
-        * MinDensity: minimum gas mass density threshold. The Loehner's
+        * Filter: filter term in the denominator to ignore small fluctuations (recommended value: 0.01 ~ 0.1).
+        * Soften: floor value of the denominator. Specifically, we calculate
+error = sqrt( N/max(D,Soften) ), where N and D are the numerator and
+denominator in the Lohner's formula, respectively. This parameter is
+deprecated.
+        * MinDensity: minimum gas mass density threshold. All Loehner's
 refinement criteria (i.e., all `OPT__FLAG_LOHNER_*` options) are disabled
 for cells with gas density lower than this threshold.
 
-      *Note that currently all fields used for the Loehner's error
-estimator (i.e., all `OPT__FLAG_LOHNER_*` options) share the same
+      *Caution: currently all `OPT__FLAG_LOHNER_*` options share the same
 input file `Input__Flag_Lohner`.*
     * **Restriction:**
 
