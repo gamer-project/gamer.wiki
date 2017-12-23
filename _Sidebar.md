@@ -12,6 +12,7 @@
 * [[MPI and OpenMP]]
 * [[GPU]]
 * [[Units]]
+* [[Initial Conditions]]
 * [[Hydro]]
 * [[Gravity]]
 * [[Particles]]
