@@ -175,9 +175,7 @@ used by [[OPT__FLAG_RHO | Refinement#OPT__FLAG_RHO]]:
 
 In this example, cells on levels 0, 1, and 2 will be flagged for
 refinement if their gas mass densities exceed 8.0, 64.0, and 512.0,
-respectively. By setting the density threshold ratio between adjacent
-levels to 8, it leads to a roughly fixed mass resolution like a
-Lagrangian method.
+respectively. 
 
 To add new flag tables, edit `src/Init/Init_Load_FlagCriteria.cpp`.
 
