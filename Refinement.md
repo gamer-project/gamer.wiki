@@ -92,52 +92,82 @@ bound of `MAX_LEVEL`.
     * **Restriction:**
 
 <a name="OPT__FLAG_RHO"></a>
-* #### `OPT__FLAG_RHO` &ensp; () &ensp; []
+* #### `OPT__FLAG_RHO` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: gas mass density. Specify the refinement thresholds
+on different levels in the input file `Input__Flag_Rho` with the
+[[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_Rho8`
+(must rename it as `Input__Flag_Rho` to actually use it).
+By setting the density threshold ratio between adjacent
+levels to 8, it leads to a roughly fixed mass resolution similar to a
+Lagrangian method.
     * **Restriction:**
 
 <a name="OPT__FLAG_RHO_GRADIENT"></a>
-* #### `OPT__FLAG_RHO_GRADIENT` &ensp; () &ensp; []
+* #### `OPT__FLAG_RHO_GRADIENT` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: gas mass density gradient. Specifically, a cell
+on level <var>l</var> will be flagged for refinement if its normalized
+density slope along a spatial direction &xi; (=&#8287;<var>x/y/z</var>
+in Cartesian coordinates) satisfies
+&#8706;<sub>&xi;</sub>&rho;&#8901;&Delta;&xi;<sub>l</sub>&#8287;/&#8287;&rho;&#8287;&#8805;&#8287;&eta;<sub>l</sub>,
+where &rho; is gas mass density, &Delta;&xi;<sub>l</sub> is the cell
+width along &xi; on level <var>l</var>, and &eta;<sub>l</sub> is the
+refinement threshold on level <var>l</var>.
+Specify the refinement thresholds on different levels in the input
+file `Input__Flag_RhoGradient` with the
+[[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_RhoGradient`.
     * **Restriction:**
 
 <a name="OPT__FLAG_PRES_GRADIENT"></a>
-* #### `OPT__FLAG_PRES_GRADIENT` &ensp; () &ensp; []
+* #### `OPT__FLAG_PRES_GRADIENT` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: gas pressure gradient. See
+[OPT__FLAG_RHO_GRADIENT](#OPT__FLAG_RHO_GRADIENT) for the definition
+of normalized slope. Specify the refinement thresholds on different
+levels in the input file `Input__Flag_PresGradient` with the
+[[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_PresGradient`.
     * **Restriction:**
 
 <a name="OPT__FLAG_VORTICITY"></a>
-* #### `OPT__FLAG_VORTICITY` &ensp; () &ensp; []
+* #### `OPT__FLAG_VORTICITY` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: . Specify the refinement
+thresholds on different levels in the input file ``
+with the [[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/`.
     * **Restriction:**
 
 <a name="OPT__FLAG_JEANS"></a>
-* #### `OPT__FLAG_JEANS` &ensp; () &ensp; []
+* #### `OPT__FLAG_JEANS` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__FLAG_ENGY_DENSITY"></a>
-* #### `OPT__FLAG_ENGY_DENSITY` &ensp; () &ensp; []
+* #### `OPT__FLAG_ENGY_DENSITY` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__FLAG_LOHNER_DENS"></a>
-* #### `OPT__FLAG_LOHNER_DENS` &ensp; () &ensp; []
+* #### `OPT__FLAG_LOHNER_DENS` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__FLAG_LOHNER_ENGY"></a>
-* #### `OPT__FLAG_LOHNER_ENGY` &ensp; () &ensp; []
+* #### `OPT__FLAG_LOHNER_ENGY` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__FLAG_LOHNER_PRES"></a>
-* #### `OPT__FLAG_LOHNER_PRES` &ensp; () &ensp; []
+* #### `OPT__FLAG_LOHNER_PRES` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__FLAG_LOHNER_TEMP"></a>
-* #### `OPT__FLAG_LOHNER_TEMP` &ensp; () &ensp; []
+* #### `OPT__FLAG_LOHNER_TEMP` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
@@ -147,27 +177,27 @@ bound of `MAX_LEVEL`.
     * **Restriction:**
 
 <a name="OPT__FLAG_USER"></a>
-* #### `OPT__FLAG_USER` &ensp; () &ensp; []
+* #### `OPT__FLAG_USER` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__FLAG_REGION"></a>
-* #### `OPT__FLAG_REGION` &ensp; () &ensp; []
+* #### `OPT__FLAG_REGION` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__FLAG_NPAR_PATCH"></a>
-* #### `OPT__FLAG_NPAR_PATCH` &ensp; () &ensp; []
+* #### `OPT__FLAG_NPAR_PATCH` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__FLAG_NPAR_CELL"></a>
-* #### `OPT__FLAG_NPAR_CELL` &ensp; () &ensp; []
+* #### `OPT__FLAG_NPAR_CELL` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__FLAG_PAR_MASS_CELL"></a>
-* #### `OPT__FLAG_PAR_MASS_CELL` &ensp; () &ensp; []
+* #### `OPT__FLAG_PAR_MASS_CELL` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
