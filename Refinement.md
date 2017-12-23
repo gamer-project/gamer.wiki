@@ -109,7 +109,7 @@ Lagrangian method.
     * **Description:**
 Refinement criterion: gas mass density gradient. Specifically, a cell
 on level <var>l</var> will be flagged for refinement if its normalized
-density slope along a spatial direction &xi; (=&#8287;<var>x/y/z</var>
+density slope along a spatial direction &xi; (= x/y/z
 in Cartesian coordinates) satisfies
 &#8706;<sub>&xi;</sub>&rho;&#8901;&Delta;&xi;<sub>l</sub>&#8287;/&#8287;&rho;&#8287;&#8805;&#8287;&eta;<sub>l</sub>,
 where &rho; is gas mass density, &Delta;&xi;<sub>l</sub> is the cell
@@ -135,15 +135,32 @@ An example file can be found at `example/input/Input__Flag_PresGradient`.
 <a name="OPT__FLAG_VORTICITY"></a>
 * #### `OPT__FLAG_VORTICITY` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Refinement criterion: . Specify the refinement
-thresholds on different levels in the input file ``
+Refinement criterion: gas vorticity. Specifically, a cell
+on level <var>l</var> will be flagged for refinement if its normalized
+vorticity satisfies
+|&#8711;&#10799;<var>v</var>|&#8901;&Delta;&xi;<sub>l</sub>&#8287;/&#8287;|<var>v</var>|&#8287;&#8805;&#8287;&eta;<sub>l</sub>,
+where <var>v</var> is gas velocity, &Delta;&xi;<sub>l</sub> is the cell
+width along &xi; on level <var>l</var>, and &eta;<sub>l</sub> is the
+refinement threshold on level <var>l</var>. Specify the refinement
+thresholds on different levels in the input file `Input__Flag_Vorticity`
 with the [[specific format | Runtime Parameters#input__flag_]].
-An example file can be found at `example/input/`.
+An example file can be found at `example/input/Input__Flag_Vorticity`.
     * **Restriction:**
 
 <a name="OPT__FLAG_JEANS"></a>
 * #### `OPT__FLAG_JEANS` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: gas Jeans length. It ensures that the Jeans length
+is resolved by at least <var>N</var> cells. Specifically, a cell
+on level <var>l</var> will be flagged for refinement if its estimated
+Jeans length &lambda;<sub>J</sub> satisfies
+&lambda;<sub>J</sub>&#8287;&#8801;&#8287;(&pi;&gamma;<var>P</var>/<var>G</var>&rho;<sup>2</sup>)<sup>1/2</sup>&#8287;<&#8287;<var>N</var><sub>l</sub>&Delta;&xi;<sub>l</sub>,
+where &gamma; is adiabatic index ([[GAMMA | Hydro#GAMMA]]), <var>P</var> is gas pressure, &rho; is gas mass density, <var>G</var> is gravitational constant, &Delta;&xi;<sub>l</sub> is the cell width along &xi; on level <var>l</var>, and <var>N</var><sub>l</sub> is the refinement threshold on level <var>l</var>.
+Specify the refinement
+thresholds on different levels in the input file `Input__Flag_Jeans`
+with the [[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_Jeans`.
+Recommended values: &#8805;4.
     * **Restriction:**
 
 <a name="OPT__FLAG_ENGY_DENSITY"></a>
