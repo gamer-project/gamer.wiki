@@ -22,9 +22,35 @@ Related options:
 ## Runtime Parameters
 
 Parameters described on this page:
+[REGRID_COUNT](#REGRID_COUNT), &nbsp;
+[FLAG_BUFFER_SIZE](#FLAG_BUFFER_SIZE), &nbsp;
+[FLAG_BUFFER_SIZE_MAXM1_LV](#FLAG_BUFFER_SIZE_MAXM1_LV), &nbsp;
+[FLAG_BUFFER_SIZE_MAXM2_LV](#FLAG_BUFFER_SIZE_MAXM2_LV), &nbsp;
 [MAX_LEVEL](#MAX_LEVEL), &nbsp;
+[OPT__FLAG_RHO](#OPT__FLAG_RHO), &nbsp;
+[OPT__FLAG_RHO_GRADIENT](#OPT__FLAG_RHO_GRADIENT), &nbsp;
+[OPT__FLAG_PRES_GRADIENT](#OPT__FLAG_PRES_GRADIENT), &nbsp;
+[OPT__FLAG_VORTICITY](#OPT__FLAG_VORTICITY), &nbsp;
+[OPT__FLAG_JEANS](#OPT__FLAG_JEANS), &nbsp;
+[OPT__FLAG_LOHNER_DENS](#OPT__FLAG_LOHNER_DENS), &nbsp;
+[OPT__FLAG_LOHNER_ENGY](#OPT__FLAG_LOHNER_ENGY), &nbsp;
+[OPT__FLAG_LOHNER_PRES](#OPT__FLAG_LOHNER_PRES), &nbsp;
+[OPT__FLAG_LOHNER_TEMP](#OPT__FLAG_LOHNER_TEMP), &nbsp;
+[OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM), &nbsp;
+[OPT__FLAG_USER](#OPT__FLAG_USER), &nbsp;
+[OPT__FLAG_REGION](#OPT__FLAG_REGION), &nbsp;
+[OPT__FLAG_NPAR_PATCH](#OPT__FLAG_NPAR_PATCH), &nbsp;
+[OPT__FLAG_NPAR_CELL](#OPT__FLAG_NPAR_CELL), &nbsp;
+[OPT__FLAG_PAR_MASS_CELL](#OPT__FLAG_PAR_MASS_CELL), &nbsp;
+[OPT__PATCH_COUNT](#OPT__PATCH_COUNT), &nbsp;
+[OPT__PARTICLE_COUNT](#OPT__PARTICLE_COUNT), &nbsp;
+[OPT__REUSE_MEMORY](#OPT__REUSE_MEMORY), &nbsp;
+[OPT__MEMORY_POOL](#OPT__MEMORY_POOL) &nbsp;
 
-Other related parameters: none
+Other related parameters:
+[[OPT__UM_START_REFINE | Initial Conditions#OPT__UM_START_REFINE]], &nbsp;
+[[OPT__CK_REFINE | Runtime Parameters:-Miscellaneous#OPT__CK_REFINE]], &nbsp;
+[[Interpolation Schemes | Interpolation]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
@@ -166,21 +192,30 @@ Recommended values: &#8805;4.
 <a name="OPT__FLAG_LOHNER_DENS"></a>
 * #### `OPT__FLAG_LOHNER_DENS` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: Loehner's error estimator on gas mass density.
+See [OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM) for details.
     * **Restriction:**
 
 <a name="OPT__FLAG_LOHNER_ENGY"></a>
 * #### `OPT__FLAG_LOHNER_ENGY` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: Loehner's error estimator on gas energy density
+(excluding potential energy).
+See [OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM) for details.
     * **Restriction:**
 
 <a name="OPT__FLAG_LOHNER_PRES"></a>
 * #### `OPT__FLAG_LOHNER_PRES` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: Loehner's error estimator on gas pressure.
+See [OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM) for details.
     * **Restriction:**
 
 <a name="OPT__FLAG_LOHNER_TEMP"></a>
 * #### `OPT__FLAG_LOHNER_TEMP` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: Loehner's error estimator on gas temperature.
+See [OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM) for details.
     * **Restriction:**
 
 <a name="OPT__FLAG_LOHNER_FORM"></a>
@@ -215,12 +250,14 @@ An example file can be found at `example/input/Input__Flag_Lohner__FLASH2`
         Note that this input table takes 5 columns, where the 1st column
 (Level) is useless and the 4th column (Soften) is deprecated.
 
-        * Threshold: refinement threshold (recommended values: 0.3 ~ 0.8).
-        * Filter: filter term in the denominator to ignore small fluctuations (recommended value: 0.01 ~ 0.1).
-        * Soften: floor value of the denominator. Specifically, we calculate
-error = sqrt( N/max(D,Soften) ), where N and D are the numerator and
-denominator in the Lohner's formula, respectively. This parameter is
-deprecated.
+        * Threshold: dimensionless refinement threshold
+(recommended values: 0.3 ~ 0.8).
+        * Filter: dimensionless filter term in the denominator to
+ignore small fluctuations (recommended value: 0.01 ~ 0.1).
+        * Soften: dimensional floor value of the denominator. Specifically,
+we calculate error = sqrt( N/max(D,Soften) ), where N and D are the
+numerator and denominator in the Lohner's formula, respectively.
+This parameter is deprecated.
         * MinDensity: minimum gas mass density threshold. All Loehner's
 refinement criteria (i.e., all `OPT__FLAG_LOHNER_*` options) are disabled
 for cells with gas density lower than this threshold.
@@ -232,26 +269,57 @@ input file `Input__Flag_Lohner`.*
 <a name="OPT__FLAG_USER"></a>
 * #### `OPT__FLAG_USER` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: user-defined. Edit `src/Refine/Flag_User.cpp`
+or a problem-specific function (for the latter, see
+[[Adding New Simulations]]). Specify the refinement thresholds
+on different levels in the input file `Input__Flag_User` with the
+[[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_User`.
     * **Restriction:**
 
 <a name="OPT__FLAG_REGION"></a>
 * #### `OPT__FLAG_REGION` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Edit `src/Refine/Flag_User.cpp` to specify the regions that are
+*allowed* to be refined. Note that this option does not trigger
+any refinement. Instead, it simply forbids refinement outside the
+specified regions.
     * **Restriction:**
 
 <a name="OPT__FLAG_NPAR_PATCH"></a>
-* #### `OPT__FLAG_NPAR_PATCH` &ensp; (0=off, 1=on) &ensp; [0]
+* #### `OPT__FLAG_NPAR_PATCH` &ensp; (0=off, 1=itself, 2=itself+siblings) &ensp; [0]
     * **Description:**
+Refinement criterion: number of particles in a patch.
+For `OPT__FLAG_NPAR_PATCH=1`, only patches with more particles than a
+given threshold are flagged for refinement. For `OPT__FLAG_NPAR_PATCH=2`,
+not only patches with excessive numbers of particles but also their 26
+siblings are flagged for refinement. Specify the refinement thresholds
+on different levels in the input file `Input__Flag_NParPatch` with the
+[[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_NParPatch`.
+Note that the flag buffers (i.e.,
+[FLAG_BUFFER_SIZE](#FLAG_BUFFER_SIZE),
+[FLAG_BUFFER_SIZE_MAXM1_LV](#FLAG_BUFFER_SIZE_MAXM1_LV), and
+[FLAG_BUFFER_SIZE_MAXM2_LV](#FLAG_BUFFER_SIZE_MAXM2_LV))
+do not apply to this refinement criterion.
     * **Restriction:**
 
 <a name="OPT__FLAG_NPAR_CELL"></a>
 * #### `OPT__FLAG_NPAR_CELL` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: number of particles in a cell.
+Specify the refinement thresholds on different levels in the input file
+`Input__Flag_NParCell` with the [[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_NParCell`.
     * **Restriction:**
 
 <a name="OPT__FLAG_PAR_MASS_CELL"></a>
 * #### `OPT__FLAG_PAR_MASS_CELL` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Refinement criterion: total particle mass in a cell.
+Specify the refinement thresholds on different levels in the input file
+`Input__Flag_ParMassCell` with the [[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_ParMassCell`.
     * **Restriction:**
 
 <a name="OPT__PATCH_COUNT"></a>
@@ -293,6 +361,20 @@ Only applicable when adopting [OPT__REUSE_MEMORY](#OPT__REUSE_MEMORY)=1/2.
 
 
 ## Remarks
+
+### Restriction on Isolated Boundaries
+When adopting isolated boundary conditions for gravity (i.e.,
+[[OPT__BC_POT | Gravity#OPT__BC_POT]]=2), the outermost root-level
+patches are currently NOT allowed to be refined. In other words,
+only root-level patches can be adjacent to the simulation boundaries.
+If this restriction may have negative impact on simulation results,
+one can always increase [[BOX_SIZE | Runtime Parameters:-General#BOX_SIZE]]
+and adjust
+([[NX0_TOT_X | Runtime Parameters:-General#NX0_TOT_X]],
+ [[NX0_TOT_Y | Runtime Parameters:-General#NX0_TOT_Y]],
+ [[NX0_TOT_Z | Runtime Parameters:-General#NX0_TOT_Z]])
+to move the simulation boundaries away from the regions of interests.
+This restriction will be removed in the future.
 
 
 <br>
