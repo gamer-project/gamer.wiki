@@ -186,14 +186,27 @@ Record the number of particles on each level in the log file
     * **Restriction:**
 
 <a name="OPT__REUSE_MEMORY"></a>
-* #### `OPT__REUSE_MEMORY` &ensp; () &ensp; []
+* #### `OPT__REUSE_MEMORY` &ensp; (0=off, 1=on, 2=aggressive) &ensp; [2]
     * **Description:**
+Reuse allocated patch memory to reduce memory fragmentation.
+For `OPT__REUSE_MEMORY=1`, the code will still deallocate patch memory
+when redistributing all patches for load balancing
+(see [[LB_INPUT__WLI_MAX | MPI and OpenMP#LB_INPUT__WLI_MAX]]).
+In comparison, for `OPT__REUSE_MEMORY=2`, the code will not deallocate
+patch memory during the entire simulation. Note that this option will
+not preallocate any patches unless [OPT__MEMORY_POOL](#OPT__MEMORY_POOL)
+is enabled.
     * **Restriction:**
 
 <a name="OPT__MEMORY_POOL"></a>
-* #### `OPT__MEMORY_POOL` &ensp; () &ensp; []
+* #### `OPT__MEMORY_POOL` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Preallocate patches as a memory pool to reduce memory fragmentation.
+One must specify the numbers of patches to be preallocated in the
+input file [[Input__MemoryPool | Runtime Parameters#input__memorypool]]
+(check the link for details).
     * **Restriction:**
+Only applicable when adopting [OPT__REUSE_MEMORY](#OPT__REUSE_MEMORY)=1/2.
 
 
 ## Remarks
