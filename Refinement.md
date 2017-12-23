@@ -184,8 +184,34 @@ Recommended values: &#8805;4.
     * **Restriction:**
 
 <a name="OPT__FLAG_LOHNER_FORM"></a>
-* #### `OPT__FLAG_LOHNER_FORM` &ensp; () &ensp; []
+* #### `OPT__FLAG_LOHNER_FORM` &ensp; (1=FLASH-N1, 2=FLASH-N2, 3=form-invariant-N1, 4=form-invariant-N2) &ensp; [2]
     * **Description:**
+Loehner's error estimator forms. `OPT__FLAG_LOHNER_FORM=2` corresponds
+to the form used by FLASH and Enzo (see Eq. 8.4 in the
+[FLASH User Guide](http://flash.uchicago.edu/site/flashcode/user_support/flash4_ug_4p5/node59.html#SECTION05163000000000000000)
+or Eq. 33 in the
+[Enzo Code Paper](http://iopscience.iop.org/article/10.1088/0067-0049/211/2/19/meta)).
+`OPT__FLAG_LOHNER_FORM=1` is similar to `OPT__FLAG_LOHNER_FORM=2`
+except using only 1 instead of 2 ghost zones on each side when
+estimating spatial derivatives. `OPT__FLAG_LOHNER_FORM=3/4`
+slightly revises the original formula to become form-invariant
+using 1 and 2 ghost zones on each side when estimating spatial
+derivatives, respectively.
+
+        Specify the refinement thresholds on different levels in the input
+file `Input__Flag_Lohner` with the
+[[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_Lohner__FLASH2`
+(must rename it as `Input__Flag_Lohner` to actually use it).
+
+        ```
+        # Level           Threshold              Filter              Soften        MinDensity
+              0                0.80                0.01                0.00              0.00
+              1                0.80                0.01                0.00              0.00
+              2                0.80                0.01                0.00              0.00
+        ```
+
+
     * **Restriction:**
 
 <a name="OPT__FLAG_USER"></a>
