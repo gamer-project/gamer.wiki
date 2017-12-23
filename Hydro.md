@@ -95,6 +95,13 @@ See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
     * **Restriction:**
 See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 
+<a name="GAMMA"></a>
+* #### `GAMMA` &ensp; (>1.0) &ensp; [none]
+    * **Description:**
+Ideal gas ratio of specific heats (i.e., adiabatic index).
+    * **Restriction:**
+Isothermal equation of state (i.e., `GAMMA=1.0`) is not supported.
+
 <a name="MOLECULAR_WEIGHT"></a>
 * #### `MOLECULAR_WEIGHT` &ensp; (>0.0) &ensp; [0.6]
     * **Description:**
