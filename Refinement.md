@@ -163,11 +163,6 @@ An example file can be found at `example/input/Input__Flag_Jeans`.
 Recommended values: &#8805;4.
     * **Restriction:**
 
-<a name="OPT__FLAG_ENGY_DENSITY"></a>
-* #### `OPT__FLAG_ENGY_DENSITY` &ensp; (0=off, 1=on) &ensp; [0]
-    * **Description:**
-    * **Restriction:**
-
 <a name="OPT__FLAG_LOHNER_DENS"></a>
 * #### `OPT__FLAG_LOHNER_DENS` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
