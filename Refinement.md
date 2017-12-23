@@ -184,10 +184,13 @@ Recommended values: &#8805;4.
     * **Restriction:**
 
 <a name="OPT__FLAG_LOHNER_FORM"></a>
-* #### `OPT__FLAG_LOHNER_FORM` &ensp; (1=FLASH-N1, 2=FLASH-N2, 3=form-invariant-N1, 4=form-invariant-N2) &ensp; [2]
+* #### `OPT__FLAG_LOHNER_FORM` &ensp; (1=FLASH-ghost1, 2=FLASH-ghost2, 3=form-invariant-ghost1, 4=form-invariant-ghost2) &ensp; [2]
     * **Description:**
-Loehner's error estimator forms. `OPT__FLAG_LOHNER_FORM=2` corresponds
-to the form used by FLASH and Enzo (see Eq. 8.4 in the
+Loehner's error estimator forms. This method calculates the second
+derivative normalized by the first derivative with an additional
+filter term in the denominator to ignore small fluctuations.
+`OPT__FLAG_LOHNER_FORM=2` corresponds to the form used by FLASH and
+Enzo (see Eq. 8.4 in the
 [FLASH User Guide](http://flash.uchicago.edu/site/flashcode/user_support/flash4_ug_4p5/node59.html#SECTION05163000000000000000)
 or Eq. 33 in the
 [Enzo Code Paper](http://iopscience.iop.org/article/10.1088/0067-0049/211/2/19/meta)).
@@ -211,7 +214,22 @@ An example file can be found at `example/input/Input__Flag_Lohner__FLASH2`
               2                0.80                0.01                0.00              0.00
         ```
 
+        Note that this input table takes 5 columns, where the 1st column
+(Level) is actually useless and the 4th column (Soften) is deprecated.
 
+        * Threshold: refinement threshold (recommended values: 0.3 ~ 0.8).
+        * Filter: filter term in the denominator to ignore small fluctuations (recommended value: 0.01).
+        * Soften: floor in the denominator. Specifically, we have
+error = sqrt( N/max(D,Soften) ), where N and D are numerator and
+denominator in the Lohner's formula, respectively. This parameter
+is deprecated.
+        * MinDensity: minimum gas mass density threshold. The Loehner's
+refinement criteria (i.e., all `OPT__FLAG_LOHNER_*` options) are disabled
+for cells with gas density lower than this threshold.
+
+      *Note that currently all fields used for the Loehner's error
+estimator (i.e., all `OPT__FLAG_LOHNER_*` options) share the same
+input file `Input__Flag_Lohner`.*
     * **Restriction:**
 
 <a name="OPT__FLAG_USER"></a>
