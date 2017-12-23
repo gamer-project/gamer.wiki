@@ -43,6 +43,11 @@ boundary conditions in gravity cannot be used together with periodic
 boundary conditions in hydrodynamics. See, e.g.,
 [[OPT__BC_FLU_XM | Hydro#OPT__BC_FLU_XM]].
 
+        For `OPT__BC_POT=2`, the outermost root-level patches are
+currently NOT allowed to be refined. See
+[[Refinement: Restriction on Isolated Boundaries | Refinement#restriction-on-isolated-boundaries]]
+for details.
+
 <a name="GFUNC_COEFF0"></a>
 * #### `GFUNC_COEFF0` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [depend]
     * **Description:**
