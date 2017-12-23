@@ -49,7 +49,7 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
     * **Description:**
 Fluid boundary conditions on the -x face.
 For the user-specified (i.e., inflow) boundary conditions, edit
-`Fluid/Flu_BoundaryCondition_User.cpp` or a problem-specific function.
+`src/Fluid/Flu_BoundaryCondition_User.cpp` or a problem-specific function.
     * **Restriction:**
 When adopting periodic conditions, they must be applied to all six faces.
 See also [[OPT__BC_POT | Gravity#OPT__BC_POT]] for the restriction when
@@ -197,7 +197,7 @@ scalars is specified by the compilation option
 [[NCOMP_PASSIVE_MAKEFILE | Installation: Simulation-Options#NCOMP_PASSIVE_MAKEFILE]].
 By default, all passive scalars are renormalized. To specify which 
 passive scalars should be renormalized, edit the source file
-`Init/Init_PassiveVariable.cpp`.
+`src/Init/Init_PassiveVariable.cpp`.
     * **Restriction:**
 
 <a name="OPT__RESET_FLUID"></a>
@@ -205,7 +205,7 @@ passive scalars should be renormalized, edit the source file
     * **Description:**
 Reset fluid variables after each update. It can be useful for adding
 sources or sinks to a simulation. To specify how to reset fluid variables,
-edit the source file `Fluid/Flu_ResetByUser.cpp` directly or add a
+edit the source file `src/Fluid/Flu_ResetByUser.cpp` directly or add a
 specific routine to your test problem files. See [[Adding New Simulations]]
 for details.
     * **Restriction:**
