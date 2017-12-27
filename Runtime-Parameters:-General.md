@@ -5,7 +5,8 @@ Parameters described on this page:
 [NX0_TOT_Y](#NX0_TOT_Y), &nbsp;
 [NX0_TOT_Z](#NX0_TOT_Z), &nbsp;
 [END_T](#END_T), &nbsp;
-[END_STEP](#END_STEP) &nbsp;
+[END_STEP](#END_STEP), &nbsp;
+[TESTPROB_ID](#TESTPROB_ID) &nbsp;
 
 Other related parameters: none
 
@@ -68,6 +69,22 @@ reset by the adopted test problem. For `END_STEP=0`, the program will
 still construct and output the initial condition before termination.
     * **Restriction:**
 
+<a name="TESTPROB_ID"></a>
+* #### `TESTPROB_ID` &ensp; (&#8805;0;) &ensp; [0]
+    * **Description:**
+Test problem ID. See [[Test Problems]] for details. It currently supports
+        * 0: none
+        * 1: blast wave [HYDRO]
+        * 2: acoustic wave [HYDRO]
+        * 4: cluster merger [HYDRO + GRAVITY + PARTICLE]
+        * 5: AGORA isolated disk galaxy [HYDRO + GRAVITY + PARTICLE + SUPPORT_GRACKLE + STAR_FORMATION]
+        * 6: caustic wave [HYDRO]
+        * 7: spherical collapse [HYDRO + GRAVITY + COMOVING]
+        * 8: Kelvin Helmholtz instability [HYDRO]
+        * 9: Riemann problems [HYDRO]
+    * **Restriction:**
+
+
 ## Remarks
 
 
@@ -75,5 +92,3 @@ still construct and output the initial condition before termination.
 
 ## Links
 * [[Main page of Runtime Parameters | Runtime Parameters]]
-
-
