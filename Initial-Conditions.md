@@ -5,11 +5,66 @@ GAMER supports two methods to specify an initial condition (IC):
 
 ## Setting IC from Analytical Functions
 
-Set [OPT__INIT](#OPT__INIT)=1. Edit the function 
-`src/Model_Hydro/Hydro_Init_ByFunction_AssignData.cpp`:`Init_Function_User()`
+### Grids
+Set [OPT__INIT](#OPT__INIT)=1 and edit the following IC function:
 
-To specify an initial condition from an analytical function
+* [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0:
+edit the function `Init_Function_User()` in
+`src/Model_Hydro/Hydro_Init_ByFunction_AssignData.cpp`.
 
+* [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0:
+edit a problem-specific initialization function
+(usually named `SetGridIC()`). See also [[Adding New Simulations]].
+
+The IC function (either `Init_Function_User()` or `SetGridIC()`)
+should set the fluid variable `fluid[]` at a given location `x/y/z`
+and time `Time`, where `fluid[]` is a 1D array to store different
+fluid fields accessible by the keys `DENS`, `MOMX`, `MOMY`, `MOMZ`,
+`ENGY` corresponding to gas mass density, momentum density along x/y/z,
+and gas energy density (excluding potential energy), respectively.
+The following example shows `SetGridIC()` of the blast wave test
+(`src/TestProblem/Hydro/BlastWave/Init_TestProb_Hydro_BlastWave.cpp`):
+
+```C++
+//-------------------------------------------------------------------------------------------------------
+// Function    :  SetGridIC
+// Description :  Set the problem-specific initial condition on grids
+//
+// Note        :  1. This function may also be used to estimate the numerical errors when OPT__OUTPUT_USER is enabled
+//                   --> In this case, it should provide the analytical solution at the given "Time"
+//                2. This function will be invoked by multiple OpenMP threads when OPENMP is enabled
+//                   --> Please ensure that everything here is thread-safe
+//                3. Even when DUAL_ENERGY is adopted for HYDRO, one does NOT need to set the dual-energy variable here
+//                   --> It will be calculated automatically
+//
+// Parameter   :  fluid    : Fluid field to be initialized
+//                x/y/z    : Physical coordinates
+//                Time     : Physical time
+//                lv       : Target refinement level
+//                AuxArray : Auxiliary array
+//
+// Return      :  fluid
+//-------------------------------------------------------------------------------------------------------
+void SetGridIC( real fluid[], const double x, const double y, const double z, const double Time,
+                const int lv, double AuxArray[] )
+{
+
+   const double Blast_Engy_Exp_Density = Blast_Engy_Exp/(4.0*M_PI/3.0*Blast_Radius*Blast_Radius*Blast_Radius);
+   const double r = SQRT( SQR(x-Blast_Center[0]) + SQR(y-Blast_Center[1]) + SQR(z-Blast_Center[2]) );
+
+   fluid[DENS] = Blast_Dens_Bg;
+   fluid[MOMX] = 0.0;
+   fluid[MOMY] = 0.0;
+   fluid[MOMZ] = 0.0;
+
+   if ( r <= Blast_Radius )   fluid[ENGY] = Blast_Engy_Exp_Density;
+   else                       fluid[ENGY] = Blast_Engy_Bg;
+
+} // FUNCTION : SetGridIC
+```
+
+
+### Particles
 
 Edit `Particle/Par_Init_ByFunction.cpp`
 when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0
