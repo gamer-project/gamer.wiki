@@ -1,9 +1,9 @@
-GAMER supports two methods to specify an initial condition:
-* [Set IC from Analytical Functions](#from-analytical-functions)
-* [Set IC from Files](#from-files)
+GAMER supports two methods to specify an initial condition (IC):
+* [Setting IC from Analytical Functions](#setting-ic-from-analytical-functions)
+* [Setting IC from Files](#setting-ic-from-files)
 
 
-## Set IC from Analytical Functions
+## Setting IC from Analytical Functions
 
 Set [OPT__INIT](#OPT__INIT)=1. Edit the function 
 `src/Model_Hydro/Hydro_Init_ByFunction_AssignData.cpp`:`Init_Function_User()`
@@ -20,7 +20,7 @@ Aux_LoadTable
 Mis_InterpolateFromTable
 See "ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp"
 
-## Set IC from Files
+## Setting IC from Files
 
 
 ## Compilation Options
