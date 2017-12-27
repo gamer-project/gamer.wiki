@@ -14,10 +14,10 @@ edit the function `Init_Function_User()` in
 
 * [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0:
 edit a problem-specific initialization function
-(usually named `SetGridIC()`). See also [[Adding New Simulations]].
+(usually named `SetGridIC()`). See [[Adding New Simulations]] for details.
 
 The IC function (either `Init_Function_User()` or `SetGridIC()`)
-should set the fluid variable `fluid[]` at a given location `x/y/z`
+should set the variable `fluid[]` at a given location `x/y/z`
 and time `Time`, where `fluid[]` is a 1D array to store different
 fluid fields accessible by the keys `DENS`, `MOMX`, `MOMY`, `MOMZ`,
 `ENGY` corresponding to gas mass density, momentum density along x/y/z,
@@ -37,7 +37,7 @@ The following example shows `SetGridIC()` of the blast wave test
 //                3. Even when DUAL_ENERGY is adopted for HYDRO, one does NOT need to set the dual-energy variable here
 //                   --> It will be calculated automatically
 //
-// Parameter   :  fluid    : Fluid field to be initialized
+// Parameter   :  fluid    : Fluid fields to be initialized
 //                x/y/z    : Physical coordinates
 //                Time     : Physical time
 //                lv       : Target refinement level
@@ -63,17 +63,40 @@ void SetGridIC( real fluid[], const double x, const double y, const double z, co
 } // FUNCTION : SetGridIC
 ```
 
+If the IC does not have an analytical form and relies on table
+interpolation, one can use the helper functions
+`Aux_LoadTable()` to load text tables from the disk and
+`Mis_InterpolateFromTable()` to conduct linear interpolation.
+See `src/TestProblem/Hydro/ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp`
+for an example.
 
 ### Particles
+
+Set [OPT__INIT](#OPT__INIT)=1 and edit the following IC function:
+
+* [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0:
+edit the function `Init_Function_User()` in
+`src/Model_Hydro/Hydro_Init_ByFunction_AssignData.cpp`.
+
+* [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0:
+edit a problem-specific initialization function
+(usually named `SetGridIC()`). See [[Adding New Simulations]] for details.
+
+The IC function (either `Init_Function_User()` or `SetGridIC()`)
+should set the variable `fluid[]` at a given location `x/y/z`
+and time `Time`, where `fluid[]` is a 1D array to store different
+fluid fields accessible by the keys `DENS`, `MOMX`, `MOMY`, `MOMZ`,
+`ENGY` corresponding to gas mass density, momentum density along x/y/z,
+and gas energy density (excluding potential energy), respectively.
+The following example shows `SetGridIC()` of the blast wave test
+(`src/TestProblem/Hydro/BlastWave/Init_TestProb_Hydro_BlastWave.cpp`):
+
 
 Edit `Particle/Par_Init_ByFunction.cpp`
 when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0
 or a problem-specific initialization function
 when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0.
 
-Aux_LoadTable
-Mis_InterpolateFromTable
-See "ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp"
 
 ## Setting IC from Files
 
