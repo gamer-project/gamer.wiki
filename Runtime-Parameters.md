@@ -12,9 +12,60 @@ Input file templates are put in `example/input/`.
 
 ## Input__Parameter
 
-* [File Format](#file-format)
 * [Parameter List](#parameter-list)
+* [File Format](#file-format)
 * [Adding New Parameters](#adding-new-parameters)
+
+
+### Parameter List
+* [[All]]
+-- List all parameters in alphabetical order
+
+* [[General | Runtime Parameters:-General]]
+-- Parameters applicable to all simulations, such as simulation domain, root-level grid, simulation end time...
+
+* [[MPI and OpenMP | MPI and OpenMP#runtime-parameters]]
+-- Number of MPI processes and OpenMP threads, load-balancing parameters
+
+* [[GPU | GPU#runtime-parameters]]
+-- GPU IDs and optimization parameters
+
+* [[Units | Units#runtime-parameters]]
+-- Unit system
+
+* [[Initialization | Runtime Parameters:-Initialization]]
+-- Initialization parameters, restarting simulations
+
+* [[Hydro | Hydro#runtime-parameters]]
+-- Hydro solvers, physical constants, boundary conditions
+
+* [[Gravity | Gravity#runtime-parameters]]
+-- Gravity solvers, physical constants, boundary conditions
+
+* [[Particles | Particles#runtime-parameters]]
+-- Particle parameters
+
+* [[Chemistry and Radiation | Chemistry and Radiation#runtime-parameters]]
+-- GRACKLE parameters
+
+* [[Star Formation | Star Formation#runtime-parameters]]
+-- Star formation parameters
+
+* [[Timestep | Timestep#runtime-parameters]]
+-- Timestep criteria
+
+* [[Refinement | Refinement#runtime-parameters]]
+-- Grid refinement criteria
+
+* [[Interpolation | Interpolation#runtime-parameters]]
+-- Interpolation schemes
+
+* [[Output | Output#runtime-parameters]]
+-- Data output parameters
+
+* [[Miscellaneous | Runtime Parameters:-Miscellaneous]]
+-- Miscellaneous parameters such as timing, log file, and self-checking options...
+
 
 ### File Format
 All parameters in this file follow the syntax:
@@ -82,56 +133,6 @@ any parameters (usually because they are either useless or set to
     WARNING : parameter [GPU_NSTREAM                 ] is reset to [ 1                   ] since GPU is disabled
     WARNING : parameter [OPT__NORMALIZE_PASSIVE      ] is reset to [ 0                   ] since there are no passive scalars
     ```
-
-
-### Parameter List
-* [[All]]
--- List all parameters in alphabetical order
-
-* [[General | Runtime Parameters:-General]]
--- Parameters applicable to all simulations, such as simulation domain, root-level grid, simulation end time...
-
-* [[MPI and OpenMP | MPI and OpenMP#runtime-parameters]]
--- Number of MPI processes and OpenMP threads, load-balancing parameters
-
-* [[GPU | GPU#runtime-parameters]]
--- GPU IDs and optimization parameters
-
-* [[Units | Units#runtime-parameters]]
--- Unit system
-
-* [[Initialization | Runtime Parameters:-Initialization]]
--- Initialization parameters, restarting simulations
-
-* [[Hydro | Hydro#runtime-parameters]]
--- Hydro solvers, physical constants, boundary conditions
-
-* [[Gravity | Gravity#runtime-parameters]]
--- Gravity solvers, physical constants, boundary conditions
-
-* [[Particles | Particles#runtime-parameters]]
--- Particle parameters
-
-* [[Chemistry and Radiation | Chemistry and Radiation#runtime-parameters]]
--- GRACKLE parameters
-
-* [[Star Formation | Star Formation#runtime-parameters]]
--- Star formation parameters
-
-* [[Timestep | Timestep#runtime-parameters]]
--- Timestep criteria
-
-* [[Refinement | Refinement#runtime-parameters]]
--- Grid refinement criteria
-
-* [[Interpolation | Interpolation#runtime-parameters]]
--- Interpolation schemes
-
-* [[Output | Output#runtime-parameters]]
--- Data output parameters
-
-* [[Miscellaneous | Runtime Parameters:-Miscellaneous]]
--- Miscellaneous parameters such as timing, log file, and self-checking options...
 
 
 ### Adding New Parameters
