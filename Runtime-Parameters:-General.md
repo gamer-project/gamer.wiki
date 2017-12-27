@@ -70,7 +70,7 @@ still construct and output the initial condition before termination.
     * **Restriction:**
 
 <a name="TESTPROB_ID"></a>
-* #### `TESTPROB_ID` &ensp; (&#8805;0;) &ensp; [0]
+* #### `TESTPROB_ID` &ensp; (&#8805;0) &ensp; [0]
     * **Description:**
 Test problem ID. See [[Test Problems]] for details. It currently supports
         * 0: none
