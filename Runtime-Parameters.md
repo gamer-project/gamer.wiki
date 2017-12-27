@@ -33,8 +33,8 @@ Input file templates are put in `example/input/`.
 * [[Units | Units#runtime-parameters]]
 -- Unit system
 
-* [[Initialization | Runtime Parameters:-Initialization]]
--- Initialization parameters, restarting simulations
+* [[Initial Conditions | Initial Conditions]]
+-- Initialization methods, restarting simulations
 
 * [[Hydro | Hydro#runtime-parameters]]
 -- Hydro solvers, physical constants, boundary conditions
