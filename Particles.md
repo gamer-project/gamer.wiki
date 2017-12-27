@@ -36,16 +36,18 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 * #### `PAR_INIT` &ensp; (1=function, 2=restart, 3="PAR_START" file) &ensp; [none]
     * **Description:**
 Initialization methods for particles.
-`PAR_INIT=1`: use a particle initialization function. Edit `Particle/Par_Init_ByFunction.cpp`
-or a problem-specific initialization function.
-`PAR_INIT=2`: restart from a simulation snapshot.
-`PAR_INIT=3`: load from a binary file named "PAR_START".
-For `PAR_INIT=1/3`, see
-[[Adding New Simulations: Set Initial Condition | Adding New Simulations#set-initial-condition]]
-for details.
+`PAR_INIT=1`: use a particle initialization function (see
+[[Setting IC from Analytical Functions | Initial Conditions#setting-ic-from-analytical-functions]]
+for details).
+`PAR_INIT=2`: restart from a simulation snapshot (see
+[[Restarting from a Snapshot | Running the Code#restarting-from-a-snapshot]]
+for details).
+`PAR_INIT=3`: load from a binary file named "PAR_IC" (see
+[[Setting IC from Files | Initial Conditions#setting-ic-from-files]]
+for details).
     * **Restriction:**
 It will be automatically reset to `PAR_INIT=2` when adopting
-[[OPT__INIT | Runtime Parameters: Initialization#OPT__INIT ]]=2.
+[[OPT__INIT | Initial Conditions#OPT__INIT ]]=2.
 
 <a name="PAR_NPAR"></a>
 * #### `PAR_NPAR` &ensp; (&#8805;0) &ensp; [none]
