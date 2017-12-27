@@ -1,20 +1,26 @@
 GAMER supports two methods to specify an initial condition:
-* [From an Analytical Function](#from-an-analytical-function)
-* [From a Uniform-mesh File](#from-a-uniform-mesh-file)
+* [Set IC from Analytical Functions](#from-analytical-functions)
+* [Set IC from Files](#from-files)
 
 
-## From an Analytical Function
+## Set IC from Analytical Functions
 
 Set [OPT__INIT](#OPT__INIT)=1. Edit the function 
 `src/Model_Hydro/Hydro_Init_ByFunction_AssignData.cpp`:`Init_Function_User()`
 
 To specify an initial condition from an analytical function
 
+
+Edit `Particle/Par_Init_ByFunction.cpp`
+when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0
+or a problem-specific initialization function
+when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0.
+
 Aux_LoadTable
 Mis_InterpolateFromTable
 See "ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp"
 
-## From a Uniform-mesh File
+## Set IC from Files
 
 
 ## Compilation Options
