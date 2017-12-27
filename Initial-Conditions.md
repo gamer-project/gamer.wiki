@@ -1,4 +1,28 @@
-TBF.
+GAMER supports two methods to specify an initial condition:
+* [From an Analytical Function](#from-an-analytical-function)
+* [From a Uniform-mesh File](#from-a-uniform-mesh-file)
+
+
+## From an Analytical Function
+
+Set [OPT__INIT](#OPT__INIT)=1. Edit the function 
+`src/Model_Hydro/Hydro_Init_ByFunction_AssignData.cpp`:`Init_Function_User()`
+
+To specify an initial condition from an analytical function
+
+Aux_LoadTable
+Mis_InterpolateFromTable
+See "ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp"
+
+## From a Uniform-mesh File
+
+
+## Compilation Options
+
+Related options: none
+
+
+## Runtime Parameters
 
 Parameters described on this page:
 [OPT__INIT](#OPT__INIT), &nbsp;
@@ -10,8 +34,11 @@ Other related parameters:
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="OPT__INIT"></a>
-* #### `OPT__INIT` &ensp; () &ensp; []
+* #### `OPT__INIT` &ensp; (1=function, 2=restart, 3="UM_IC" file) &ensp; [none]
     * **Description:**
+Grid initialization method. `OPT__INIT=1`: user-specified function. Edit
+`src/Model_Hydro/Hydro_Init_ByFunction_AssignData.cpp:Init_Function_User()`
+See PAR_INIT
     * **Restriction:**
 
 <a name="RESTART_LOAD_NRANK"></a>
@@ -29,28 +56,23 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
     * **Description:**
     * **Restriction:**
 
-<a name="OPT__UM_START_LEVEL"></a>
-* #### `OPT__UM_START_LEVEL` &ensp; () &ensp; []
+<a name="OPT__UM_IC_LEVEL"></a>
+* #### `OPT__UM_IC_LEVEL` &ensp; () &ensp; []
     * **Description:**
     * **Restriction:**
 
-<a name="OPT__UM_START_NVAR"></a>
-* #### `OPT__UM_START_NVAR` &ensp; () &ensp; []
+<a name="OPT__UM_IC_NVAR"></a>
+* #### `OPT__UM_IC_NVAR` &ensp; () &ensp; []
     * **Description:**
     * **Restriction:**
 
-<a name="OPT__UM_START_DOWNGRADE"></a>
-* #### `OPT__UM_START_DOWNGRADE` &ensp; () &ensp; []
+<a name="OPT__UM_IC_DOWNGRADE"></a>
+* #### `OPT__UM_IC_DOWNGRADE` &ensp; () &ensp; []
     * **Description:**
     * **Restriction:**
 
-<a name="OPT__UM_START_REFINE"></a>
-* #### `OPT__UM_START_REFINE` &ensp; () &ensp; []
-    * **Description:**
-    * **Restriction:**
-
-<a name="OPT__UM_FACTOR_5OVER3"></a>
-* #### `OPT__UM_FACTOR_5OVER3` &ensp; () &ensp; []
+<a name="OPT__UM_IC_REFINE"></a>
+* #### `OPT__UM_IC_REFINE` &ensp; () &ensp; []
     * **Description:**
     * **Restriction:**
 
@@ -66,6 +88,13 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 
 
 ## Remarks
+
+### Quick test without choosing a test problem
+
+
+### How to initialize particles?
+
+
 
 <br>
 
