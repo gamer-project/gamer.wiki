@@ -28,6 +28,7 @@ Enable code units. One must also set exactly *three* units among
 [UNIT_L](#UNIT_L), [UNIT_M](#UNIT_M), [UNIT_T](#UNIT_T), [UNIT_V](#UNIT_V), [UNIT_D](#UNIT_D)
 (unless the compilation option [[COMOVING | Installation: Simulation-Options#COMOVING]]
 is adopted; see [Units in Cosmological Simulations](#units-in-cosmological-simulations) for details).
+See also [Unit Consistency](#unit-consistency).
     * **Restriction:**
 It will be turned on automatically when enabling the compilation option
 [[COMOVING | Installation: Simulation-Options#COMOVING]].
