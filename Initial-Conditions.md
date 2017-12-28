@@ -126,18 +126,18 @@ See PAR_INIT
     * **Restriction:**
 
 <a name="RESTART_LOAD_NRANK"></a>
-* #### `RESTART_LOAD_NRANK` &ensp; () &ensp; []
+* #### `RESTART_LOAD_NRANK` &ensp; (>0) &ensp; [1]
     * **Description:**
-    * **Restriction:**
-
-<a name="OPT__RESTART_HEADER"></a>
-* #### `OPT__RESTART_HEADER` &ensp; () &ensp; []
-    * **Description:**
+Number of parallel I/O for restart. In other words, `RESTART_LOAD_NRANK`
+MPI processes will load the restart file in parallel.
     * **Restriction:**
 
 <a name="OPT__RESTART_RESET"></a>
-* #### `OPT__RESTART_RESET` &ensp; () &ensp; []
+* #### `OPT__RESTART_RESET` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+During restart, reset some of the simulation status parameters
+(e.g., step, time, snapshot ID) to their initial values as if the
+simulation starts over again.
     * **Restriction:**
 
 <a name="OPT__UM_IC_LEVEL"></a>
