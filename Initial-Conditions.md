@@ -1,10 +1,19 @@
-GAMER supports two methods to specify an initial condition (IC):
+This page covers the following topics about constructing a simulation
+initial condition (IC):
+
 * [Setting IC from Analytical Functions](#setting-ic-from-analytical-functions)
+    * [Grids](#IC-Func-Grids)
+    * [Particles](#IC-Func-Particles)
 * [Setting IC from Files](#setting-ic-from-files)
+    * [Grids](#IC-File-Grids)
+    * [Particles](#IC-File-Particles)
+* [Compilation Options](#compilation-optionn)
+* [Runtime Parameters](#runtime-parameters)
 
 
 ## Setting IC from Analytical Functions
 
+<a name="IC-Func-Grids"></a>
 ### Grids
 
 Set [OPT__INIT](#OPT__INIT)=1 and edit the following grid IC function:
@@ -84,6 +93,7 @@ multiple threads in parallel. One can disable OpenMP parallelization
 for the grid IC function by adopting
 [[OPT__INIT_GRID_WITH_OMP| MPI-and-OpenMP#OPT__INIT_GRID_WITH_OMP]]=0.
 
+<a name="IC-Func-Particles"></a>
 ### Particles
 
 Set [[PAR_INIT | Particles#PAR_INIT]]=1 and edit the following
@@ -203,6 +213,14 @@ where an additional attribute storing the star particle creation time
 
 ## Setting IC from Files
 
+<a name="IC-File-Grids"></a>
+### Grids
+TBF.
+
+<a name="IC-File-Particles"></a>
+### Particles
+TBF.
+
 
 ## Compilation Options
 
@@ -225,9 +243,13 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 <a name="OPT__INIT"></a>
 * #### `OPT__INIT` &ensp; (1=function, 2=restart, 3="UM_IC" file) &ensp; [none]
     * **Description:**
-Grid initialization method. `OPT__INIT=1`: user-specified function. Edit
-`src/Model_Hydro/Hydro_Init_ByFunction_AssignData.cpp:Init_Function_User()`
-See PAR_INIT
+Grid initialization method.
+`OPT__INIT=1`: using analytical functions &#8212; see
+[Setting IC from Analytical Functions -- Grids](#IC-Func-Grids).
+`OPT__INIT=2`:
+[[restarting from a simulation snapshot | Running-the-Code#restarting-from-a-snapshot]].
+`OPT__INIT=3`: loading a uniform-mesh binary file named `UM_IC` &#8212; see
+[Setting IC from Files -- Grids](#IC-File-Grids).
     * **Restriction:**
 
 <a name="RESTART_LOAD_NRANK"></a>
@@ -246,8 +268,9 @@ simulation starts over again.
     * **Restriction:**
 
 <a name="OPT__UM_IC_LEVEL"></a>
-* #### `OPT__UM_IC_LEVEL` &ensp; () &ensp; []
+* #### `OPT__UM_IC_LEVEL` &ensp; (0 &#8804; input < [[NLEVEL | Installation:-Simulation Options#NLEVEL]]) &ensp; [0]
     * **Description:**
+AMR level corresponding to the input uniform-mesh array
     * **Restriction:**
 
 <a name="OPT__UM_IC_NVAR"></a>
@@ -278,14 +301,11 @@ simulation starts over again.
 
 ## Remarks
 
-### Quick test without choosing a test problem
-
-
-### How to initialize particles?
-
+TBF.
 
 
 <br>
 
 ## Links
-* [[Runtime Parameters -- input file format and other details | Runtime Parameters]]
+* [[Main page of Runtime Parameters | Runtime Parameters]]
+* [[Adding New Simulations | Adding New Simulations]]
