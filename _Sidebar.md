@@ -11,7 +11,6 @@
 * [[Runtime Parameters]]
 * [[MPI and OpenMP]]
 * [[GPU]]
-* [[Initial Conditions]]
 * [[Physics Modules]]
 * [[Outputs]]
 * [[Data Analysis]]
