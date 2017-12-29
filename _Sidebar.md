@@ -21,9 +21,7 @@
 * [[Timestep]]
 * [[Refinement]]
 * [[Interpolation]]
-* [[Output]]
-  * [[Log Files]]
-  * [[Snapshots]]
+* [[Outputs]]
 * [[Data Analysis]]
 * [[Test Problems]]
 
