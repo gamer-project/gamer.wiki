@@ -30,7 +30,7 @@ Input file templates are put in `example/input/`.
 * [[GPU | GPU#runtime-parameters]]
 -- GPU IDs and optimization parameters
 
-* [[Units | Units#runtime-parameters]]
+* [[Units | Runtime Parameters: Units]]
 -- Unit system
 
 * [[Initial Conditions | Initial Conditions]]
@@ -51,16 +51,16 @@ Input file templates are put in `example/input/`.
 * [[Star Formation | Star Formation#runtime-parameters]]
 -- Star formation parameters
 
-* [[Timestep | Timestep#runtime-parameters]]
+* [[Timestep | Runtime Parameters:-Timestep]]
 -- Timestep criteria
 
-* [[Refinement | Refinement#runtime-parameters]]
+* [[Refinement | Runtime Parameters:-Refinement]]
 -- Grid refinement criteria
 
-* [[Interpolation | Interpolation#runtime-parameters]]
+* [[Interpolation | Runtime Parameters:-Interpolation]]
 -- Interpolation schemes
 
-* [[Output | Output#runtime-parameters]]
+* [[Outputs | Output#runtime-parameters]]
 -- Data output parameters
 
 * [[Miscellaneous | Runtime Parameters:-Miscellaneous]]
