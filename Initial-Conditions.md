@@ -7,7 +7,7 @@ initial condition (IC):
 * [Setting IC from Files](#setting-ic-from-files)
     * [Grids](#IC-File-Grids)
     * [Particles](#IC-File-Particles)
-* [Compilation Options](#compilation-optionn)
+* [Compilation Options](#compilation-options)
 * [Runtime Parameters](#runtime-parameters)
 
 
@@ -233,6 +233,14 @@ Related options:
 
 Parameters described on this page:
 [OPT__INIT](#OPT__INIT), &nbsp;
+[RESTART_LOAD_NRANK](#RESTART_LOAD_NRANK), &nbsp;
+[OPT__RESTART_RESET](#OPT__RESTART_RESET), &nbsp;
+[OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL), &nbsp;
+[OPT__UM_IC_NVAR](#OPT__UM_IC_NVAR), &nbsp;
+[OPT__UM_IC_DOWNGRADE](#OPT__UM_IC_DOWNGRADE), &nbsp;
+[OPT__UM_IC_REFINE](#OPT__UM_IC_REFINE), &nbsp;
+[OPT__INIT_RESTRICT](#OPT__INIT_RESTRICT), &nbsp;
+[INIT_SUBSAMPLING_NCELL](#INIT_SUBSAMPLING_NCELL) &nbsp;
 
 Other related parameters:
 [[PAR_INIT | Particles#PAR_INIT]], &nbsp;
@@ -270,33 +278,53 @@ simulation starts over again.
 <a name="OPT__UM_IC_LEVEL"></a>
 * #### `OPT__UM_IC_LEVEL` &ensp; (0 &#8804; input < [[NLEVEL | Installation:-Simulation Options#NLEVEL]]) &ensp; [0]
     * **Description:**
-AMR level corresponding to the input uniform-mesh array
+AMR level corresponding to the input uniform-mesh file.
+See [Setting IC from Files -- Grids](#IC-File-Grids) for details.
     * **Restriction:**
 
 <a name="OPT__UM_IC_NVAR"></a>
-* #### `OPT__UM_IC_NVAR` &ensp; () &ensp; []
+* #### `OPT__UM_IC_NVAR` &ensp; (0 &#8804; input < total number of gas fields) &ensp; [total number of gas fields]
     * **Description:**
+Number of fluid variables stored in the input uniform-mesh file.
+See [Setting IC from Files -- Grids](#IC-File-Grids) for details.
     * **Restriction:**
 
 <a name="OPT__UM_IC_DOWNGRADE"></a>
-* #### `OPT__UM_IC_DOWNGRADE` &ensp; () &ensp; []
+* #### `OPT__UM_IC_DOWNGRADE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Downgrade (i.e. derefine) the input uniform-mesh data for cells
+not satisfying any refinement criteria.
+See [Setting IC from Files -- Grids](#IC-File-Grids) for details.
     * **Restriction:**
 
 <a name="OPT__UM_IC_REFINE"></a>
-* #### `OPT__UM_IC_REFINE` &ensp; () &ensp; []
+* #### `OPT__UM_IC_REFINE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Refine the input uniform-mesh data from level `OPT__UM_IC_LEVEL` to
+[[MAX_LEVEL | Refinement#MAX_LEVEL]] for cells satisfying the adopted
+refinement criteria.
+See [Setting IC from Files -- Grids](#IC-File-Grids) for details.
     * **Restriction:**
 
 <a name="OPT__INIT_RESTRICT"></a>
-* #### `OPT__INIT_RESTRICT` &ensp; () &ensp; []
+* #### `OPT__INIT_RESTRICT` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+For non-leaf patches, replace fluid data by the volume-weighted average
+of their child patch data. It is similar to the option
+[[OPT__FIXUP_RESTRICT | Hydro#OPT__FIXUP_RESTRICT]]
+except that it only applies to the initial condition.
     * **Restriction:**
 
 <a name="INIT_SUBSAMPLING_NCELL"></a>
-* #### `INIT_SUBSAMPLING_NCELL` &ensp; () &ensp; []
+* #### `INIT_SUBSAMPLING_NCELL` &ensp; (0=off, >0 &#8594; number of sub-cells along each direction) &ensp; [0]
     * **Description:**
+Perform sub-sampling when constructing the grid IC to make it smoother.
+Specifically, each cell will be divided into <var>N</var><sub>sub</sub><sup>3</sup>
+sub-cells when calling the grid IC function, where
+<var>N</var><sub>sub</sub> = `INIT_SUBSAMPLING_NCELL`, and then
+take the volume-weighted average of these sub-cells.
     * **Restriction:**
+Only applicable when adopting [OPT__INIT](#OPT__INIT)=1.
 
 
 ## Remarks
