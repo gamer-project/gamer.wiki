@@ -8,11 +8,10 @@ type `TestProbID_t`
 3. Invoke the new problem in `Init/Init_TestProb.cpp`
 
 
-
 <!---
 To have a quick test, jump to step X (setting IC directly)
 
-* [[Setting Initial Conditions]]
+* [[Setting Initial Conditions | Initial Conditions]]
   * [[From Analytical Functions]]
   * [[From IC Files]]
 
