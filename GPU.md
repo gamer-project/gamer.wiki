@@ -9,7 +9,7 @@ To enable GPU:
 according to the GPU architecture on your system
     3. Recompile the code by `make clean; make`
 
-2. [Query the GPUs on your system](#query-gpu) [optional]
+2. [Query the GPUs on your system](#query-gpus) [optional]
 
 3. [Set and Validate GPU IDs](#set-and-validate-gpu-ids)
 
@@ -79,7 +79,7 @@ See the restrictions on [FLU_GPU_NPGROUP](#FLU_GPU_NPGROUP) and
 
 ### Query GPUs
 
-To query all GPUs in a node, use the command
+To query all GPUs on a node, use the command
 ``` bash
 > nvidiam-smi
 ```
