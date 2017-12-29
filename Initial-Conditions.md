@@ -6,7 +6,8 @@ GAMER supports two methods to specify an initial condition (IC):
 ## Setting IC from Analytical Functions
 
 ### Grids
-Set [OPT__INIT](#OPT__INIT)=1 and edit the following IC function:
+
+Set [OPT__INIT](#OPT__INIT)=1 and edit the following grid IC function:
 
 * [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0:
 edit the function `Init_Function_User()` in
@@ -16,8 +17,15 @@ edit the function `Init_Function_User()` in
 edit a problem-specific initialization function
 (usually named `SetGridIC()`). See [[Adding New Simulations]] for details.
 
-The IC function (either `Init_Function_User()` or `SetGridIC()`)
-should set the variable `fluid[]` at a given location `x/y/z`
+The grid IC function (either `Init_Function_User()` or `SetGridIC()`)
+has the following prototype:
+
+```C++
+void SetGridIC( real fluid[], const double x, const double y, const double z, const double Time,
+                const int lv, double AuxArray[] )
+```
+
+It should set the variable `fluid[]` at a given location `x/y/z`
 and time `Time`, where `fluid[]` is a 1D array to store different
 fluid fields accessible by the keys `DENS`, `MOMX`, `MOMY`, `MOMZ`,
 `ENGY` corresponding to gas mass density, momentum density along x/y/z,
@@ -70,32 +78,127 @@ interpolation, one can use the helper functions
 See `src/TestProblem/Hydro/ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp`
 for an example.
 
+**Caution: when enabling [[OPENMP | Installation:-Simulation Options#OPENMP]],
+the grid IC function must be thread-safe** since it will be invoked by
+multiple threads in parallel. One can disable OpenMP parallelization
+for the grid IC function by adopting
+[[OPT__INIT_GRID_WITH_OMP| MPI-and-OpenMP#OPT__INIT_GRID_WITH_OMP]]=0.
+
 ### Particles
 
-Set [OPT__INIT](#OPT__INIT)=1 and edit the following IC function:
+Set [[PAR_INIT | Particles#PAR_INIT]]=1 and edit the following
+particle IC function:
 
 * [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0:
-edit the function `Init_Function_User()` in
-`src/Model_Hydro/Hydro_Init_ByFunction_AssignData.cpp`.
+edit the function `Par_Init_ByFunction()` in
+`src/Particle/Par_Init_ByFunction.cpp`.
 
 * [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0:
-edit a problem-specific initialization function
-(usually named `SetGridIC()`). See [[Adding New Simulations]] for details.
+edit a problem-specific initialization function (e.g.,
+`Par_Init_ByFunction_Merger()` in
+`src/TestProblem/Hydro/ClusterMerger_vs_Flash/Par_Init_ByFunction_Merger.cpp`).
+See [[Adding New Simulations]] for details.
 
-The IC function (either `Init_Function_User()` or `SetGridIC()`)
-should set the variable `fluid[]` at a given location `x/y/z`
-and time `Time`, where `fluid[]` is a 1D array to store different
-fluid fields accessible by the keys `DENS`, `MOMX`, `MOMY`, `MOMZ`,
-`ENGY` corresponding to gas mass density, momentum density along x/y/z,
-and gas energy density (excluding potential energy), respectively.
-The following example shows `SetGridIC()` of the blast wave test
-(`src/TestProblem/Hydro/BlastWave/Init_TestProb_Hydro_BlastWave.cpp`):
+The particle IC function has the following prototype:
 
+```C++
+void Par_Init_ByFunction( const long NPar_ThisRank, const long NPar_AllRank,
+                          real *ParMass, real *ParPosX, real *ParPosY, real *ParPosZ,
+                          real *ParVelX, real *ParVelY, real *ParVelZ, real *ParTime,
+                          real *ParPassive[PAR_NPASSIVE] )
+```
+It should set the particle IC in the arrays `ParMass`, `ParPosX/Y/Z`,
+`ParVelX/Y/Z`, `ParTime`, and the pointer array `*ParPassive[PAR_NPASSIVE]`,
+all of which have the size of `NPar_ThisRank` &#8212; the number of particles
+to be set by this MPI rank. Note that particles set by this function
+are only temporarily stored in this MPI rank and will later be
+redistributed automatically to their host leaf patches. Therefore,
+**there is no constraint on which particles should be set by this
+function as long as each MPI rank initializes exactly `NPar_ThisRank`
+particles**.
 
-Edit `Particle/Par_Init_ByFunction.cpp`
-when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0
-or a problem-specific initialization function
-when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0.
+The following example shows `Par_Init_ByFunction()` in
+`src/Particle/Par_Init_ByFunction.cpp`:
+
+```C++
+//-------------------------------------------------------------------------------------------------------
+// Function    :  Par_Init_ByFunction
+// Description :  User-specified function to initialize particle attributes
+//
+// Note        :  1. Invoked by Init_GAMER() using the function pointer "Par_Init_ByFunction_Ptr"
+//                   --> This function pointer may be reset by various test problem initializers, in which case
+//                       this funtion will become useless
+//                2. Periodicity should be taken care of in this function
+//                   --> No particles should lie outside the simulation box when the periodic BC is adopted
+//                   --> However, if the non-periodic BC is adopted, particles are allowed to lie outside the box
+//                       (more specifically, outside the "active" region defined by amr->Par->RemoveCell)
+//                       in this function. They will later be removed automatically when calling Par_Aux_InitCheck()
+//                       in Init_GAMER().
+//                3. Particles set by this function are only temporarily stored in this MPI rank
+//                   --> They will later be redistributed when calling Par_LB_Init_RedistributeByRectangular()
+//                       and LB_Init_LoadBalance()
+//                   --> Therefore, there is no constraint on which particles should be set by this function
+//
+// Parameter   :  NPar_ThisRank : Number of particles to be set by this MPI rank
+//                NPar_AllRank  : Total Number of particles in all MPI ranks
+//                ParMass       : Particle mass     array with the size of NPar_ThisRank
+//                ParPosX/Y/Z   : Particle position array with the size of NPar_ThisRank
+//                ParVelX/Y/Z   : Particle velocity array with the size of NPar_ThisRank
+//                ParTime       : Particle time     array with the size of NPar_ThisRank
+//                ParPassive    : Particle passive attributes pointer array with the size [PAR_NPASSIVE][NPar_ThisRank]
+//
+// Return      :  ParMass, ParPosX/Y/Z, ParVelX/Y/Z, ParTime, ParPassive
+//-------------------------------------------------------------------------------------------------------
+void Par_Init_ByFunction( const long NPar_ThisRank, const long NPar_AllRank,
+                          real *ParMass, real *ParPosX, real *ParPosY, real *ParPosZ,
+                          real *ParVelX, real *ParVelY, real *ParVelZ, real *ParTime,
+                          real *ParPassive[PAR_NPASSIVE] )
+{
+
+// synchronize all particles to the physical time on the base level
+   for (long p=0; p<NPar_ThisRank; p++)   ParTime[p] = Time[0];
+
+// set other particle attributes randomly
+   real *ParPos[3] = { ParPosX, ParPosY, ParPosZ };
+   real *ParVel[3] = { ParVelX, ParVelY, ParVelZ };
+
+   const uint RSeed     = 2;                                         // random seed
+   const real MassMin   = 1.0e-2;                                    // minimum value of particle mass
+   const real MassMax   = 1.0;                                       // maximum value of particle mass
+   const real PosMin[3] = { 0.0, 0.0, 0.0 };                         // minimum value of particle position
+   const real PosMax[3] = { real( amr->BoxSize[0]*(1.0-1.0e-5) ),    // maximum value of particle position
+                            real( amr->BoxSize[1]*(1.0-1.0e-5) ),
+                            real( amr->BoxSize[2]*(1.0-1.0e-5) ) };
+   const real VelMin[3] = { -1.0, -1.0, -1.0 };                      // minimum value of particle velocity
+   const real VelMax[3] = { +1.0, +1.0, +1.0 };                      // maximum value of particle velocity
+
+   srand( RSeed );
+
+   for (long p=0; p<NPar_ThisRank; p++)
+   {
+      ParMass[p] = ( (real)rand()/RAND_MAX )*( MassMax - MassMin ) + MassMin;
+
+      for (int d=0; d<3; d++)
+      {
+         ParPos[d][p] = ( (real)rand()/RAND_MAX )*( PosMax[d] - PosMin[d] ) + PosMin[d];
+         ParVel[d][p] = ( (real)rand()/RAND_MAX )*( VelMax[d] - VelMin[d] ) + VelMin[d];
+      }
+   }
+
+} // FUNCTION : Par_Init_ByFunction
+```
+
+Note that `PAR_NPASSIVE` is the total number of additional particles
+attributes, which equals
+[[PAR_NPASSIVE_USER | Installation:-Simulation Options#PAR_NPASSIVE_USER]]
+when
+[[STAR_FORMATION | Installation:-Simulation Options#STAR_FORMATION ]]
+is off. However, when
+[[STAR_FORMATION | Installation:-Simulation Options#STAR_FORMATION ]]
+is adopted, we have `PAR_NPASSIVE` =
+[[PAR_NPASSIVE_USER | Installation:-Simulation Options#PAR_NPASSIVE_USER]] + 1,
+where an additional attribute storing the star particle creation time
+(with the variable index `PAR_CREATION_TIME`) is added automatically.
 
 
 ## Setting IC from Files
