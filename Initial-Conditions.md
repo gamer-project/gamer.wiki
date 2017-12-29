@@ -206,7 +206,9 @@ where an additional attribute storing the star particle creation time
 
 ## Compilation Options
 
-Related options: none
+Related options:
+[[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]], &nbsp;
+[[PAR_NPASSIVE_USER | Installation: Simulation-Options#PAR_NPASSIVE_USER]] &nbsp;
 
 
 ## Runtime Parameters
