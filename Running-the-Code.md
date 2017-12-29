@@ -11,25 +11,33 @@ It is highly recommended that you first follow the demos given in
 ## Running Simulations
 
 To run the code in a serial mode (i.e., no MPI and OpenMP),
-turn on the compilation option
+follow the steps below:
+
+1. Compile the code (See [[Installation]] for details)
+    1. Turn on the compilation option
 [[SERIAL | Installation: Simulation-Options#SERIAL]]
 and turn off both
 [[LOAD_BALANCE | Installation: Simulation-Options#LOAD_BALANCE]]
 and
-[[OPENMP | Installation: Simulation-Options#OPENMP]].
-Set `CXX` in the `Makefile` to a serial compiler (e.g., `g++` or `icpc`)
-and recompile the code (i.e., `make clean; make`).
-See [[Installation]] for details.
-Put all input files (e.g., `Input__Parameter`) in the same
-directory as the executable `gamer` and launch the code by
+[[OPENMP | Installation: Simulation-Options#OPENMP]]
+    2. Set `CXX` in the `Makefile` to a serial compiler (e.g., `g++` or `icpc`)
+    3. Recompile the code by `make clean; make`
 
-```bash
-> ./gamer
-```
+2. Set the runtime parameters (see [[Runtime Parameters]] for details)
+    1. Put the required input files (e.g., `Input__Parameter`) in the same
+directory as the executable `gamer`
+    2. Set parameters properly
 
-The code will output simulation progress to stdout, simulation
-diagnostics to various [[log files | Log Files]] `Record__*`, and
-simulation [[snapshots | Snapshots]] to `Data_??????`.
+3. Launch the code
+
+    ```bash
+    > ./gamer
+    ```
+
+4. Check the outputs
+    * Simulation progress &#8594; stdout
+    * Simulation [[log files | Outputs#log-files]] &#8594; `Record__*`
+    * Simulation [[snapshots | Outputs#snapshots]] &#8594; `Data_??????`
 
 Further readings:
 * [[Enable MPI and OpenMP parallelization | MPI and OpenMP]]
