@@ -7,7 +7,7 @@ Related options:
 [[LR_SCHEME | Installation: Simulation-Options#LR_SCHEME]], &nbsp;
 [[RSOLVER | Installation: Simulation-Options#RSOLVER]], &nbsp;
 [[DUAL_ENERGY | Installation: Simulation-Options#DUAL_ENERGY]], &nbsp;
-[[NCOMP_PASSIVE_MAKEFILE | Installation: Simulation-Options#NCOMP_PASSIVE_MAKEFILE]] &nbsp;
+[[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]] &nbsp;
 
 
 ## Runtime Parameters
@@ -252,9 +252,9 @@ See [JEANS_MIN_PRES](#JEANS_MIN_PRES).
 ### Adding Passively Advected Scalars
 TBF.
 
-The total number of passive
-scalars is specified by the compilation option
-[[NCOMP_PASSIVE_MAKEFILE | Installation: Simulation-Options#NCOMP_PASSIVE_MAKEFILE]].
+The total number of user-specified passive
+scalars is set by the compilation option
+[[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]].
 By default, all passive scalars are renormalized. To specify which 
 passive scalars should be renormalized, edit the source file
 `src/Init/Init_PassiveVariable.cpp`.

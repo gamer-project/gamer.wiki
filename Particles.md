@@ -5,7 +5,7 @@ Related options:
 [[PARTICLE | Installation: Simulation-Options#PARTICLE]], &nbsp;
 [[STORE_PAR_ACC | Installation: Simulation-Options#STORE_PAR_ACC]], &nbsp;
 [[STAR_FORMATION | Installation: Simulation-Options#STAR_FORMATION]], &nbsp;
-[[PAR_NPASSIVE_MAKEFILE | Installation: Simulation-Options#PAR_NPASSIVE_MAKEFILE]] &nbsp;
+[[PAR_NPASSIVE_USER | Installation: Simulation-Options#PAR_NPASSIVE_USER]] &nbsp;
 
 
 ## Runtime Parameters
