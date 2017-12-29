@@ -1,31 +1,40 @@
 ## Running in Parallel
 
-To enable MPI support, edit the `Makefile` to set `CXX` to an MPI
-compiler (e.g., `mpicxx`) and `MPI_PATH` to you MPI installation path.
-Turn off
+### MPI-only
+To enable MPI support, follow the steps below:
+1. Edit the `Makefile` and recompile the code (see [[Installation]] for details)
+    1. Set `CXX` to an MPI compiler (e.g., `mpicxx`)
+    2. Set `MPI_PATH` to you MPI installation path
+    3. Turn off
 [[SERIAL | Installation: Simulation-Options#SERIAL]]
 and turn on
-[[LOAD_BALANCE=HILBERT | Installation: Simulation-Options#LOAD_BALANCE]].
-Recompile the code with `make clean; make`. See [[Installation]] for details.
-Use the runtime parameters
+[[LOAD_BALANCE=HILBERT | Installation: Simulation-Options#LOAD_BALANCE]]
+    4. Recompile the code by `make clean; make`
+
+2. Use the runtime parameters
 [MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
 [MPI_NRANK_Y](#MPI_NRANK_Y), and [MPI_NRANK_Z](#MPI_NRANK_Z)
 in the input file `Input__Parameter` to set the total number of MPI
-processes. Launch the code with MPI (consult your system documentation),
+processes
+
+3. Launch the code with MPI (consult your system documentation),
 for instance,
 
-```bash
-> mpirun -np 10 ./gamer
-```
+    ```bash
+    > mpirun -np 10 ./gamer
+    ```
 
-To enable hybrid MPI/OpenMP, you need to also turn on the
-compilation option
+### Hybrid MPI/OpenMP
+To enable hybrid MPI/OpenMP, follow the MPI-only prescriptions
+given above with the following additional steps:
+1. Also turn on the compilation option
 [[OPENMP | Installation: Simulation-Options#OPENMP]]
-and set the OpenMP flag `OPENMPFLAG` properly in the `Makefile`.
-Recompile the code.
-Set the number of threads through the runtime parameter
-[[OMP_NTHREAD | MPI-and-OpenMP#OMP_NTHREAD]].
-The recommended way for launching hybrid MPI/OpenMP jobs can vary from
+and set the OpenMP flag `OPENMPFLAG` properly in the `Makefile`
+
+2. Set the number of threads through the runtime parameter
+[[OMP_NTHREAD | MPI-and-OpenMP#OMP_NTHREAD]]
+
+3. The recommended way for launching hybrid MPI/OpenMP jobs can vary from
 system to system. So please consult your system documentation.
 
 **Caution: check carefully the descriptions and restrictions on
