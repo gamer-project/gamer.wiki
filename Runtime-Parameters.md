@@ -60,7 +60,7 @@ Input file templates are put in `example/input/`.
 * [[Interpolation | Runtime Parameters:-Interpolation]]
 -- Interpolation schemes
 
-* [[Outputs | Output#runtime-parameters]]
+* [[Outputs | Outputs#runtime-parameters]]
 -- Data output parameters
 
 * [[Miscellaneous | Runtime Parameters:-Miscellaneous]]
