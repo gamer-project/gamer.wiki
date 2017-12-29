@@ -1,13 +1,17 @@
 ## Enabling GPU
 
-To enable GPU, turn on the compilation option
+To enable GPU:
+1. Edit the `Makefile` and recompile the code (see [[Installation]] for details)
+    1. Turn on
 [[GPU | Installation: Simulation-Options#GPU]]
-and set
+    2. Set
 [[GPU_ARCH | Installation: Simulation-Options#GPU_ARCH]]
-according to the GPU architecture in your system.
-Use the runtime parameter
-[OPT__GPUID_SELECT](#OPT__GPUID_SELECT)
-to control the GPUs used by different MPI processes.
+according to the GPU architecture on your system
+    3. Recompile the code by `make clean; make`
+
+2. [Query the GPUs on your system](#query-gpu) [optional]
+
+3. [Set and Validate GPU IDs](#set-and-validate-gpu-ids)
 
 
 ## Compilation Options
