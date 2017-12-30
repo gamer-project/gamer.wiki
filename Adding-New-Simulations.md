@@ -183,9 +183,8 @@ when running the code.
 Validate the compilation flags and runtime parameters in the function
 `Validate()` of the problem source file. This function will be invoked
 during initialization to ensure that the adopted simulation configuration
-is compatible with the test problem. The following example shows `Validate()`
-implemented in
-`src/TestProblem/Hydro/SphericalCollapse/Init_TestProb_Hydro_SphericalCollapse.cpp`:
+is compatible with the test problem. For example,
+
 
 ```C++
 void Validate()
@@ -193,16 +192,8 @@ void Validate()
    if ( MPI_Rank == 0 )    Aux_Message( stdout, "   Validating test problem %d ...\n", TESTPROB_ID );
 
 // errors
-#  if ( MODEL != HYDRO )
-   Aux_Error( ERROR_INFO, "MODEL != HYDRO !!\n" );
-#  endif
-
 #  ifndef GRAVITY
    Aux_Error( ERROR_INFO, "GRAVITY must be enabled !!\n" );
-#  endif
-
-#  ifndef COMOVING
-   Aux_Error( ERROR_INFO, "COMOVING must be enabled !!\n" );
 #  endif
 
 #  ifdef PARTICLE
@@ -212,17 +203,9 @@ void Validate()
 // warnings
    if ( MPI_Rank == 0 )
    {
-#     ifdef GRAVITY
-      if ( OPT__GRAVITY_TYPE != GRAVITY_SELF )
-         Aux_Message( stderr, "WARNING : OPT__GRAVITY_TYPE != GRAVITY_SELF ??\n" );
-#     endif
-
 #     ifndef DUAL_ENERGY
-      Aux_Message( stderr, "WARNING : it's recommended to enable DUAL_ENERGY for this test\n" );
+         Aux_Message( stderr, "WARNING : it's recommended to enable DUAL_ENERGY for this test\n" );
 #     endif
-
-      if ( OPT__BC_FLU[0] != BC_FLU_PERIODIC )
-         Aux_Message( stderr, "WARNING : non-periodic BC ??\n" );
 
       if ( amr->BoxSize[0] != amr->BoxSize[1]  ||  amr->BoxSize[0] != amr->BoxSize[2] )
          Aux_Message( stderr, "WARNING : simulation domain is not cubic ??\n" );
