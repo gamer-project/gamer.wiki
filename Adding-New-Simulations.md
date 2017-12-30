@@ -1,13 +1,13 @@
 Follow the steps below to add a new simulation.
 Mandatory steps are marked by &#x1F4CC;.
 
-1. [Register a New Problem](#1-register-a-new-problem) &#x1F4CC;
-2. [Copy the Problem Template](#2-copy-the-problem-template) &#x1F4CC;
-3. [Set Initial Conditions](#3-set-initial-conditions) &#x1F4CC;
-4. [Add Problem-specific Parameters](#4-add-problem-specific-parameters)
-5. [Add Problem-specific Functionalities](#5-add-problem-specific-functionalities)
-6. [Add Problem-specific Validators](#6-add-problem-specific-validators)
-7. [Add Problem-specific Input Files](#7-add-problem-specific-input-files)
+&#x1F4CC; 1. [Register a New Problem](#1-register-a-new-problem) <br>
+&#x1F4CC; 2. [Copy the Problem Template](#2-copy-the-problem-template) <br>
+&#x1F4CC; 3. [Set Initial Conditions](#3-set-initial-conditions) <br>
+&ensp; &ensp; 4. [Add Problem-specific Parameters](#4-add-problem-specific-parameters) <br>
+&ensp; &ensp; 5. [Add Problem-specific Functionalities](#5-add-problem-specific-functionalities) <br>
+&ensp; &ensp; 6. [Add Problem-specific Validators](#6-add-problem-specific-validators) <br>
+&ensp; &ensp; 7. [Add Problem-specific Input Files](#7-add-problem-specific-input-files)
 
 
 ## 1. Register a New Problem
@@ -65,7 +65,7 @@ function is called `Init_TestProb_Hydro_YourProblem()`:
 ## 3. Set Initial Conditions
 1. Grids IC &#8212; choose one of the following two methods:
 
-    * Specify IC via the function `SetGridIC()` in the problem source file.
+    * Specify IC by editing the function `SetGridIC()` in the problem source file.
 For details see
 [[Setting IC from Analytical Functions &#8212; Grids | Initial-Conditions#IC-Func-Grids]].
 
@@ -108,6 +108,73 @@ For details see
 
 ## 4. Add Problem-specific Parameters
 
+The following example will load 4 problem-specific runtime parameters
+`var_bool`, `var_double`, `var_int` and `var_str` from the input file
+`Input__TestProb`.
+
+1. Declare problem-specific global variables on the top of the
+problem source file.
+
+    ```C++
+    static bool   var_bool;
+    static double var_double;
+    static int    var_int;
+    static char   var_str[MAX_STRING];
+    ```
+
+2. Edit the function `SetParameter()` to load these parameters.
+
+    ```C++
+       const char FileName[] = "Input__TestProb";
+       ReadPara_t *ReadPara  = new ReadPara_t;
+
+    // add parameters in the following format:
+    // *************************************************************************************************
+    // ReadPara->Add( "KEY_IN_THE_FILE",   &VARIABLE,     DEFAULT,       MIN,            MAX          );
+    // *************************************************************************************************
+       ReadPara->Add( "var_bool",          &var_bool,     true,          Useless_bool,   Useless_bool );
+       ReadPara->Add( "var_double",        &var_double,   1.0,           Eps_double,     NoMax_double );
+       ReadPara->Add( "var_int",           &var_int,      2,             0,              5            );
+       ReadPara->Add( "var_str",            var_str,      Useless_str,   Useless_str,    Useless_str  );
+
+       ReadPara->Read( FileName );
+
+       delete ReadPara;
+    ```
+
+    **Caution: VARIABLE, DEFAULT, MIN, and MAX must have the same
+data type.** Some handy constants (e.g., Useless_bool, Eps_double, NoMin_int, ...)
+are defined in `include/ReadPara.h`. See [[Adding Parameters]] for details.
+
+3. [Optional] Edit `SetParameter()` to make a note of the values adopted
+during the runtime.
+
+    ```C++
+    if ( MPI_Rank == 0 )
+    {
+       Aux_Message( stdout, "=============================================================================\n" );
+       Aux_Message( stdout, "  test problem ID = %d\n",     TESTPROB_ID );
+       Aux_Message( stdout, "  var_bool        = %d\n",     var_bool );
+       Aux_Message( stdout, "  var_double      = %13.7e\n", var_double );
+       Aux_Message( stdout, "  var_int         = %d\n",     var_int );
+       Aux_Message( stdout, "  var_str         = %s\n",     var_str );
+       Aux_Message( stdout, "=============================================================================\n" );
+    }
+    ```
+
+4. Add these parameters to the input file
+[[Input__TestProb | Runtime Parameters#input__testprob]].
+This file must be put in the same directory as the executable `gamer`
+when running the code.
+
+    ```
+    # problem-specific runtime parameters
+    var_bool       0             # boolean variable [1]
+    var_double     123.0         # double precision variable (>0.0) [1.0]
+    var_int        456           # integer variable (0-5) [2]
+    var_str        my_string     # string variable
+    ```
+
 ## 5. Add Problem-specific Functionalities
 
 ## 6. Add Problem-specific Validators
@@ -119,35 +186,5 @@ For details see
 1. Refer to any existing test problems in `src/TestProblem` and
 their corresponding input files in `example/test_problem`
 
-
-
 To have a quick test, jump to step X (setting IC directly)
-
-* [[Setting Initial Conditions | Initial Conditions]]
-  * [[From Analytical Functions]]
-  * [[From IC Files]]
-
-## Register New Problem
-
-## Add New Parameters
-
-## Set Initial Condition
-### From Analytical Function
-#### Grids
-#### Particles
-### From IC File
-#### Grids
-#### Particles
-
-## Set Problem-specific Functions
-### Refinement Criteria
-### Timestep Criteria
-### Boundary Conditions
-### Sources and Sinks
-### External Force
-### Analysis
-
-## Validation
-
-
 --->
