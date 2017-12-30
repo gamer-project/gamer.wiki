@@ -1,31 +1,31 @@
 **GAMER** is a **G**PU-accelerated **A**daptive **ME**sh **R**efinement
 code for astrophysics. It features extraordinary high performance and
-parallel scalability and supports a rich set of physical modules.
+parallel scalability and supports a rich set of physics modules.
 
 ***
 
 
-### Supported physics
+### Physics Modules
 * Hydrodynamics
 * Self-gravity
 * Particles
 * Chemistry and radiative processes with [GRACKLE](http://grackle.readthedocs.io/en/latest/index.html)
 
-### Other features
+### Other Features
 * Adaptive mesh refinement
-* Adaptive time-step
+* Adaptive timestep
 * Hybrid MPI/OpenMP/GPU parallelization (also support a CPU-only mode)
 * Load balancing with Hilbert space-filling curve
 * Bitwise reproducibility
 * [HDF5](https://support.hdfgroup.org/HDF5) output
 * Data analysis with [yt](http://yt-project.org)
 
-### Upcoming physics and features
+### Upcoming Physics and Features
 * Magnetohydrodynamics
 * [Wave dark matter (&psi;DM)](http://www.nature.com/nphys/journal/v10/n7/covers/index.html)
 * Non-Cartesian coordinates
 
-### Help
+### Need Helps?
 * Project leader: Hsi-Yu Schive (hyschive@gmail.com)
 * Mailing list:
 * Code paper: [arXiv link](https://arxiv.org/abs/1712.07070) <a name="CODE_PAPER"></a> 
