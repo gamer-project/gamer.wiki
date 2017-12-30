@@ -1,8 +1,10 @@
 TBF.
 
-1. Add new global variables to both `src/GAMER/Main.cpp` and `include/Global.h`
+Mandatory steps are marked by &#x1F4CC;.
 
-2. Edit `src/Init/Init_Load_Parameter.cpp` to load new parameters
+1. &#x1F4CC; Add new global variables to both `src/GAMER/Main.cpp` and `include/Global.h`
+
+2.  &#x1F4CC; Edit `src/Init/Init_Load_Parameter.cpp` to load new parameters
 
 3. Add notes in `src/Auxiliary/Aux_TakeNote.cpp` [optional but recommended]
 
