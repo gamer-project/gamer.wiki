@@ -24,7 +24,7 @@ edit the function `Init_Function_User()` in
 
 * [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0:
 edit a problem-specific initialization function
-(usually named `SetGridIC()`). See [[Adding New Simulations]] for details.
+(usually named `SetGridIC()`). See also [[Adding New Simulations]].
 
 The grid IC function (either `Init_Function_User()` or `SetGridIC()`)
 has the following prototype:
@@ -107,7 +107,7 @@ edit the function `Par_Init_ByFunction()` in
 edit a problem-specific initialization function (e.g.,
 `Par_Init_ByFunction_Merger()` in
 `src/TestProblem/Hydro/ClusterMerger_vs_Flash/Par_Init_ByFunction_Merger.cpp`).
-See [[Adding New Simulations]] for details.
+See also [[Adding New Simulations]].
 
 The particle IC function has the following prototype:
 
