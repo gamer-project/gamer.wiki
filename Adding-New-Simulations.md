@@ -57,19 +57,53 @@ function is called `Init_TestProb_Hydro_YourProblem()`:
     > mv Init_TestProb_Template.cpp Init_TestProb_Hydro_YourProblem.cpp
     ```
 
-2. Edit `Init_TestProb_Hydro_YourProblem.cpp` to replace all strings
+2. Edit `Init_TestProb_Hydro_YourProblem.cpp` (hereafter referred to as the
+*problem source file*) to replace all strings
 `Init_TestProb_Template` by `Init_TestProb_Hydro_YourProblem`.
 
 
 ## 3. Set Initial Conditions
-1. Grids IC &#8212; choose one of the following methods:
-    * [[Setting IC from Analytical Functions &#8212; Grids | Initial-Conditions#IC-Func-Grids]]
-    * [[Setting IC from Files &#8212; Grids | Initial-Conditions#IC-File-Grids]]
-2. Particles IC &#8212; choose one of the following methods
+1. Grids IC &#8212; choose one of the following two methods:
+
+    * Specify IC via the function `SetGridIC()` in the problem source file.
+For details see
+[[Setting IC from Analytical Functions &#8212; Grids | Initial-Conditions#IC-Func-Grids]].
+
+    * Load IC from a uniform-mesh binary file. For details see
+[[Setting IC from Files &#8212; Grids | Initial-Conditions#IC-File-Grids]].
+
+2. Particles IC &#8212; choose one of the following two methods
 (only necessary when enabling
 [[PARTICLE | Installation:-Simulation Options#PARTICLE]]):
-    * [[Setting IC from Analytical Functions &#8212; Particles | Initial-Conditions#IC-Func-Particles]]
-    * [[Setting IC from Files &#8212; Particles | Initial-Conditions#IC-File-Particles]]
+
+    * Specify a particles initialization function.
+        1. Define the function `Par_Init_ByFunction_YourProblem()`.
+For details see
+[[Setting IC from Analytical Functions &#8212; Particles | Initial-Conditions#IC-Func-Particles]].
+
+        2. Put the function prototype on the top of the problem source file.
+
+            ```C++
+            #ifdef PARTICLE
+            void Par_Init_ByFunction_YourProblem(
+                    const long NPar_ThisRank, const long NPar_AllRank,
+                    real *ParMass, real *ParPosX, real *ParPosY, real *ParPosZ,
+                    real *ParVelX, real *ParVelY, real *ParVelZ, real *ParTime,
+                    real *ParPassive[PAR_NPASSIVE] );
+            #endif
+            ```
+
+        3. Set the function pointer `Par_Init_ByFunction_Ptr` in
+`Init_TestProb_Hydro_YourProblem()`.
+
+            ```C++
+            #  ifdef PARTICLE
+               Par_Init_ByFunction_Ptr = Par_Init_ByFunction_YourProblem;
+            #  endif
+            ```
+
+    * Load IC from a particle binary file. For details see
+[[Setting IC from Files &#8212; Particles | Initial-Conditions#IC-File-Particles]].
 
 
 ## 4. Add Problem-specific Parameters
