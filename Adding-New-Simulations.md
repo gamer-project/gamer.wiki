@@ -178,17 +178,59 @@ when running the code.
 
 ## 5. Add Problem-specific Functionalities
 
-To add a problem-specific (i.e., user-specified) functionality, such
-as refinement criteria or timestep constraints, follow the steps below:
-1. Define a user-specified function
-2. Declare its function prototype on the top of the problem source file
-3. Set the corresponding function pointer in `Init_TestProb_Hydro_YourProblem()`
-4. Enable the corresponding option in
+The following example illustrates the procedure to add a problem-specific
+(i.e., user-specified) data output routine.
+
+1. Define a new data output function called, for example, `Output_YourProblem()`.
+
+    ```C++
+    void Output_YourProblem()
+    {
+       ...
+    }
+    ```
+
+2. Put its function prototype on the top of the problem source file.
+
+    ```C++
+    void Output_YourProblem();
+    ```
+
+3. Set the corresponding function pointer in the problem initialization function
+`Init_TestProb_Hydro_YourProblem()`.
+
+    ```C++
+    Output_User_Ptr = Output_YourProblem;
+    ```
+
+4. Turn on the corresponding runtime option in
 [[Input__Parameter | Runtime Parameters#input__parameter]]
+when running the code.
 
-For example, to add a new data output routine,
+    ```
+    OPT__OUTPUT_USER     1
+    ```
 
-1. Define, for example, a function called `Output_YourProblem()`.
+Other user-specified functionalities such as refinement criteria and
+timestep constraints can be added in a similar way and are outlined below.
+
+### Problem-specific Refinement Criteria
+* **Description:**
+Add user-specified refinement criteria. See
+[[OPT__FLAG_USER | Runtime Parameters:-Refinement#OPT__FLAG_USER]]
+for details.
+
+* **Prototype:**
+`bool Flag_YourProblem( const int, const int, const int, const int, const int, const double );`
+
+* **Function Pointer:**
+`Flag_User_Ptr`
+
+* **Runtime Option:**
+[[OPT__FLAG_USER | Runtime Parameters:-Refinement#OPT__FLAG_USER]]
+
+* **Example:**
+`src/Refine/Flag_User.cpp`
 
 
 
