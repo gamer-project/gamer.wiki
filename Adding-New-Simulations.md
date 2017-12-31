@@ -1,16 +1,16 @@
 Follow the steps below to add a new simulation.
 Mandatory steps are marked by &#x1F4CC;.
 
-&#x1F4CC; 1. [Register a New Problem](#1-register-a-new-problem) <br>
-&#x1F4CC; 2. [Copy the Problem Template](#2-copy-the-problem-template) <br>
-&#x1F4CC; 3. [Set Initial Conditions](#3-set-initial-conditions) <br>
-&ensp; &ensp; 4. [Add Problem-specific Parameters](#4-add-problem-specific-parameters) <br>
-&ensp; &ensp; 5. [Add Problem-specific Functionalities](#5-add-problem-specific-functionalities) <br>
-&ensp; &ensp; 6. [Add Problem-specific Validators](#6-add-problem-specific-validators) <br>
-&ensp; &ensp; 7. [Store Problem-specific Input Files](#7-store-problem-specific-input-files)
+&#x1F4CC; 1. [Register a New Problem](#i-register-a-new-problem) <br>
+&#x1F4CC; 2. [Copy the Problem Template](#ii-copy-the-problem-template) <br>
+&#x1F4CC; 3. [Set Initial Conditions](#iii-set-initial-conditions) <br>
+&ensp; &ensp; 4. [Add Problem-specific Parameters](#iv-add-problem-specific-parameters) <br>
+&ensp; &ensp; 5. [Add Problem-specific Functionalities](#v-add-problem-specific-functionalities) <br>
+&ensp; &ensp; 6. [Add Problem-specific Validators](#vi-add-problem-specific-validators) <br>
+&ensp; &ensp; 7. [Store Problem-specific Input Files](#vii-store-problem-specific-input-files)
 
 
-## 1. Register a New Problem
+## I. Register a New Problem
 
 1. Add new problem name and ID to `include/Typedef.h` with the
 type `TestProbID_t`. The following example adds
@@ -46,7 +46,7 @@ function is called `Init_TestProb_Hydro_YourProblem()`:
         ```
 
 
-## 2. Copy the Problem Template
+## II. Copy the Problem Template
 
 1. Create new problem directory and file.
 
@@ -62,7 +62,7 @@ function is called `Init_TestProb_Hydro_YourProblem()`:
 `Init_TestProb_Template` by `Init_TestProb_Hydro_YourProblem`.
 
 
-## 3. Set Initial Conditions
+## III. Set Initial Conditions
 1. Grids IC &#8212; choose one of the following two methods:
 
     * Specify IC by editing the function `SetGridIC()` in the problem source file.
@@ -106,7 +106,7 @@ For details see
 [[Setting IC from Files &#8212; Particles | Initial-Conditions#IC-File-Particles]].
 
 
-## 4. Add Problem-specific Parameters
+## IV. Add Problem-specific Parameters
 
 The following example will load 4 problem-specific runtime parameters
 `var_bool`, `var_double`, `var_int` and `var_str` from the input file
@@ -176,7 +176,7 @@ when running the code.
     var_str        my_string     # string variable
     ```
 
-## 5. Add Problem-specific Functionalities
+## V. Add Problem-specific Functionalities
 
 The following example illustrates the procedure to add a problem-specific
 (i.e., user-specified) data output routine.
@@ -219,22 +219,110 @@ timestep constraints can be added in a similar way and are outlined below.
 Add user-specified refinement criteria. See
 [[OPT__FLAG_USER | Runtime Parameters:-Refinement#OPT__FLAG_USER]]
 for details.
-
 * **Prototype:**
 `bool Flag_YourProblem( const int, const int, const int, const int, const int, const double );`
-
 * **Function Pointer:**
 `Flag_User_Ptr`
-
 * **Runtime Option:**
 [[OPT__FLAG_USER | Runtime Parameters:-Refinement#OPT__FLAG_USER]]
-
 * **Example:**
 `src/Refine/Flag_User.cpp`
 
+### Problem-specific Timestep Constraints
+* **Description:**
+Add user-specified timestep constraints.
+* **Prototype:**
+`double Mis_GetTimeStep_User( const int, const double );`
+* **Function Pointer:**
+`Mis_GetTimeStep_User_Ptr`
+* **Runtime Option:**
+[[OPT__DT_USER | Runtime Parameters:-Timestep#OPT__DT_USER]]
+* **Example:**
+`src/Miscellaneous/Mis_GetTimeStep_User.cpp`
+
+### Problem-specific Boundary Conditions
+* **Description:**
+Add user-specified (i.e., inflow) boundary conditions.
+* **Prototype:**
+`void BC_YourProblem( real [], const double, const double, const double, const double, const int, double [] );`
+* **Function Pointer:**
+`BC_User_Ptr`
+* **Runtime Option:**
+[[OPT__BC_FLU_* | Hydro#OPT__BC_FLU_XM]] = 4
+* **Example:**
+`src/TestProblem/ELBDM/ExtPot/Init_TestProb_ELBDM_ExtPot.cpp`
+&#8594; `BC()`
+
+### Problem-specific Fields Resetting
+* **Description:**
+Reset fluid fields in specified regions after every sub-step.
+This can be used to implement sinks and sources of fluid fields.
+* **Prototype:**
+`bool Flu_ResetByYourProblem( real [], const double, const double, const double, const double, const int, double [] );`
+* **Function Pointer:**
+`Flu_ResetByUser_Func_Ptr`
+* **Runtime Option:**
+[[OPT__RESET_FLUID | Hydro#OPT__RESET_FLUID]]
+* **Example:**
+`src/Fluid/Flu_ResetByUser.cpp`
+
+### Problem-specific Diagnostics
+* **Description:**
+Perform user-specified simulation diagnostics.
+* **Prototype:**
+`void Aux_Record_YourProblem();`
+* **Function Pointer:**
+`Aux_Record_User_Ptr`
+* **Runtime Option:**
+[[OPT__RECORD_USER | Runtime Parameters:-Miscellaneous#OPT__RECORD_USER]]
+* **Example:**
+`src/Auxiliary/Aux_Record_User.cpp`
+
+### Problem-specific Finalize Function
+* **Description:**
+This function will be invoked just before the program ends.
+One common usage is to free problem-specific memory allocation.
+* **Prototype:**
+`void End_YourProblem();`
+* **Function Pointer:**
+`End_User_Ptr`
+* **Runtime Option:**
+none
+* **Example:**
+`src/TestProblem/Hydro/ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp`
+&#8594; `End_ClusterMerger()`
+
+### Problem-specific External Acceleration
+* **Description:**
+Add external acceleration. See
+[[External Acceleration/Potential | Gravity#external-accelerationpotential]]
+for details.
+* **Prototype:**
+`void Init_ExternalAcc_YourProblem();`
+* **Function Pointer:**
+`Init_ExternalAcc_Ptr`
+* **Runtime Option:**
+[[OPT__GRAVITY_TYPE | Gravity#OPT__GRAVITY_TYPE]] = 2/3
+* **Example:**
+`src/SelfGravity/Init_ExternalAcc.cpp`
+
+### Problem-specific External Potential
+* **Description:**
+Add external potential. See
+[[External Acceleration/Potential | Gravity#external-accelerationpotential]]
+for details.
+* **Prototype:**
+`void Init_ExternalPot_YourProblem();`
+* **Function Pointer:**
+`Init_ExternalPot_Ptr`
+* **Runtime Option:**
+[[OPT__EXTERNAL_POT | Gravity#OPT__EXTERNAL_POT]]
+* **Example:**
+`src/TestProblem/ELBDM/ExtPot/Init_TestProb_ELBDM_ExtPot.cpp`
+&#8594; `Init_ExtPot()`
 
 
-## 6. Add Problem-specific Validators
+## VI. Add Problem-specific Validators
 
 Validate the compilation flags and runtime parameters in the function
 `Validate()` of the problem source file. This function will be invoked
@@ -274,7 +362,7 @@ void Validate()
 ```
 
 
-## 7. Store Problem-specific Input Files
+## VII. Store Problem-specific Input Files
 
 This step is necessary only if you want to add the new simulation
 as one of the test problems in GAMER.
@@ -294,9 +382,9 @@ and other relevant files such as README and analysis scripts.
 4. Add analysis scripts (if any).
 
 
-<!---
-1. Refer to any existing test problems in `src/TestProblem` and
-their corresponding input files in `example/test_problem`
+<br>
 
-To have a quick test, jump to step X (setting IC directly)
---->
+## Remarks
+
+### Quick Test Without Registering a New Problem
+TBF.
