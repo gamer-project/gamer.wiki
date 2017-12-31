@@ -7,7 +7,7 @@ Mandatory steps are marked by &#x1F4CC;.
 &ensp; &ensp; 4. [Add Problem-specific Parameters](#4-add-problem-specific-parameters) <br>
 &ensp; &ensp; 5. [Add Problem-specific Functionalities](#5-add-problem-specific-functionalities) <br>
 &ensp; &ensp; 6. [Add Problem-specific Validators](#6-add-problem-specific-validators) <br>
-&ensp; &ensp; 7. [Add Problem-specific Input Files](#7-add-problem-specific-input-files)
+&ensp; &ensp; 7. [Store Problem-specific Input Files](#7-store-problem-specific-input-files)
 
 
 ## 1. Register a New Problem
@@ -48,7 +48,7 @@ function is called `Init_TestProb_Hydro_YourProblem()`:
 
 ## 2. Copy the Problem Template
 
-1. Create the new problem directory and file.
+1. Create new problem directory and file.
 
     ```bash
     > cd src/TestProblem/Hydro/
@@ -218,8 +218,24 @@ void Validate()
 ```
 
 
+## 7. Store Problem-specific Input Files
 
-## 7. Add Problem-specific Input Files
+This step is necessary only if you want to add this simulation as one
+of the test problems in GAMER.
+
+1. Create a directory to store problem-specific files such as
+`Input__*`, README, and analysis scripts.
+
+    ```bash
+    > cd example/test_problem/Hydro
+    > cp -rL ../Template YourProlem
+
+ 2. Add relevant input files (e.g., `Input__Parameter` and `Input__TestProbm`)
+ and edit them properly.
+
+3. Edit `README` to help conduct this test problem.
+
+4. Add analysis scripts (if any).
 
 
 <!---
