@@ -162,8 +162,9 @@ during the runtime.
     }
     ```
 
-4. Add these parameters to the input file
-[[Input__TestProb | Runtime Parameters#input__testprob]].
+4. Add these parameters to the input file `Input__TestProb`
+(see [[Input__TestProb | Runtime Parameters#input__testprob]]
+for the file format).
 This file must be put in the same directory as the executable `gamer`
 when running the code.
 
@@ -176,6 +177,19 @@ when running the code.
     ```
 
 ## 5. Add Problem-specific Functionalities
+
+To add a problem-specific (i.e., user-specified) functionality, such
+as refinement criteria or timestep constraints, follow the steps below:
+1. Define a user-specified function
+2. Declare its function prototype on the top of the problem source file
+3. Set the corresponding function pointer in `Init_TestProb_Hydro_YourProblem()`
+4. Enable the corresponding option in
+[[Input__Parameter | Runtime Parameters#input__parameter]]
+
+For example, to add a new data output routine,
+
+1. Define, for example, a function called `Output_YourProblem()`.
+
 
 
 ## 6. Add Problem-specific Validators
@@ -220,18 +234,18 @@ void Validate()
 
 ## 7. Store Problem-specific Input Files
 
-This step is necessary only if you want to add this simulation as one
-of the test problems in GAMER.
+This step is necessary only if you want to add the new simulation
+as one of the test problems in GAMER.
 
-1. Create a directory to store problem-specific files such as
-`Input__*`, README, and analysis scripts.
+1. Create a directory to store problem-specific input files `Input__*`
+and other relevant files such as README and analysis scripts.
 
     ```bash
     > cd example/test_problem/Hydro
-    > cp -rL ../Template YourProlem
+    > cp -rL ../Template YourProblem
+    ```
 
- 2. Add relevant input files (e.g., `Input__Parameter` and `Input__TestProbm`)
- and edit them properly.
+ 2. Add and properly set all relevant input files `Input__*`.
 
 3. Edit `README` to help conduct this test problem.
 
