@@ -33,7 +33,7 @@ about how to set `GPU_ARCH`.
 
 #### MPI compiler:
 ``` makefile
-CXX = $(MPI_PATH)/bin/mpicxx   # do not use serial compiler such as g++ or icpc when MPI is enabled
+CXX = $(MPI_PATH)/bin/mpicxx   # if necessary, switch to the MPI compiler recommended on your system
 ```
 
 #### Library paths:
