@@ -23,13 +23,18 @@ SIMU_OPTION += -DMODEL=HYDRO
 
 SIMU_OPTION += -DGPU
 SIMU_OPTION += -DGPU_ARCH=KEPLER
-SIMU_OPTION += -DSERIAL
+#SIMU_OPTION += -DSERIAL
 SIMU_OPTION += -DLOAD_BALANCE=HILBERT
 SIMU_OPTION += -DOPENMP
 ```
 See step 1 in
 [[Quick Start: 1D Shock Tube -- Hybrid OpenMP/GPU | Quick-Start:-1D-Shock-Tube#hybrid-openmpgpu]]
 about how to set `GPU_ARCH`.
+
+#### MPI compiler:
+``` makefile
+CXX = $(MPI_PATH)/bin/mpicxx   # do not use serial compiler such as g++ or icpc when MPI is enabled
+```
 
 #### Library paths:
 ``` makefile
