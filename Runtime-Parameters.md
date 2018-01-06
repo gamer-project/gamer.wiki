@@ -236,7 +236,8 @@ time in the dump table if the latter is found to be smaller.
 Number of patches to be preallocated on each AMR level when enabling
 [[OPT__MEMORY_POOL | Refinement#OPT__MEMORY_POOL]].
 The following example will preallocate 100, 800 and 6400 patches on
-levels 0, 1, and 2, respectively, and 0 patch above level 2.
+levels 0, 1, and 2, respectively, and will not preallocate any patch
+above level 2.
 
 ```
 # Level      Number of patches to be preallocated
