@@ -134,7 +134,7 @@ solutions.
 * #### `OPT__1ST_FLUX_CORR` &ensp; (0=off, 1=3D, 2=3D+1D) &ensp; [2]
     * **Description:**
 Correct unphysical results (e.g., negative density or pressure) by
-recalculating the solutions of failed cells with only first-order
+recalculating the solutions of failed cells with only first-order
 accuracy in space and time.
 `OPT__1ST_FLUX_CORR=1`: only use dimensionally unsplit update.
 `OPT__1ST_FLUX_CORR=2`: use dimensionally unsplit update first;
