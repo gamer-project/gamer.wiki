@@ -50,7 +50,7 @@ Parameters described on this page:
 Other related parameters:
 [[OPT__UM_START_REFINE | Initial Conditions#OPT__UM_START_REFINE]], &nbsp;
 [[OPT__CK_REFINE | Runtime Parameters:-Miscellaneous#OPT__CK_REFINE]], &nbsp;
-[[Interpolation Schemes | Interpolation]] &nbsp;
+[[Interpolation Schemes | Runtime Parameters:-Interpolation]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
@@ -326,14 +326,14 @@ An example file can be found at `example/input/Input__Flag_ParMassCell`.
 * #### `OPT__PATCH_COUNT` &ensp; (0=off, 1=every root-level step, 2=every substep) &ensp; [1]
     * **Description:**
 Record the number of patches on each level in the log file
-[[Record__PatchCount | Log Files#record__patchcount]].
+[[Record__PatchCount | Outputs:-Record__Patchcount]].
     * **Restriction:**
 
 <a name="OPT__PARTICLE_COUNT"></a>
 * #### `OPT__PARTICLE_COUNT` &ensp; (0=off, 1=every root-level step, 2=every substep) &ensp; [1]
     * **Description:**
 Record the number of particles on each level in the log file
-[[Record__ParticleCount | Log Files#record__particlecount]].
+[[Record__ParticleCount | Outputs:-Record__Particlecount]].
     * **Restriction:**
 
 <a name="OPT__REUSE_MEMORY"></a>
