@@ -11,8 +11,13 @@ This page includes three demos:
 ```
 
 2\. Edit the `Makefile` to validate the following settings.
-Note that we have enabled `SERIAL` and disabled `GPU`,
-`LOAD_BALANCE`, and `OPENMP` to run in a CPU-only mode
+Note that we have enabled
+[[SERIAL | Installation:-Simulation Options#SERIAL]]
+and disabled
+[[GPU | Installation:-Simulation Options#GPU]],
+[[LOAD_BALANCE | Installation:-Simulation Options#LOAD_BALANCE]], and
+[[OPENMP | Installation:-Simulation Options#OPENMP]]
+to run in a CPU-only mode
 without OpenMP and MPI.
 See [[Installation: Simulation Options|Installation: Simulation Options]]
 for a complete list of all compile-time simulation options.
@@ -72,7 +77,7 @@ End_GAMER ... done
 ~ GAME OVER ~
 ```
 
-7\. The code should have generated several [[log files|Log Files]] `Record__*`
+7\. The code should have generated several [[log files|Outputs#log-files]] `Record__*`
 and a series of 1D text data files `Xline_y0.000_z0.000_*`.
 
 ``` bash
@@ -92,7 +97,7 @@ script `plot.gpt`.
 ```
 [[images/shocktube.png | alt=shocktube]]
 
-9\. Check the performance. See [[Log Files]] for more detailed
+9\. Check the performance. See [[Log Files | Outputs#log-files]] for more detailed
 timing analysis.
 ``` bash
 > tail -n 3 Record__Note
@@ -106,15 +111,19 @@ Total Processing Time : 75.954923 s
 Next, we enable OpenMP for the same test problem.
 Repeat the steps above with the following modifications.
 
-1\. Enable `OPENMP` in the `Makefile` and recompile the code.
+1\. Enable
+[[OPENMP | Installation:-Simulation Options#OPENMP]]
+in the `Makefile` and recompile the code.
 ``` makefile
 SIMU_OPTION += -DOPENMP
 ```
 **Caution: remember to clean the previous configurations by `make clean`
 before `make` and copy the new executable to the working directory.**
 
-2\. Set the number of OpenMP threads by editing the runtime
-parameter `OMP_NTHREAD` in the input file `Input__Parameter`.
+2\. Set the number of OpenMP threads by editing the runtime parameter
+[[OMP_NTHREAD | MPI and OpenMP#OMP_NTHREAD]]
+in the input file
+[[Input__Parameter | Runtime Parameters#input__parameter]].
 The following example uses 4 threads.
 ```
 OMP_NTHREAD      4      # number of OpenMP threads (<=0=auto -> omp_get_max_threads) [-1]
@@ -136,7 +145,9 @@ Input__Flag_Lohner  Input__Parameter  Input__TestProb  README  ReferenceSolution
 ```
 
 5\. Validate the OpenMP settings by searching for the keyword "OpenMP"
-in the log file `Record__Note`. You should see something like
+in the log file
+[[Record__Note | Outputs:-Record__Note]].
+You should see something like
 ```
 OpenMP Diagnosis
 ***********************************************************************************
@@ -152,10 +163,14 @@ CPU core IDs of all OpenMP threads (tid == thread ID):
 ```
 Check the following things:
 * **The number under `NThread` is the same as the runtime
-parameter `OMP_NTHREAD` you just set**
+parameter
+[[OMP_NTHREAD | MPI and OpenMP#OMP_NTHREAD]]
+you just set**
 * **Different threads use different CPU cores**
 
-6\. Check the performance. It should be about `OMP_NTHREAD` times faster
+6\. Check the performance. It should be about
+[[OMP_NTHREAD | MPI and OpenMP#OMP_NTHREAD]]
+times faster
 than the case without OpenMP.
 ``` bash
 > tail -n 3 Record__Note
@@ -171,8 +186,9 @@ To enable both GPU and OpenMP, repeat the steps in
 following modifications.
 
 1\. Edit the `Makefile` as described below and recompile the code.
-* Enable `GPU`.
-* Set `GPU_ARCH` to the GPU architecture in your system
+* Enable [[GPU | Installation:-Simulation Options#GPU]].
+* Set [[GPU_ARCH | Installation:-Simulation Options#GPU_ARCH]]
+to the GPU architecture in your system
 (see [CUDA GPU list](https://developer.nvidia.com/cuda-gpus) and
 [CUDA compute capability](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability)).
 It currently supports four values: `FERMI`, `KEPLER`, `MAXWELL`, and `PASCAL`.
@@ -195,7 +211,9 @@ Run the code with the new executable.
 ```
 
 3\. Validate the GPU settings by searching for the keyword "Device Diagnosis"
-in the log file `Record__Note`. You should see something like
+in the log file
+[[Record__Note | Outputs:-Record__Note]].
+You should see something like
 ```
 Device Diagnosis
 ***********************************************************************************
