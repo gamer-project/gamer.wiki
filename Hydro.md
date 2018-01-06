@@ -38,8 +38,8 @@ Parameters described on this page:
 [JEANS_MIN_PRES_NCELL](#JEANS_MIN_PRES_NCELL) &nbsp;
 
 Other related parameters:
-[[DT__FLUID | Timestep#DT__FLUID]], &nbsp;
-[[DT__FLUID_INIT | Timestep#DT__FLUID_INIT]], &nbsp;
+[[DT__FLUID | Runtime Parameters:-Timestep#DT__FLUID]], &nbsp;
+[[DT__FLUID_INIT | Runtime Parameters:-Timestep#DT__FLUID_INIT]], &nbsp;
 [[FLU_GPU_NPGROUP | GPU#FLU_GPU_NPGROUP]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
@@ -235,7 +235,7 @@ Only applicable when enabling the compilation option
 [[GRAVITY | Installation: Simulation-Options#GRAVITY]].
 
 <a name="JEANS_MIN_PRES_LEVEL"></a>
-* #### `JEANS_MIN_PRES_LEVEL` &ensp; (&#8805;0; <0 &#8594; set to default) &ensp; [ [[MAX_LEVEL | Refinement#MAX_LEVEL]] ]
+* #### `JEANS_MIN_PRES_LEVEL` &ensp; (&#8805;0; <0 &#8594; set to default) &ensp; [ [[MAX_LEVEL | Runtime Parameters:-Refinement#MAX_LEVEL]] ]
     * **Description:**
 See [JEANS_MIN_PRES](#JEANS_MIN_PRES).
     * **Restriction:**
