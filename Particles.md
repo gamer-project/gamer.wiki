@@ -20,13 +20,13 @@ Parameters described on this page:
 [PAR_REMOVE_CELL](#PAR_REMOVE_CELL) &nbsp;
 
 Other related parameters:
-[[DT__PARVEL | Timestep#DT__PARVEL]], &nbsp;
-[[DT__PARVEL_MAX | Timestep#DT__PARVEL_MAX ]], &nbsp;
-[[DT__PARACC | Timestep#DT__PARACC]], &nbsp;
-[[OPT__FLAG_NPAR_PATCH | Refinement#OPT__FLAG_NPAR_PATCH]], &nbsp;
-[[OPT__FLAG_NPAR_CELL | Refinement#OPT__FLAG_NPAR_CELL]], &nbsp;
-[[OPT__FLAG_PAR_MASS_CELL | Refinement#OPT__FLAG_PAR_MASS_CELL]], &nbsp;
-[[OPT__PARTICLE_COUNT | Refinement#OPT__PARTICLE_COUNT]], &nbsp;
+[[DT__PARVEL | Runtime Parameters:-Timestep#DT__PARVEL]], &nbsp;
+[[DT__PARVEL_MAX | Runtime Parameters:-Timestep#DT__PARVEL_MAX ]], &nbsp;
+[[DT__PARACC | Runtime Parameters:-Timestep#DT__PARACC]], &nbsp;
+[[OPT__FLAG_NPAR_PATCH | Runtime Parameters:-Refinement#OPT__FLAG_NPAR_PATCH]], &nbsp;
+[[OPT__FLAG_NPAR_CELL | Runtime Parameters:-Refinement#OPT__FLAG_NPAR_CELL]], &nbsp;
+[[OPT__FLAG_PAR_MASS_CELL | Runtime Parameters:-Refinement#OPT__FLAG_PAR_MASS_CELL]], &nbsp;
+[[OPT__PARTICLE_COUNT | Runtime Parameters:-Refinement#OPT__PARTICLE_COUNT]], &nbsp;
 [[LB_INPUT__PAR_WEIGHT | MPI and OpenMP#LB_INPUT__PAR_WEIGHT]], &nbsp;
 [[OPT__CK_PARTICLE | Runtime Parameters:-Miscellaneous#OPT__CK_PARTICLE]] &nbsp;
 
