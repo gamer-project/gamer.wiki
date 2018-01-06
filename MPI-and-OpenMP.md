@@ -88,7 +88,7 @@ domain decomposition adopted when constructing the initial condition.
     * **Restriction:**
 See [Constraints on the Number of MPI Processes](#constraints-on-the-number-of-mpi-processes)
 for details. This parameter is useless during restart (i.e.,
-[[OPT__INIT | Runtime Parameters:-Initialization#OPT__INIT]]=2).
+[[OPT__INIT | Initial Conditions#OPT__INIT]]=2).
 Besides, it will be automatically reset to 1 when enabling the compilation option
 [[SERIAL | Installation: Simulation-Options#SERIAL]].
 
@@ -173,7 +173,7 @@ For the simulations with particles, one must enable the compilation option
 set [[PAR_IMPROVE_ACC | Particles#PAR_IMPROVE_ACC]]=1.
 [[OPT__TIMING_BALANCE | Runtime Parameters:-Miscellaneous#OPT__TIMING_BALANCE]]
 must be disabled. In addition, it is currently recommended to disable
-[[AUTO_REDUCE_DT | Timestep#AUTO_REDUCE_DT]].
+[[AUTO_REDUCE_DT | Runtime Parameters:-Timestep#AUTO_REDUCE_DT]].
 
 
 ## Remarks
