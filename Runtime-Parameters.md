@@ -1,6 +1,6 @@
 All runtime parameters are specified in the input files `Input__*`:
 
-* [Input__Parameter](#input__parameter): **includes most of the runtime parameters**
+* [Input__Parameter](#input__parameter): **MOST of the runtime parameters are put here**
 * [Input__TestProb](#input__testprob): problem-specific parameters
 * [Input__Flag_*](#input__flag_): grid refinement criteria
 * [Input__DumpTable](#input__dumptable): timetable for dumping data
