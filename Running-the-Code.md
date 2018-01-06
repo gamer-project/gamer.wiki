@@ -57,7 +57,7 @@ Note that many runtime parameters can be changed during restart
 (e.g., number of MPI processes and OpenMP threads, maximum refinement level,
 refinement criteria, time-step criteria). The next data dump ID will be
 automatically set to the ID of the restart file plus one (unless specified by
-[[INIT_DUMPID | Output#INIT_DUMPID]]).
+[[INIT_DUMPID | Outputs#INIT_DUMPID]]).
 
 
 ## Terminating Simulations
@@ -71,7 +71,7 @@ One can also forcibly terminate a simulation by creating a file named
 directory as the executable `gamer`. The program will check the existence
 of this file after every root-level update. If it is detected, the
 program will output the final data (assuming at least one the output options
-described in [[OUTPUT]] is enabled), delete the file `STOP_GAMER_STOP`,
+described in [[Outputs]] is enabled), delete the file `STOP_GAMER_STOP`,
 and then be terminated. Note that this functionality is supported only
 when the runtime parameter
 [[OPT__MANUAL_CONTROL | Runtime-Parameters:-Miscellaneous#OPT__MANUAL_CONTROL]]
@@ -82,7 +82,7 @@ is on.
 
 One can put simulation notes in a text file named `Input__Note`. The content
 of this file will be automatically copied to the top of the log file
-[[Record__Note | Log Files#record__note]] during code initialization. For example,
+[[Record__Note | Outputs:-Record__Note]] during code initialization. For example,
 ```bash
 > cat Input__Note
 
