@@ -301,7 +301,7 @@ See [Setting IC from Files -- Grids](#IC-File-Grids) for details.
 * #### `OPT__UM_IC_REFINE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
 Refine the input uniform-mesh data from level `OPT__UM_IC_LEVEL` to
-[[MAX_LEVEL | Refinement#MAX_LEVEL]] for cells satisfying the adopted
+[[MAX_LEVEL | Runtime Parameters:-Refinement#MAX_LEVEL]] for cells satisfying the adopted
 refinement criteria.
 See [Setting IC from Files -- Grids](#IC-File-Grids) for details.
     * **Restriction:**
