@@ -27,7 +27,7 @@ Parameters described on this page:
 [OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT)
 
 Other related parameters:
-[[DT__GRAVITY | Timestep#DT__GRAVITY]], &nbsp;
+[[DT__GRAVITY | Runtime Parameters:-Timestep#DT__GRAVITY]], &nbsp;
 [[POT_GPU_NPGROUP | GPU#POT_GPU_NPGROUP]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
@@ -45,7 +45,7 @@ boundary conditions in hydrodynamics. See, e.g.,
 
         For `OPT__BC_POT=2`, the outermost root-level patches are
 currently NOT allowed to be refined. See
-[[Refinement: Restriction on Isolated Boundaries | Refinement#restriction-on-isolated-boundaries]]
+[[Restriction on Isolated Boundaries | Runtime Parameters:-Refinement#restriction-on-isolated-boundaries]]
 for details.
 
 <a name="GFUNC_COEFF0"></a>
@@ -60,12 +60,12 @@ The default value depends on the particle interpolation scheme
 Only applicable to the isolated boundary condition.
 
 <a name="NEWTON_G"></a>
-* #### `NEWTON_G` &ensp; (>0.0) &ensp; [conform to the unit system set by [[OPT__UNIT | Units#OPT__UNIT]]]
+* #### `NEWTON_G` &ensp; (>0.0) &ensp; [conform to the unit system set by [[OPT__UNIT | Runtime Parameters:-Units#OPT__UNIT]]]
     * **Description:**
 Gravitational constant.
     * **Restriction:**
-It will be overwritten by the default value when [[OPT__UNIT | Units#OPT__UNIT]]
-is on; no default when [[OPT__UNIT | Units#OPT__UNIT]] is off.
+It will be overwritten by the default value when [[OPT__UNIT | Runtime Parameters:-Units#OPT__UNIT]]
+is on; no default when [[OPT__UNIT | Runtime Parameters:-Units#OPT__UNIT]] is off.
 
 <a name="SOR_OMEGA"></a>
 * #### `SOR_OMEGA` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [1.69]
