@@ -4,9 +4,13 @@ To download the code, you will need to install
 [git](https://help.github.com/articles/set-up-git)
 (if not installed yet) and then type
 
-    > git clone https://github.com/gamer-project/gamer
+```bash
+> git clone https://github.com/gamer-project/gamer
+```
 
 If you have downloaded the code previously and want to update
 to the latest version, move to the code directory and type
 
-    > git pull
+```bash
+> git pull
+```
