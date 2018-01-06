@@ -41,7 +41,7 @@ be solved shortly.**
 
 The prefixes `$(MPI_PATH)/bin/` and `$(CUDA_PATH)/bin/` in the
 above examples are optional to force the Makefile to use the
-correct compiler, where `MPI_PATH` and `CUDA_PATH` are library
+correct compiler, where `MPI_PATH` and `CUDA_PATH` are the library
 paths described in [[External Libraries|Installation: External Libraries]].
 
 
