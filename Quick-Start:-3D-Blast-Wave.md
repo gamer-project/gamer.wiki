@@ -66,7 +66,9 @@ example files of the test problem.
 Input__Flag_Lohner  Input__Parameter  Input__TestProb  README  clean.sh  gamer  plot_profile.gpt  plot_slice.py
 ```
 
-5\. Edit the input file `Input__Parameter` to set the total number
+5\. Edit the input file
+[[Input__Parameter | Runtime Parameters#input__parameter]]
+to set the total number
 of MPI processes and the number of OpenMP threads per MPI process.
 The following example will launch 2 MPI processes and 10 threads
 per process.
@@ -115,9 +117,9 @@ End_GAMER ... done
 **Caution: the number of MPI processes specified by `mpirun` must
 be the same as the `MPI_NRANK` runtime parameter.**
 
-7\. The code should have generated several [[log files|Log Files]]
-`Record__*`, a series of 1D text data files `Diag_*`, and a series
-of [[HDF5 snapshots | Snapshots#hdf5-format]] `Data_*`.
+7\. The code should have generated several [[log files|Outputs#log-files]]
+`Record__*`, a series of 1D text data files `Diag_*`, and a series of
+[[HDF5 snapshots | Outputs:-HDF5 Snaptshots]] `Data_*`.
 ```bash
 > ls
 Data_000000  Data_000005  Data_000010  Diag_000004  Diag_000009         README               Record__Note         clean.sh
