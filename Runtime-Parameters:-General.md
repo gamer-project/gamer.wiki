@@ -18,7 +18,7 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 Simulation box length along the longest dimension of
 ([NX0_TOT_X](#NX0_TOT_X), [NX0_TOT_Y](#NX0_TOT_Y), [NX0_TOT_Z](#NX0_TOT_Z)).
 It must conform to the adopted unit system
-(see [[Unit Consistency | Units#unit-consistency]]).
+(see [[Unit Consistency | Runtime Parameters:-Units#unit-consistency]]).
     * **Restriction:**
 
 <a name="NX0_TOT_X"></a>
@@ -56,7 +56,7 @@ Simulation end time. `END_T<0.0` is allowed only during restart
 (i.e., [[OPT__INIT | Initial Conditions#OPT__INIT]]=2, for which it
 will be reset to the value stored in the restart file) or if it will be
 reset by the adopted test problem. It must conform to the adopted unit
-system (see [[Unit Consistency | Units#unit-consistency]]).
+system (see [[Unit Consistency | Runtime Parameters:-Units#unit-consistency]]).
     * **Restriction:**
 
 <a name="END_STEP"></a>
