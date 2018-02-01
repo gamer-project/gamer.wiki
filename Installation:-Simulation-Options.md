@@ -55,7 +55,7 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="LR_SCHEME"></a> LR_SCHEME | PLM<br>PPM | Spatial reconstruction. PLM: piecewise linear; PPM: piecewise parabolic | Useless for FLU_SCHEME=RTVD |
 | <a name="RSOLVER"></a> RSOLVER | EXACT<br>ROE<br>HLLE<br>HLLC | Riemann solvers | Useless for FLU_SCHEME=RTVD; Exact solver is experimental |
 | <a name="DUAL_ENERGY"></a> DUAL_ENERGY | DE_ENPY | Enable dual energy formalism | Not supported for FLU_SCHEME=RTVD |
-| <a name="NCOMP_PASSIVE_USER"></a> NCOMP_PASSIVE_USER | &#8805; 0 | Number of user-defined passive scalars | Set to 0 when no passive scalars are required; not supported for FLU_SCHEME=RTVD |
+| <a name="NCOMP_PASSIVE_USER"></a> NCOMP_PASSIVE_USER | &#8805; 0 | Number of user-defined passive scalars | Set to 0 or comment it out when no passive scalars are required; not supported for FLU_SCHEME=RTVD |
 
 ### Gravity Options
 -- see [[Gravity]] for the related runtime parameters and other settings
@@ -74,7 +74,7 @@ disabled). See the "Restriction" of each option carefully.**
 |:---:|:---:|---|---|
 | <a name="STORE_PAR_ACC"></a> STORE_PAR_ACC | | Store particle acceleration (recommended) | |
 | <a name="STAR_FORMATION"></a> STAR_FORMATION | | Enable star formation | Must enable STORE_POT_GHOST when using STORE_PAR_ACC |
-| <a name="PAR_NPASSIVE_USER"></a> PAR_NPASSIVE_USER | &#8805; 0 | Number of user-defined particle attributes | Set to 0 when no additional attributes are required |
+| <a name="PAR_NPASSIVE_USER"></a> PAR_NPASSIVE_USER | &#8805; 0 | Number of user-defined particle attributes | Set to 0 or comment it out when no additional attributes are required |
 
 ### Miscellaneous Options
 -- AMR, GPU, parallelization, optimizations, ...
