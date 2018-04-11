@@ -21,11 +21,11 @@ parallel scalability and supports a rich set of physics modules.
 * Data analysis with [yt](http://yt-project.org)
 
 ### Upcoming Physics and Features
-* Magnetohydrodynamics
+* [Magnetohydrodynamics](https://arxiv.org/abs/1804.03479)
 * [Wave dark matter (&psi;DM)](http://www.nature.com/nphys/journal/v10/n7/covers/index.html)
 * Non-Cartesian coordinates
 
 ### Need Helps?
 * Project leader: Hsi-Yu Schive (hyschive@gmail.com)
 * Mailing list:
-* Code paper: [arXiv link](https://arxiv.org/abs/1712.07070) <a name="CODE_PAPER"></a> 
+* Code papers: [GAMER-2](https://arxiv.org/abs/1712.07070) <a name="CODE_PAPER"></a>, [GAMER-MHD](https://arxiv.org/abs/1804.03479) <a name="MHD_PAPER"></a> 
