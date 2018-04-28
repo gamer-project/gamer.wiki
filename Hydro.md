@@ -54,9 +54,7 @@ when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0
 or a problem-specific function
 when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0.
     * **Restriction:**
-When adopting periodic conditions, they must be applied to all six faces.
-See also [[OPT__BC_POT | Gravity#OPT__BC_POT]] for the restriction when
-including gravity.
+When adopting periodic conditions, they must be applied to both the -x and +x faces.
 
 <a name="OPT__BC_FLU_XP"></a>
 * #### `OPT__BC_FLU_XP` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
