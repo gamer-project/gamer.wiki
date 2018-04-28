@@ -369,19 +369,11 @@ Only applicable when adopting [OPT__REUSE_MEMORY](#OPT__REUSE_MEMORY)=1/2.
 
 ## Remarks
 
-### Restriction on Isolated Boundaries
-When adopting isolated boundary conditions for gravity (i.e.,
-[[OPT__BC_POT | Gravity#OPT__BC_POT]]=2), the outermost root-level
-patches are currently NOT allowed to be refined. In other words,
-only root-level patches can be adjacent to the simulation boundaries.
-If this restriction may have negative impact on simulation results,
-one can always increase [[BOX_SIZE | Runtime Parameters:-General#BOX_SIZE]]
-and adjust
-([[NX0_TOT_X | Runtime Parameters:-General#NX0_TOT_X]],
- [[NX0_TOT_Y | Runtime Parameters:-General#NX0_TOT_Y]],
- [[NX0_TOT_Z | Runtime Parameters:-General#NX0_TOT_Z]])
-to move the simulation boundaries away from the regions of interests.
-This restriction will be removed in the future.
+### Isolated Boundaries
+When adopting the isolated boundary conditions for gravity (i.e.,
+[[OPT__BC_POT | Gravity#OPT__BC_POT]]=2), the ghost zones of
+gravitational potential outside the simulation domain are currently
+filled out by extrapolation.
 
 
 <br>
