@@ -42,6 +42,7 @@ Parameters described on this page:
 [OPT__FLAG_NPAR_PATCH](#OPT__FLAG_NPAR_PATCH), &nbsp;
 [OPT__FLAG_NPAR_CELL](#OPT__FLAG_NPAR_CELL), &nbsp;
 [OPT__FLAG_PAR_MASS_CELL](#OPT__FLAG_PAR_MASS_CELL), &nbsp;
+[OPT__NO_FLAG_NEAR_BOUNDARY](#OPT__NO_FLAG_NEAR_BOUNDARY), &nbsp;
 [OPT__PATCH_COUNT](#OPT__PATCH_COUNT), &nbsp;
 [OPT__PARTICLE_COUNT](#OPT__PARTICLE_COUNT), &nbsp;
 [OPT__REUSE_MEMORY](#OPT__REUSE_MEMORY), &nbsp;
@@ -320,6 +321,12 @@ Refinement criterion: total particle mass in a cell.
 Specify the refinement thresholds on different levels in the input file
 `Input__Flag_ParMassCell` with the [[specific format | Runtime Parameters#input__flag_]].
 An example file can be found at `example/input/Input__Flag_ParMassCell`.
+    * **Restriction:**
+
+<a name="OPT__NO_FLAG_NEAR_BOUNDARY"></a>
+* #### `OPT__NO_FLAG_NEAR_BOUNDARY` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Disallow refinement near the boundaries.
     * **Restriction:**
 
 <a name="OPT__PATCH_COUNT"></a>
