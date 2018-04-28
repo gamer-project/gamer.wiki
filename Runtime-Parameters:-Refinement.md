@@ -369,7 +369,7 @@ Only applicable when adopting [OPT__REUSE_MEMORY](#OPT__REUSE_MEMORY)=1/2.
 
 ## Remarks
 
-### Isolated Boundaries
+### Potential Outside the Isolated Boundaries
 When adopting the isolated boundary conditions for gravity (i.e.,
 [[OPT__BC_POT | Gravity#OPT__BC_POT]]=2), the ghost zones of
 gravitational potential outside the simulation domain are currently
