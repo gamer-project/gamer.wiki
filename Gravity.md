@@ -35,18 +35,9 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
  <a name="OPT__BC_POT"></a>
 * #### `OPT__BC_POT` &ensp; (1=periodic, 2=isolated) &ensp; [none]
     * **Description:**
-Gravity boundary condition.
+Gravity boundary condition. See also
+[[Potential Outside the Isolated Boundaries | Runtime Parameters:-Refinement#potential-outside-the-isolated-boundaries]].
     * **Restriction:**
-Periodic boundary conditions in gravity cannot be used together with
-non-periodic boundary conditions in hydrodynamics. Similarly, isolated
-boundary conditions in gravity cannot be used together with periodic
-boundary conditions in hydrodynamics. See, e.g.,
-[[OPT__BC_FLU_XM | Hydro#OPT__BC_FLU_XM]].
-
-        For `OPT__BC_POT=2`, the outermost root-level patches are
-currently NOT allowed to be refined. See
-[[Restriction on Isolated Boundaries | Runtime Parameters:-Refinement#restriction-on-isolated-boundaries]]
-for details.
 
 <a name="GFUNC_COEFF0"></a>
 * #### `GFUNC_COEFF0` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [depend]
