@@ -68,25 +68,14 @@ Input__Flag_Lohner  Input__Parameter  Input__TestProb  README  clean.sh  gamer  
 
 5\. Edit the input file
 [[Input__Parameter | Runtime Parameters#input__parameter]]
-to set the total number
-of MPI processes and the number of OpenMP threads per MPI process.
-The following example will launch 2 MPI processes and 10 threads
-per process.
+to set the total number of OpenMP threads per MPI process.
+The following example will launch 10 threads per process.
 ```
-MPI_NRANK         2      # total number of MPI processes (must = MPI_NRANK_X*MPI_NRANK_Y*MPI_NRANK_Z)
-MPI_NRANK_X       2      # number of MPI processes along x (for initialization only)
-MPI_NRANK_Y       1      # number of MPI processes along y (for initialization only)
-MPI_NRANK_Z       1      # number of MPI processes along z (for initialization only)
 OMP_NTHREAD      10      # number of OpenMP threads (<=0=auto -> omp_get_max_threads) [-1]
 ```
 
-**Caution 1: currently there are several restrictions on 
-`MPI_NRANK` and `MPI_NRANK_X/Y/Z`. See
-[[Constraints On the Number of MPI Processes | MPI-and-OpenMP#constraints-on-the-number-of-mpi-processes]]
-for details.**
-
-**Caution 2: see [[Hybrid MPI/OpenMP/GPU | MPI-and-OpenMP#hybrid-mpiopenmpgpu]]
-for the recommended configuration of `MPI_NRANK` and `OMP_NTHREAD`.**
+**Caution: see [[Hybrid MPI/OpenMP/GPU | MPI-and-OpenMP#hybrid-mpiopenmpgpu]]
+for the recommended configuration of the number of MPI processes and OpenMP threads.**
 
 6\. Run the code with MPI (e.g., `mpirun, mpiexec, aprun`).
 Please consult the documentation of your system, especially about
@@ -113,9 +102,6 @@ End_GAMER ... done
 ~ GAME OVER ~
 
 ```
-
-**Caution: the number of MPI processes specified by `mpirun` must
-be the same as the `MPI_NRANK` runtime parameter.**
 
 7\. The code should have generated several [[log files|Outputs#log-files]]
 `Record__*`, a series of 1D text data files `Diag_*`, and a series of
