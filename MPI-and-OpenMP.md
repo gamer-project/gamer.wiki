@@ -11,13 +11,7 @@ and turn on
 [[LOAD_BALANCE=HILBERT | Installation: Simulation-Options#LOAD_BALANCE]]
     4. Recompile the code by `make clean; make`
 
-2. Use the runtime parameters
-[MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
-[MPI_NRANK_Y](#MPI_NRANK_Y), and [MPI_NRANK_Z](#MPI_NRANK_Z)
-in the input file `Input__Parameter` to set the total number of MPI
-processes
-
-3. Launch the code with MPI (consult your system documentation),
+2. Launch the code with MPI (consult your system documentation),
 for instance,
 
     ```bash
@@ -37,11 +31,6 @@ and set the OpenMP flag `OPENMPFLAG` properly in the `Makefile`
 3. The recommended way for launching hybrid MPI/OpenMP jobs can vary from
 system to system. So please consult your system documentation.
 
-**Caution: check carefully the descriptions and restrictions on
-[MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
-[MPI_NRANK_Y](#MPI_NRANK_Y), [MPI_NRANK_Z](#MPI_NRANK_Z), and
-[OMP_NTHREAD](#OMP_NTHREAD).**
-
 
 ## Compilation Options
 
@@ -54,10 +43,6 @@ Related options:
 ## Runtime Parameters
 
 Parameters described on this page:
-[MPI_NRANK](#MPI_NRANK), &nbsp;
-[MPI_NRANK_X](#MPI_NRANK_X), &nbsp;
-[MPI_NRANK_Y](#MPI_NRANK_Y), &nbsp;
-[MPI_NRANK_Z](#MPI_NRANK_Z), &nbsp;
 [OMP_NTHREAD](#OMP_NTHREAD), &nbsp;
 [OPT__INIT_GRID_WITH_OMP](#OPT__INIT_GRID_WITH_OMP), &nbsp;
 [LB_INPUT__WLI_MAX](#LB_INPUT__WLI_MAX), &nbsp;
@@ -68,43 +53,6 @@ Parameters described on this page:
 Other related parameters: none
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
-
-<a name="MPI_NRANK"></a>
-* #### `MPI_NRANK` &ensp; (&#8805;1) &ensp; [none]
-    * **Description:**
-Total number of MPI processes.
-    * **Restriction:**
-See [Constraints on the Number of MPI Processes](#constraints-on-the-number-of-mpi-processes)
-for details.
-This parameter will be automatically reset to 1 when enabling the compilation option
-[[SERIAL | Installation: Simulation-Options#SERIAL]].
-
-
-<a name="MPI_NRANK_X"></a>
-* #### `MPI_NRANK_X` &ensp; (&#8805;1) &ensp; [none]
-    * **Description:**
-Number of MPI processes along the x-direction for the rectangular
-domain decomposition adopted when constructing the initial condition.
-    * **Restriction:**
-See [Constraints on the Number of MPI Processes](#constraints-on-the-number-of-mpi-processes)
-for details. This parameter is useless during restart (i.e.,
-[[OPT__INIT | Initial Conditions#OPT__INIT]]=2).
-Besides, it will be automatically reset to 1 when enabling the compilation option
-[[SERIAL | Installation: Simulation-Options#SERIAL]].
-
-<a name="MPI_NRANK_Y"></a>
-* #### `MPI_NRANK_Y` &ensp; (&#8805;1) &ensp; [none]
-    * **Description:**
-Similar to [MPI_NRANK_X](#MPI_NRANK_X), but along the y-direction.
-    * **Restriction:**
-Same as the restriction on [MPI_NRANK_X](#MPI_NRANK_X).
-
-<a name="MPI_NRANK_Z"></a>
-* #### `MPI_NRANK_Z` &ensp; (&#8805;1) &ensp; [none]
-    * **Description:**
-Similar to [MPI_NRANK_X](#MPI_NRANK_X), but along the z-direction.
-    * **Restriction:**
-Same as the restriction on [MPI_NRANK_X](#MPI_NRANK_X).
 
 <a name="OMP_NTHREAD"></a>
 * #### `OMP_NTHREAD` &ensp; (&#8805;1; <1 &#8594; set to default ) &ensp; [max]
@@ -178,56 +126,26 @@ must be disabled. In addition, it is currently recommended to disable
 
 ## Remarks
 
-### Constraints on the Number of MPI Processes
-
-There are currently several restrictions on the adopted combination of
-([MPI_NRANK](#MPI_NRANK), [MPI_NRANK_X](#MPI_NRANK_X),
-[MPI_NRANK_Y](#MPI_NRANK_Y), [MPI_NRANK_Z](#MPI_NRANK_Z)) and
-([[NX0_TOT_X | Runtime Parameters:-General#NX0_TOT_X]],
- [[NX0_TOT_Y | Runtime Parameters:-General#NX0_TOT_Y]],
- [[NX0_TOT_Z | Runtime Parameters:-General#NX0_TOT_Z]]).
-One must ensure
-* **`MPI_NRANK == MPI_NRANK_X*MPI_NRANK_Y*MPI_NRANK_Z`**
-* **`(NX0_TOT_? / MPI_NRANK_?) % 16 == 0`, where `?` represents `X/Y/Z`
-and `%` is the integer modulus operator**
-* **`MPI_NRANK` must be the same as the number of MPI processes specified by `mpirun` (or other similar commands)**
-
-For example, for
-```
-NX0_TOT_X        96      # number of root-level cells along x
-NX0_TOT_Y        64      # number of root-level cells along y
-NX0_TOT_Z        16      # number of root-level cells along z
-```
-one can only set `MPI_NRANK_X=1/2/3`, `MPI_NRANK_Y=1/2/4`, and `MPI_NRANK_Z=1`.
-If adopting `MPI_NRANK_X=3`, `MPI_NRANK_Y=2`, and `MPI_NRANK_Z=1`, one must set
-`MPI_NRANK=3*2*1=6` and run the program with `mpirun -np 6` (or other similar commands).
-
-Note that **when
-[[restarting from a snapshot | Running the Code#restarting-from-a-snapshot]]
-the first two restrictions no longer apply and one does not need to set
-MPI_NRANK_X/Y/Z at all**. All these restrictions will be removed in the near future.
-
-
 ### Hybrid MPI/OpenMP/GPU
 
 The code does not pose any restrictions on the ratio between the number
 of MPI processes per node and the number of OpenMP threads associated
 with each MPI process. When using GPUs, the most straightforward way is
-to set the total number of MPI processes ([MPI_NRANK](#MPI_NRANK)) equal
+to set the total number of MPI processes equal
 to the total number of GPUs you want to use, and then set the number of
 OpenMP threads per process ([OMP_NTHREAD](#OMP_NTHREAD)) equal to the
 ratio between the number of CPU cores per node and the number of GPUs per
 node.
 
 For example, to run a job using 8 nodes, each of which is composed of 2
-ten-core CPUs and 2 GPUs, you could consider adopting `MPI_NRANK=16` and
-`OMP_NTHREAD=10`. This will allow different MPI processes to use different
+ten-core CPUs and 2 GPUs, you could consider adopting 16 MPI processes and
+10 OpenMP threads. This will allow different MPI processes to use different
 ten-core CPUs and GPUs, and different OpenMP threads of the same MPI process
 to use different CPU cores of the same CPU.
 
 Depending on the system specifications, it might be beneficial to allow
 multiple MPI processes to access the same GPU. For instance, for the example
-above, you could adopt `MPI_NRANK=32` and `OMP_NTHREAD=5`. This will allow
+above, you could adopt 32 MPI processes and 5 OpenMP threads. This will allow
 two MPI processes to share the same GPUs while still allow different OpenMP
 threads of the same MPI process to use different CPU cores of the same CPU.
 See also [[Set and Validate GPU IDs | GPU#set-and-validate-gpu-ids]].
@@ -248,7 +166,7 @@ close to 100%.
 
 One can also validate the MPI and OpenMP binding by searching for the
 keyword "OpenMP" in the log file `Record__Note`. The following example
-adopts `MPI_NRANK=8` and `OMP_NTHREAD=10` to run a job on 4 nodes
+adopts 8 MPI processes and `OMP_NTHREAD=10` to run a job on 4 nodes
 named golub121-124, each of which is composed of 2 ten-core CPUs and 2 GPUs:
 ```
 OpenMP Diagnosis
@@ -298,7 +216,7 @@ NUMA node1 CPU(s):     1,3,5,7,9,11,13,15,17,19
 By comparing it with the thread binding information recorded in
 the log file `Record__Note` (as described above), it confirms that
 in this example different threads in the same MPI process do run
-in the same NUM domain.
+in the same NUMA domain.
 
 
 ### OpenMP Support in GRACKLE
