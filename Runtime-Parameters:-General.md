@@ -26,18 +26,14 @@ It must conform to the adopted unit system
     * **Description:**
 Number of root-level cells along x.
     * **Restriction:**
-See
-[[Constraints On the Number of MPI Processes | MPI-and-OpenMP#constraints-on-the-number-of-mpi-processes]]
-for details.
+Must be a multiple of 16 (i.e., two patches).
 
 <a name="NX0_TOT_Y"></a>
 * #### `NX0_TOT_Y` &ensp; (&#8805;16) &ensp; [none]
     * **Description:**
 Number of root-level cells along y.
     * **Restriction:**
-See
-[[Constraints On the Number of MPI Processes | MPI-and-OpenMP#constraints-on-the-number-of-mpi-processes]]
-for details.
+Must be a multiple of 16 (i.e., two patches).
 
 <a name="NX0_TOT_Z"></a>
 * #### `NX0_TOT_Z` &ensp; (&#8805;16) &ensp; [none]
@@ -45,9 +41,7 @@ for details.
 Number of root-level cells along z.
 
     * **Restriction:**
-See
-[[Constraints On the Number of MPI Processes | MPI-and-OpenMP#constraints-on-the-number-of-mpi-processes]]
-for details.
+Must be a multiple of 16 (i.e., two patches).
 
 <a name="END_T"></a>
 * #### `END_T` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [depend]
