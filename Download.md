@@ -14,3 +14,19 @@ to the latest version, move to the code directory and type
 ```bash
 > git pull
 ```
+
+### Caution
+
+GAMER uses symbolic links to avoid duplicate files, which
+however are not supported on some filesystems (e.g., FAT). To validate
+whether the downloaded code correctly retains these links, try
+
+```bash
+> ls -l gamer/src/SelfGravity/CPU_Gravity/
+```
+
+Correct: `CPU_ExternalAcc.cpp -> ../GPU_Gravity/CUPOT_ExternalAcc.cu` <br/>
+Incorrect: `CPU_ExternalAcc.cpp`
+
+If you get incorrect results, try adding either `--config core.symlinks=true`
+or `--config core.symlinks=false` to your `git clone` command.
