@@ -17,9 +17,8 @@ to the latest version, move to the code directory and type
 
 ### Caution
 
-GAMER uses symbolic links to avoid duplicate files, which
-however are not supported on some filesystems (e.g., FAT). To validate
-whether the downloaded code correctly retains these links, try
+To validate whether the downloaded code correctly retains the symbolic links
+used by GAMER, try
 
 ```bash
 > ls -l gamer/src/SelfGravity/CPU_Gravity/
