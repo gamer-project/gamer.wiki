@@ -5,9 +5,10 @@ Mandatory steps are marked by &#x1F4CC;.
 &#x1F4CC; 2. [Copy the Problem Template](#ii-copy-the-problem-template) <br>
 &#x1F4CC; 3. [Set Initial Conditions](#iii-set-initial-conditions) <br>
 &ensp; &ensp; 4. [Add Problem-specific Parameters](#iv-add-problem-specific-parameters) <br>
-&ensp; &ensp; 5. [Add Problem-specific Functionalities](#v-add-problem-specific-functionalities) <br>
-&ensp; &ensp; 6. [Add Problem-specific Validators](#vi-add-problem-specific-validators) <br>
-&ensp; &ensp; 7. [Store Problem-specific Input Files](#vii-store-problem-specific-input-files)
+&ensp; &ensp; 5. [Add Problem-specific Grid Fields and Particle Attributes](#v-add-problem-specific-grid-fields-and-particle-attributes) <br>
+&ensp; &ensp; 6. [Add Problem-specific Functionalities](#vi-add-problem-specific-functionalities) <br>
+&ensp; &ensp; 7. [Add Problem-specific Validators](#vii-add-problem-specific-validators) <br>
+&ensp; &ensp; 8. [Store Problem-specific Input Files](#viii-store-problem-specific-input-files)
 
 
 ## I. Register a New Problem
@@ -176,7 +177,12 @@ when running the code.
     var_str        my_string     # string variable
     ```
 
-## V. Add Problem-specific Functionalities
+
+## V. Add Problem-specific Grid Fields and Particle Attributes
+TBF.
+
+
+## VI. Add Problem-specific Functionalities
 
 The following example illustrates the procedure to add a problem-specific
 (i.e., user-specified) data output routine.
@@ -322,7 +328,7 @@ for details.
 &#8594; `Init_ExtPot()`
 
 
-## VI. Add Problem-specific Validators
+## VII. Add Problem-specific Validators
 
 Validate the compilation flags and runtime parameters in the function
 `Validate()` of the problem source file. This function will be invoked
@@ -362,7 +368,7 @@ void Validate()
 ```
 
 
-## VII. Store Problem-specific Input Files
+## VIII. Store Problem-specific Input Files
 
 This step is necessary only if you want to add the new simulation
 as one of the test problems in GAMER.
