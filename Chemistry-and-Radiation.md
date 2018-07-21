@@ -54,7 +54,9 @@ is not supported yet.
 <a name="GRACKLE_METAL"></a>
 * #### `GRACKLE_METAL` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Map to the "metal_cooling" runtime parameter in GRACKLE.
+Map to the "metal_cooling" runtime parameter in GRACKLE. One must increase
+[[ NCOMP_PASSIVE_USER | Installation:-Simulation-Options#NCOMP_PASSIVE_USER]]
+by 1 and initialize the field `Metal` using the field index `Idx_Metal` properly.
     * **Restriction:**
 
 <a name="GRACKLE_UV"></a>
