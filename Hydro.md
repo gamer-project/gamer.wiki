@@ -193,9 +193,8 @@ Must be turned on when enabling the compilation option
 * #### `OPT__NORMALIZE_PASSIVE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
 Renormalize passively advected scalars after every update to ensure that
-the sum of their mass fractions equals unity. See
-[Adding Passively Advected Scalars](#adding-passively-advected-scalars)
-for details.
+the sum of their mass fractions equals unity. See also
+[[ Add Problem-specific Grid Fields and Particle Attributes | Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes ]].
     * **Restriction:**
 
 <a name="OPT__RESET_FLUID"></a>
@@ -246,17 +245,6 @@ See [JEANS_MIN_PRES](#JEANS_MIN_PRES).
 
 
 ## Remarks
-
-### Adding Passively Advected Scalars
-TBF.
-
-The total number of user-specified passive
-scalars is set by the compilation option
-[[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]].
-By default, all passive scalars are renormalized. To specify which 
-passive scalars should be renormalized, edit the source file
-`src/Init/Init_PassiveVariable.cpp`.
-
 
 
 <br>
