@@ -49,7 +49,7 @@ function is called `Init_TestProb_Hydro_YourProblem()`:
 
 ## II. Copy the Problem Template
 
-1. Create new problem directory and file.
+1. Create a new problem directory and file(s).
 
     ```bash
     > cd src/TestProblem/Hydro/
