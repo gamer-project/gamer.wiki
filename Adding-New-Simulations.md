@@ -90,7 +90,7 @@ For details see
                     const long NPar_ThisRank, const long NPar_AllRank,
                     real *ParMass, real *ParPosX, real *ParPosY, real *ParPosZ,
                     real *ParVelX, real *ParVelY, real *ParVelZ, real *ParTime,
-                    real *ParPassive[PAR_NPASSIVE] );
+                    real *AllAttribute[PAR_NATT_TOTAL] );
             #endif
             ```
 
@@ -179,9 +179,62 @@ when running the code.
 
 
 ## V. Add Problem-specific Grid Fields and Particle Attributes
-TBF.
+It takes 4 small steps to add a new grid field:
+1. Set [[ NCOMP_PASSIVE_USER | Installation:-Simulation-Options#NCOMP_PASSIVE_USER]]
+to 1 (or N if there are N new fields) in the Makefile.
 
+2. Declare a global integer variable on the top of the problem source
+file to store the new field index. For example,
 
+    ```C++
+    static int NewFieldIdx;
+    ```
+
+    Note that some field index variables have been pre-declared in
+`include/Field.h` (e.g., `Idx_Metal` for the field `Metal` used by,
+for example, [[ GRACKLE_METAL | Chemistry-and-Radiation#GRACKLE_METAL ]]).
+Whenver applicable, skip this step and use these pre-declared index variables
+directly.
+
+3. Define a function called, for example, `AddNewField_YourProblem()`
+and invoke `AddField()` for each of the new field to set the field label
+and get the field index. For example,
+
+    ```C++
+    void AddNewField_YourProblem()
+    {
+       if ( NewFieldIdx != Idx_Undefined )
+          NewFieldIdx = AddField( "NewFieldLabel", NORMALIZE_YES );
+    }
+    ```
+
+    The field label `NewFieldLabel` will be used as the name of this field
+in the output files, and the field index `NewFieldIdx` can be used to
+access the field data (see the next step). The check `if ( NewFieldIdx != Idx_Undefined )`
+is just to avoid redundant assignmenet to the same field index variable.
+
+    The second parameter should be set to either `NORMALIZE_YES` or `NORMALIZE_NO`.
+It controls whether the new field will be renormalized by the tota gas density
+after every update when enabling
+[[ OPT__NORMALIZE_PASSIVE | Hydro#OPT__NORMALIZE_PASSIVE ]].
+
+    One must also set the function pointer `Init_Field_User_Ptr` in the problem
+initialization function `Init_TestProb_Hydro_YourProblem()`.
+
+    ```C++
+    Init_Field_User_Ptr = AddNewField_YourProblem;
+    ```
+
+    **Caution:** the built-in field `Metal` with the field index `Idx_Metal`
+will be added automatically when enabling [[ GRACKLE_METAL | Chemistry-and-Radiation#GRACKLE_METAL ]].
+
+4. Assign values to all new fields in `SetGridIC()` using the corresponding
+field indices. For example,
+
+    ```C++
+    fluid[NewFieldIdx] = 1.0;
+    ```
+ 
 ## VI. Add Problem-specific Functionalities
 
 The following example illustrates the procedure to add a problem-specific
