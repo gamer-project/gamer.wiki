@@ -221,7 +221,7 @@ TBF.
 
 Related options:
 [[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]], &nbsp;
-[[PAR_NPASSIVE_USER | Installation: Simulation-Options#PAR_NPASSIVE_USER]] &nbsp;
+[[PAR_NATT_USER | Installation: Simulation-Options#PAR_NATT_USER]] &nbsp;
 
 
 ## Runtime Parameters
