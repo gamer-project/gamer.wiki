@@ -179,7 +179,11 @@ when running the code.
 
 
 ## V. Add Problem-specific Grid Fields and Particle Attributes
+
+### Grid Fields
+
 It takes 4 small steps to add a new grid field:
+
 1. Set [[ NCOMP_PASSIVE_USER | Installation:-Simulation-Options#NCOMP_PASSIVE_USER]]
 to 1 (or N if there are N new fields) in the Makefile.
 
@@ -193,7 +197,7 @@ file to store the new field index. For example,
     Note that some field index variables have been pre-declared in
 `include/Field.h` (e.g., `Idx_Metal` for the field `Metal` used by,
 for example, [[ GRACKLE_METAL | Chemistry-and-Radiation#GRACKLE_METAL ]]).
-Whenver applicable, skip this step and use these pre-declared index variables
+Whenever applicable, skip this step and use these pre-declared index variables
 directly.
 
 3. Define a function called, for example, `AddNewField_YourProblem()`
@@ -211,10 +215,10 @@ and get the field index. For example,
     The field label `NewFieldLabel` will be used as the name of this field
 in the output files, and the field index `NewFieldIdx` can be used to
 access the field data (see the next step). The check `if ( NewFieldIdx != Idx_Undefined )`
-is just to avoid redundant assignmenet to the same field index variable.
+is just to avoid redundant assignment to the same field index variable.
 
     The second parameter should be set to either `NORMALIZE_YES` or `NORMALIZE_NO`.
-It controls whether the new field will be renormalized by the tota gas density
+It controls whether the new field will be renormalized by the total gas density
 after every update when enabling
 [[ OPT__NORMALIZE_PASSIVE | Hydro#OPT__NORMALIZE_PASSIVE ]].
 
@@ -228,12 +232,68 @@ initialization function `Init_TestProb_Hydro_YourProblem()`.
     **Caution:** the built-in field `Metal` with the field index `Idx_Metal`
 will be added automatically when enabling [[ GRACKLE_METAL | Chemistry-and-Radiation#GRACKLE_METAL ]].
 
-4. Assign values to all new fields in `SetGridIC()` using the corresponding
-field indices. For example,
+4. Assign initial values to the new field in `SetGridIC()` using the corresponding
+field index. For example,
 
     ```C++
-    fluid[NewFieldIdx] = 1.0;
+    void SetGridIC( real fluid[], const double x, const double y, const double z, const double Time,
+                    const int lv, double AuxArray[] )
+    {
+        ...
+        fluid[NewFieldIdx] = 1.0;
+        ...
+    }
     ```
+
+### Particle Attributes
+
+Adding a new particle attribute is very similar to adding a new grid field.
+So we only highlight the differences in each of the 4 steps above.
+
+1. Set [[ PAR_NATT_USER | Installation:-Simulation-Options#PAR_NATT_USER ]]
+instead in the Makefile.
+
+2. Some particle attribute index variables have also been pre-declared in
+`include/Field.h` (e.g., `ParMetalFrac`, which represents the particle
+metallicity fraction).
+
+3.  Define a function called, for example, `AddNewParticleAttribute_YourProblem()`
+and invoke `AddParticleAttribute()` for each of the new attribute. For example,
+
+    ```C++
+    void AddNewParticleAttribute_YourProblem()
+    {
+       if ( NewParAttIdx != Idx_Undefined )
+          NewParAttIdx = AddParticleAttribute( "NewParAttLabel" );
+    }
+    ```
+
+    The attribute index `NewParAttIdx` can be used to access the particle
+attribute data (see the next step). One must also set the function pointer
+`Par_Init_Attribute_User_Ptr` in the problem initialization function.
+
+    ```C++
+    Par_Init_Attribute_User_Ptr = AddNewParticleAttribute_YourProblem;
+    ```
+
+4. Assign initial values to the new particle attribute by using the
+corresponding attribute index to access the pointer array
+`*AllAttribute[PAR_NATT_TOTAL]` (see
+[[Setting IC from Analytical Functions &#8212; Particles | Initial-Conditions#IC-Func-Particles]]).
+For example,
+
+    ```C++
+    void Par_Init_ByFunction_YourProblem( const long NPar_ThisRank, const long NPar_AllRank,
+                                          real *ParMass, real *ParPosX, real *ParPosY, real *ParPosZ,
+                                          real *ParVelX, real *ParVelY, real *ParVelZ, real *ParTime,
+                                          real *AllAttribute[PAR_NATT_TOTAL] )
+    {
+       ...
+       for (long p=0; p<NPar_ThisRank; p++)   AllAttribute[NewParAttIdx][p] = 1.0;
+       ...
+    }
+    ```
+
  
 ## VI. Add Problem-specific Functionalities
 
