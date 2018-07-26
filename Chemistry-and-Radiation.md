@@ -7,7 +7,7 @@ Related options:
 ## Runtime Parameters
 
 Parameters described on this page:
-[GRACKLE_MODE](#GRACKLE_MODE), &nbsp;
+[GRACKLE_ACTIVATE](#GRACKLE_ACTIVATE), &nbsp;
 [GRACKLE_VERBOSE](#GRACKLE_VERBOSE), &nbsp;
 [GRACKLE_COOLING](#GRACKLE_COOLING), &nbsp;
 [GRACKLE_PRIMORDIAL](#GRACKLE_PRIMORDIAL), &nbsp;
@@ -23,8 +23,8 @@ Other related parameters:
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
-<a name="GRACKLE_MODE"></a>
-* #### `GRACKLE_MODE` &ensp; (0=off, 1=on) &ensp; [1]
+<a name="GRACKLE_ACTIVATE"></a>
+* #### `GRACKLE_ACTIVATE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
 Enable the [GRACKLE chemistry and cooling library](http://grackle.readthedocs.io/en/latest/index.html).
     * **Restriction:**
@@ -48,8 +48,6 @@ Map to the "with_radiative_cooling" runtime parameter in GRACKLE.
     * **Description:**
 Map to the "primordial_chemistry" runtime parameter in GRACKLE.
     * **Restriction:**
-Non-equilibrium primordial chemistry network (i.e., `GRACKLE_PRIMORDIAL`=1-3)
-is not supported yet.
 
 <a name="GRACKLE_METAL"></a>
 * #### `GRACKLE_METAL` &ensp; (0=off, 1=on) &ensp; [0]
