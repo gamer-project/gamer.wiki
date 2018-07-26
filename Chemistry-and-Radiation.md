@@ -101,12 +101,6 @@ must be consistent with each other. See
 [[Library Configurations -- GRACKLE | Installation:-External-Libraries#grackle]]
 for details.
 
-### Limitations
-Not all functionality in GRACKLE is supported at present. Especially, non-equilibrium
-primordial chemistry network (i.e., [GRACKLE_PRIMORDIAL](#GRACKLE_PRIMORDIAL)=1-3)
-is not supported yet. Please [[contact the development team | Home#help]] if you
-would like to add support for any new functionality.
-
 
 <br>
 
