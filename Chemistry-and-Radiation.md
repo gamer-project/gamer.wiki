@@ -47,6 +47,9 @@ Map to the "with_radiative_cooling" runtime parameter in GRACKLE.
 * #### `GRACKLE_PRIMORDIAL` &ensp; (0=Cloudy, 1=6-species, 2=9-species, 3=12-species) &ensp; [0]
     * **Description:**
 Map to the "primordial_chemistry" runtime parameter in GRACKLE.
+One must increase
+[[ NCOMP_PASSIVE_USER | Installation:-Simulation-Options#NCOMP_PASSIVE_USER]]
+by 3, 6, or 9 for GRACKLE_PRIMORDIAL=1, 2, or 3, respectively.
     * **Restriction:**
 
 <a name="GRACKLE_METAL"></a>
