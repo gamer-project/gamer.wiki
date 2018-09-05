@@ -281,7 +281,7 @@ An example file can be found at `example/input/Input__Flag_User`.
 <a name="OPT__FLAG_REGION"></a>
 * #### `OPT__FLAG_REGION` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Edit `src/Refine/Flag_User.cpp` to specify the regions that are
+Edit `src/Refine/Flag_Region.cpp` to specify the regions that are
 *allowed* to be refined. Note that this option does not trigger
 any refinement. Instead, it simply forbids refinement outside the
 specified regions.
