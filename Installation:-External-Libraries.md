@@ -64,6 +64,19 @@ support as well using
 
     > make omp-on
 
+### HDF5
+GAMER uses [HDF5](https://support.hdfgroup.org/HDF5/) for storing snapshots.
+It is not necessary to enable either `--enable-cxx` or `--enable-parallel` when
+configuring HDF5 since GAMER currently adopts the C interface with serial I/O.
+Here is an example installation script using the `icc` compiler
+(remember to replace `PATH_TO_INSTALL_YOUR_HDF5` with your installation path):
+
+``` bash
+CC=icc ./configure --prefix=PATH_TO_INSTALL_YOUR_HDF5
+make
+make install
+```
+
 <br>
 
 ## Links
