@@ -79,29 +79,41 @@ the HDF5 snapshots of GAMER.
 
 
 <a name="OPT__OUTPUT_PART"></a>
-* #### `OPT__OUTPUT_PART` &ensp; () &ensp; []
-    * **Description:**
+* #### `OPT__OUTPUT_PART` &ensp; (0=off, 1=xy, 2=yz, 3=xz, 4=x, 5=y, 6=z, 7=diagonal) &ensp; [0]
+    * **Description:** Output the data of a single line or slice in the text format.
+Use [OUTPUT_PART_X](#OUTPUT_PART_X), [OUTPUT_PART_Y](#OUTPUT_PART_Y), and
+[OUTPUT_PART_Z](#OUTPUT_PART_Z) to specify the target coordinates.
+This output option is mainly for quick inspection for simple test problems
+with symmetry. Use [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL) for more general
+[[data analysis with yt | Data-Analysis]].
     * **Restriction:**
 
 <a name="OPT__OUTPUT_USER"></a>
-* #### `OPT__OUTPUT_USER` &ensp; () &ensp; []
-    * **Description:**
+* #### `OPT__OUTPUT_USER` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:** Output user-specified data. See
+[[Adding Problem-specific Functionalities | Adding-New-Simulations#vi-add-problem-specific-functionalities]]
+for details.
     * **Restriction:**
 
 <a name="OPT__OUTPUT_PAR_TEXT"></a>
-* #### `OPT__OUTPUT_PAR_TEXT` &ensp; () &ensp; []
-    * **Description:**
+* #### `OPT__OUTPUT_PAR_TEXT` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:** Output particle data in the text format.
+This option is mainly for debugging purposes since the simulation snapshots
+(with the option [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL)) already store
+particle data.
     * **Restriction:**
 
 <a name="OPT__OUTPUT_BASEPS"></a>
-* #### `OPT__OUTPUT_BASEPS` &ensp; () &ensp; []
-    * **Description:**
-    * **Restriction:**
+* #### `OPT__OUTPUT_BASEPS` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:** Output the mass density power spectrum on the root level.
+    * **Restriction:** Must enable the compilation option
+[[GRAVITY | Installation: Simulation-Options#GRAVITY]].
 
 <a name="OPT__OUTPUT_BASE"></a>
 * #### `OPT__OUTPUT_BASE` &ensp; () &ensp; []
     * **Description:**
     * **Restriction:**
+
 
 <a name="OPT__OUTPUT_POT"></a>
 * #### `OPT__OUTPUT_POT` &ensp; () &ensp; []
