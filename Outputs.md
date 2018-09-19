@@ -71,6 +71,8 @@ which will store all simulation information such as grid data, particle data,
 tree structure, runtime parameters, and compilation options. These snapshots can be used for
 [[restarting simulations | Running-the-Code#restarting-from-a-snapshot]].
 The snapshot filename is currently fixed to `Data_%06d`.
+See also [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE) for specifying the
+data dump frequency.
     * **Restriction:**
 `OPT__OUTPUT_TOTAL=1` is only applicable when enabling the compilation option
 [[SUPPORT_HDF5 | Installation: Simulation-Options#SUPPORT_HDF5]].
@@ -80,24 +82,29 @@ the HDF5 snapshots of GAMER.
 
 <a name="OPT__OUTPUT_PART"></a>
 * #### `OPT__OUTPUT_PART` &ensp; (0=off, 1=xy, 2=yz, 3=xz, 4=x, 5=y, 6=z, 7=diagonal) &ensp; [0]
-    * **Description:** Output the data of a single line or slice in the text format.
+    * **Description:**
+Output the data of a single line or slice in the text format.
 Use [OUTPUT_PART_X](#OUTPUT_PART_X), [OUTPUT_PART_Y](#OUTPUT_PART_Y), and
 [OUTPUT_PART_Z](#OUTPUT_PART_Z) to specify the target coordinates.
 This output option is mainly for quick inspection for simple test problems
 with symmetry. Use [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL) for more general
 [[data analysis with yt | Data-Analysis]].
+See also [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE) for specifying the
+data dump frequency.
     * **Restriction:**
 
 <a name="OPT__OUTPUT_USER"></a>
 * #### `OPT__OUTPUT_USER` &ensp; (0=off, 1=on) &ensp; [0]
-    * **Description:** Output user-specified data. See
+    * **Description:**
+Output user-specified data. See
 [[Adding Problem-specific Functionalities | Adding-New-Simulations#vi-add-problem-specific-functionalities]]
 for details.
     * **Restriction:**
 
 <a name="OPT__OUTPUT_PAR_TEXT"></a>
 * #### `OPT__OUTPUT_PAR_TEXT` &ensp; (0=off, 1=on) &ensp; [0]
-    * **Description:** Output particle data in the text format.
+    * **Description:**
+Output particle data in the text format.
 This option is mainly for debugging purposes since the simulation snapshots
 (with the option [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL)) already store
 particle data.
@@ -105,59 +112,85 @@ particle data.
 
 <a name="OPT__OUTPUT_BASEPS"></a>
 * #### `OPT__OUTPUT_BASEPS` &ensp; (0=off, 1=on) &ensp; [0]
-    * **Description:** Output the mass density power spectrum on the root level.
-    * **Restriction:** Must enable the compilation option
+    * **Description:**
+Output the mass density power spectrum on the root level.
+    * **Restriction:**
+Must enable the compilation option
 [[GRAVITY | Installation: Simulation-Options#GRAVITY]].
 
 <a name="OPT__OUTPUT_BASE"></a>
 * #### `OPT__OUTPUT_BASE` &ensp; () &ensp; []
     * **Description:**
+Only output the base-level (i.e., root level) data for
+[OPT__OUTPUT_PART](#OPT__OUTPUT_PART).
     * **Restriction:**
 
-
 <a name="OPT__OUTPUT_POT"></a>
-* #### `OPT__OUTPUT_POT` &ensp; () &ensp; []
+* #### `OPT__OUTPUT_POT` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Output the gravitational potential data on grids.
     * **Restriction:**
 
 <a name="OPT__OUTPUT_PAR_DENS"></a>
-* #### `OPT__OUTPUT_PAR_DENS` &ensp; () &ensp; []
+* #### `OPT__OUTPUT_PAR_DENS` &ensp; (0=off, 1=particle mass density, 2=total mass density) &ensp; [0]
     * **Description:**
+Store the particle or total mass density on grids into
+the simulation snapshots. Particle interpolation scheme is set by
+[[PAR_INTERP | Particles#PAR_INTERP ]].
     * **Restriction:**
+Only applicable when enabling [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL).
 
 <a name="OPT__OUTPUT_MODE"></a>
-* #### `OPT__OUTPUT_MODE` &ensp; () &ensp; []
+* #### `OPT__OUTPUT_MODE` &ensp; (1=const step, 2=const dt, 3=dump table) &ensp; [none]
     * **Description:**
+Output data
+(1) every [OUTPUT_STEP](#OUTPUT_STEP) root-level step,
+(2) every [OUTPUT_DT](#OUTPUT_DT) time interval, or
+(3) according to the dump table [[Input__DumpTable | Runtime-Parameters#input__dumptable]].
     * **Restriction:**
+Must enable at least one of the output options
+[OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL),
+[OPT__OUTPUT_PART](#OPT__OUTPUT_PART),
+[OPT__OUTPUT_USER](#OPT__OUTPUT_USER),
+[OPT__OUTPUT_PAR_TEXT](#OPT__OUTPUT_PAR_TEXT), and
+[OPT__OUTPUT_BASEPS](#OPT__OUTPUT_BASEPS).
 
 <a name="OUTPUT_STEP"></a>
-* #### `OUTPUT_STEP` &ensp; () &ensp; []
+* #### `OUTPUT_STEP` &ensp; (>0) &ensp; [none]
     * **Description:**
+See [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE).
     * **Restriction:**
 
 <a name="OUTPUT_DT"></a>
-* #### `OUTPUT_DT` &ensp; () &ensp; []
+* #### `OUTPUT_DT` &ensp; (>0.0) &ensp; [none]
     * **Description:**
+See [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE).
     * **Restriction:**
 
 <a name="OUTPUT_PART_X"></a>
-* #### `OUTPUT_PART_X` &ensp; () &ensp; []
+* #### `OUTPUT_PART_X` &ensp; (within the simulation domain) &ensp; [-1.0]
     * **Description:**
+x coordinate for [OPT__OUTPUT_PART](#OPT__OUTPUT_PART).
     * **Restriction:**
 
 <a name="OUTPUT_PART_Y"></a>
-* #### `OUTPUT_PART_Y` &ensp; () &ensp; []
+* #### `OUTPUT_PART_Y` &ensp; (within the simulation domain) &ensp; [-1.0]
     * **Description:**
+y coordinate for [OPT__OUTPUT_PART](#OPT__OUTPUT_PART).
     * **Restriction:**
 
 <a name="OUTPUT_PART_Z"></a>
-* #### `OUTPUT_PART_Z` &ensp; () &ensp; []
+* #### `OUTPUT_PART_Z` &ensp; (within the simulation domain) &ensp; [-1.0]
     * **Description:**
+z coordinate for [OPT__OUTPUT_PART](#OPT__OUTPUT_PART).
     * **Restriction:**
 
 <a name="INIT_DUMPID"></a>
-* #### `INIT_DUMPID` &ensp; () &ensp; []
+* #### `INIT_DUMPID` &ensp; (&#8805;0; <0 &#8594; set to default) &ensp; [-1]
     * **Description:**
+Set the first data dump ID. Note that it is unnecessary to set this value
+in most cases, even when restarting simulations, unless you want to overwrite
+the default value.
     * **Restriction:**
 
 
