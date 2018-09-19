@@ -43,16 +43,40 @@ Related options:
 ## Runtime Parameters
 
 Parameters described on this page:
-[](#), &nbsp;
+[OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL), &nbsp;
+[OPT__OUTPUT_PART](#OPT__OUTPUT_PART), &nbsp;
+[OPT__OUTPUT_USER](#OPT__OUTPUT_USER), &nbsp;
+[OPT__OUTPUT_PAR_TEXT](#OPT__OUTPUT_PAR_TEXT), &nbsp;
+[OPT__OUTPUT_BASEPS](#OPT__OUTPUT_BASEPS), &nbsp;
+[OPT__OUTPUT_BASE](#OPT__OUTPUT_BASE), &nbsp;
+[OPT__OUTPUT_POT](#OPT__OUTPUT_POT), &nbsp;
+[OPT__OUTPUT_PAR_DENS](#OPT__OUTPUT_PAR_DENS), &nbsp;
+[OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE), &nbsp;
+[OUTPUT_STEP](#OUTPUT_STEP), &nbsp;
+[OUTPUT_DT](#OUTPUT_DT), &nbsp;
+[OUTPUT_PART_X](#OUTPUT_PART_X), &nbsp;
+[OUTPUT_PART_Y](#OUTPUT_PART_Y), &nbsp;
+[OUTPUT_PART_Z](#OUTPUT_PART_Z), &nbsp;
+[INIT_DUMPID](#INIT_DUMPID), &nbsp;
 
 Other related parameters: none
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="OPT__OUTPUT_TOTAL"></a>
-* #### `OPT__OUTPUT_TOTAL` &ensp; () &ensp; []
+* #### `OPT__OUTPUT_TOTAL` &ensp; (0=off, 1=HDF5, 2=C-binary) &ensp; [1]
     * **Description:**
+Output the simulation snapshots in the specified binary format (HDF5 or simple C-binary),
+which will store all simulation information such as grid data, particle data,
+tree structure, runtime parameters, and compilation options. These snapshots can be used for
+[[restarting simulations | Running-the-Code#restarting-from-a-snapshot]].
+The snapshot filename is currently fixed to `Data_%06d`.
     * **Restriction:**
+`OPT__OUTPUT_TOTAL=1` is only applicable when enabling the compilation option
+[[SUPPORT_HDF5 | Installation: Simulation-Options#SUPPORT_HDF5]].
+[[Data analysis with yt | Data-Analysis]] is currently only supported for
+the HDF5 snapshots of GAMER.
+
 
 <a name="OPT__OUTPUT_PART"></a>
 * #### `OPT__OUTPUT_PART` &ensp; () &ensp; []
