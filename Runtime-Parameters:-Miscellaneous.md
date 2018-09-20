@@ -95,7 +95,7 @@ for details.
 <a name="OPT__OPTIMIZE_AGGRESSIVE"></a>
 * #### `OPT__OPTIMIZE_AGGRESSIVE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Apply aggressive performance optimizations. This feature is experimental.
+Apply aggressive performance optimizations. This option is experimental.
     * **Restriction:**
 
 <a name="OPT__CK_REFINE"></a>
