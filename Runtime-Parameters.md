@@ -64,7 +64,7 @@ Input file templates are put in `example/input/`.
 -- Data output parameters
 
 * [[Miscellaneous | Runtime Parameters:-Miscellaneous]]
--- Miscellaneous parameters such as timing, log file, and self-checking options...
+-- Miscellaneous parameters such as timing options, log files, and self-checking options...
 
 
 ### File Format
