@@ -165,7 +165,7 @@ the default value.
 
 ## Remarks
 
-### Enforce Output
+### Enforcing Outputs
 
 Typically, the simulation output interval is controlled by
 [OUTPUT_STEP](#OUTPUT_STEP),
