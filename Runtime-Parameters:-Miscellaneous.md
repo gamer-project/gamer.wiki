@@ -24,24 +24,40 @@ Parameters described on this page:
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="OPT__VERBOSE"></a>
-* #### `OPT__VERBOSE` &ensp; () &ensp; []
+* #### `OPT__VERBOSE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Show details of the simulation progress.
     * **Restriction:**
 
 <a name="OPT__TIMING_BARRIER"></a>
-* #### `OPT__TIMING_BARRIER` &ensp; () &ensp; []
+* #### `OPT__TIMING_BARRIER` &ensp; (0=off, 1=on; <0 &#8594; set to default) &ensp; [-1]
     * **Description:**
+Synchronize all MPI processes (by invoking `MPI_Barrier()`) before timing. It will lead to
+more accurate timing results but may also deteriorate the performance.
     * **Restriction:**
+Only applicable when enabling the compilation option
+[[TIMING | Installation: Simulation-Options#TIMING]].
 
 <a name="OPT__TIMING_BALANCE"></a>
-* #### `OPT__TIMING_BALANCE` &ensp; () &ensp; []
+* #### `OPT__TIMING_BALANCE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Record the maximum and minimum times consumed by various major routines among
+all MPI processes to check load balancing. The results will be recorded in the file
+[[Record__Timing | Simulation-Logs:-Record__Timing]].
     * **Restriction:**
+Only applicable when enabling the compilation option
+[[TIMING | Installation: Simulation-Options#TIMING]].
 
 <a name="OPT__TIMING_MPI"></a>
-* #### `OPT__TIMING_MPI` &ensp; () &ensp; []
+* #### `OPT__TIMING_MPI` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Record the MPI bandwidth achieved by various MPI calls in the file
+[[Record__TimingMPI_Rank* | Simulation-Logs:-Record__TimingMPI_Rank*]].
     * **Restriction:**
+Only applicable when enabling both the compilation options
+[[TIMING | Installation: Simulation-Options#TIMING]]
+and
+[[LOAD_BALANCE | Installation: Simulation-Options#LOAD_BALANCE]].
 
 <a name="OPT__RECORD_MEMORY"></a>
 * #### `OPT__RECORD_MEMORY` &ensp; () &ensp; []
@@ -89,7 +105,7 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
     * **Restriction:**
 
 <a name="OPT__CK_RESTRICT"></a>
-* #### OPT__CK_RESTRICT`` &ensp; () &ensp; []
+* #### `OPT__CK_RESTRICT` &ensp; () &ensp; []
     * **Description:**
     * **Restriction:**
 
