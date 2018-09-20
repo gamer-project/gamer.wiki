@@ -85,13 +85,17 @@ for details.
     * **Restriction:**
 
 <a name="OPT__RECORD_USER"></a>
-* #### `OPT__RECORD_USER` &ensp; () &ensp; []
+* #### `OPT__RECORD_USER` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Perform user-specified simulation diagnostics. See
+[[Problem Specific Diagnostics | Adding-New-Simulations#problem-specific-diagnostics]]
+for details.
     * **Restriction:**
 
 <a name="OPT__OPTIMIZE_AGGRESSIVE"></a>
-* #### `OPT__OPTIMIZE_AGGRESSIVE` &ensp; () &ensp; []
+* #### `OPT__OPTIMIZE_AGGRESSIVE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Apply aggressive performance optimizations. This feature is experimental.
     * **Restriction:**
 
 <a name="OPT__CK_REFINE"></a>
