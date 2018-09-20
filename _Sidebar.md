@@ -13,6 +13,7 @@
 * [[GPU]]
 * [[Physics Modules]]
 * [[Outputs]]
+* [[Simulation Logs]]
 * [[Data Analysis]]
 * [[Test Problems]]
 
