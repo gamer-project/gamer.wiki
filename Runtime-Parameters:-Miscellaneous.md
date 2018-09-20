@@ -60,18 +60,28 @@ and
 [[LOAD_BALANCE | Installation: Simulation-Options#LOAD_BALANCE]].
 
 <a name="OPT__RECORD_MEMORY"></a>
-* #### `OPT__RECORD_MEMORY` &ensp; () &ensp; []
+* #### `OPT__RECORD_MEMORY` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Record the total memory consumption of each MPI process in the file
+[[Record__MemInfo | Simulation-Logs:-Record__MemInfo]].
     * **Restriction:**
 
 <a name="OPT__RECORD_PERFORMANCE"></a>
-* #### `OPT__RECORD_PERFORMANCE` &ensp; () &ensp; []
+* #### `OPT__RECORD_PERFORMANCE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Record the code performance in the file
+[[Record__Performance | Simulation-Logs:-Record__Performance]].
     * **Restriction:**
+Only applicable when enabling the compilation option
+[[TIMING | Installation: Simulation-Options#TIMING]].
 
 <a name="OPT__MANUAL_CONTROL"></a>
-* #### `OPT__MANUAL_CONTROL` &ensp; () &ensp; []
+* #### `OPT__MANUAL_CONTROL` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Support enforcing data dump and/or terminating simulations during the runtime. See
+[[ Enforcing Outputs | Outputs#enforcing-outputs]] and
+[[Terminating Simulations | Running-the-Code#terminating-simulations]]
+for details.
     * **Restriction:**
 
 <a name="OPT__RECORD_USER"></a>
