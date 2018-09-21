@@ -1,4 +1,5 @@
-See the following example. The meaning of each column is described in the header.
+This file records the integrated values and errors of conservative quantities at each step.
+See the following example, where the meaning of each column is described in the header.
 
 ``` markdown
 # Ref time     : 0.0000000e+00
