@@ -1,35 +1,20 @@
 This page lists all simulation log files recording information like
 simulation performance, load balancing, memory consumption, time-steps,
-and runtime/compilation-time parameters.
-
+and runtime/compilation-time parameters. Click the filename for details.
 
 ## Log Files
 
-| File | Description | Related Option |
+| Filename | Description | Option(s) |
 |:---|:---|:---|
-| [[Record__Conservation \| Simulation-Logs:-Record__Conservation]] | Check conservations for quantities like total mass and energy | 
-aaa
-|bbb
-|
-
-* [[Record__Conservation | Simulation-Logs:-Record__Conservation]] &nbsp;
-asdfasdf
-
-asdfasf
-
-* [[Record__Dump | Simulation-Logs:-Record__Dump]]
-
-* [[Record__LoadBalance | Simulation-Logs:-Record__LoadBalance]]
-
-* [[Record__MemInfo | Simulation-Logs:-Record__MemInfo]]
-
-* [[Record__NCorrUnphy | Simulation-Logs:-Record__NCorrUnphy]]
-
-* [[Record__Note | Simulation-Logs:-Record__Note]]
-
-* [[Record__PatchCount | Simulation-Logs:-Record__PatchCount]]
-
-* [[Record__ParticleCount | Simulation-Logs:-Record__ParticleCount]]
+| [[Record__Conservation \| Simulation-Logs:-Record__Conservation]] | Integrated values of conservative quantities | [[OPT__CK_CONSERVATION \| Runtime Parameters:-Miscellaneous#OPT__CK_CONSERVATION]] |
+| [[Record__Dump \| Simulation-Logs:-Record__Dump]] | Physical time of each data dump | [[ OPT__OUTPUT_TOTAL \| Outputs#OPT__OUTPUT_TOTAL ]], [[OPT__OUTPUT_PART \| Outputs#OPT__OUTPUT_PART]], [[OPT__OUTPUT_USER\| Outputs#OPT__OUTPUT_USER]] |
+| [[Record__LoadBalance \| Simulation-Logs:-Record__LoadBalance]] | Load-balancing estimation | [[OPT__RECORD_LOAD_BALANCE \| MPI and OpenMP#OPT__RECORD_LOAD_BALANCE]] |
+| [[Record__MemInfo \| Simulation-Logs:-Record__MemInfo]] | Free CPU memory | [[OPT__CK_MEMFREE \| Runtime Parameters:-Miscellaneous#OPT__CK_MEMFREE]] |
+| [[Record__NCorrUnphy \| Simulation-Logs:-Record__NCorrUnphy]] | Number of cells corrected by the 1st-order flux correction | [[OPT__1ST_FLUX_CORR \| Hydro#OPT__1ST_FLUX_CORR ]] |
+| [[Record__Note \| Simulation-Logs:-Record__Note]] | Runtime parameters, compilation options, CPU/GPU specifications, OpenMP configuration, ... | None |
+| [[Record__PatchCount \| Simulation-Logs:-Record__PatchCount]] | Number of patches on each level in each MPI process | [[OPT__PATCH_COUNT \| Runtime-Parameters:-Refinement#OPT__PATCH_COUNT]] |
+| [[Record__ParticleCount \| Simulation-Logs:-Record__ParticleCount]] | Number of particles on each level in each MPI process | [[OPT__PARRTICLE_COUNT \| Runtime-Parameters:-Refinement#OPT__PARTICLE_COUNT]] |
+| [[Record__Performance \| Simulation-Logs:-Record__Performance]] | Code performance | [[OPT__RECORD_PERFORMANCE \| Runtime-Parameters:-Miscellaneous#OPT__RECORD_PERFORMANCE]] |
 
 * [[Record__Performance | Simulation-Logs:-Record__Performance]]
 
