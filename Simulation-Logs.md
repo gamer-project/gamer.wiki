@@ -1,6 +1,6 @@
 This page lists all simulation log files recording information like
-simulation performance, load balancing, memory consumption, time-steps,
-and runtime/compilation-time parameters. Click the filename for details.
+simulation performance, load-balancing, memory consumption, time-steps,
+and runtime/compilation parameters. Click the filename for details.
 
 ## Log Files
 
@@ -15,14 +15,9 @@ and runtime/compilation-time parameters. Click the filename for details.
 | [[Record__PatchCount \| Simulation-Logs:-Record__PatchCount]] | Number of patches on each level in each MPI process | [[OPT__PATCH_COUNT \| Runtime-Parameters:-Refinement#OPT__PATCH_COUNT]] |
 | [[Record__ParticleCount \| Simulation-Logs:-Record__ParticleCount]] | Number of particles on each level in each MPI process | [[OPT__PARRTICLE_COUNT \| Runtime-Parameters:-Refinement#OPT__PARTICLE_COUNT]] |
 | [[Record__Performance \| Simulation-Logs:-Record__Performance]] | Code performance | [[OPT__RECORD_PERFORMANCE \| Runtime-Parameters:-Miscellaneous#OPT__RECORD_PERFORMANCE]] |
-
-* [[Record__Performance | Simulation-Logs:-Record__Performance]]
-
-* [[Record__TimeStep | Simulation-Logs:-Record__TimeStep]]
-
-* [[Record__Timing | Simulation-Logs:-Record__Timing]]
-
-* [[Record__TimingMPI_Rank* | Simulation-Logs:-Record__TimingMPI_Rank*]]
+| [[Record__TimeStep \| Simulation-Logs:-Record__TimeStep]] | Time-step constraints | None |
+| [[Record__Timing \| Simulation-Logs:-Record__Timing]] | Detailed timing analysis of all major routines | [[TIMING \| Installation: Simulation-Options#TIMING]] |
+| [[Record__TimingMPI_Rank* \| Simulation-Logs:-Record__TimingMPI_Rank*]] | MPI bandwidths achieved by various MPI calls | [[OPT__TIMING_MPI \| Runtime-Parameters:-Miscellaneous#OPT__TIMING_MPI]] |
 
 
 <br>
