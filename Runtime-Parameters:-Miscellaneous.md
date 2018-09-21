@@ -171,6 +171,7 @@ available memory becomes smaller than a given threshold.
 <a name="OPT__CK_PARTICLE"></a>
 * #### `OPT__CK_PARTICLE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Check the particle allocation. This is used mainly for debugging purposes.
     * **Restriction:**
 
 
