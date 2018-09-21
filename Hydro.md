@@ -137,7 +137,8 @@ accuracy in space and time.
 `OPT__1ST_FLUX_CORR=1`: only use dimensionally unsplit update.
 `OPT__1ST_FLUX_CORR=2`: use dimensionally unsplit update first;
 and if it fails, switch to dimensionally split update.
-
+The number of cells corrected by this option will be recorded in the file
+[[Record__NCorrUnphy | Simulation-Logs:-Record__NCorrUnphy]].
     * **Restriction:**
 Only applicable when adopting the compilation option
 [[FLU_SCHEME | Installation: Simulation-Options#FLU_SCHEME]]=MHM/MHM_RP/CTU.
