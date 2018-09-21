@@ -38,5 +38,5 @@ See the following example, where the meaning of each column is described in the 
 
 <br>
 
-## Link
+## Links
 * [[Simulation Logs]]
