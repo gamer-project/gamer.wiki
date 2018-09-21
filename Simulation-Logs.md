@@ -9,7 +9,7 @@ and runtime/compilation parameters. Click the filename for details.
 | [[Record__Conservation \| Simulation-Logs:-Record__Conservation]] | Integrated values of conservative quantities | [[OPT__CK_CONSERVATION \| Runtime Parameters:-Miscellaneous#OPT__CK_CONSERVATION]] |
 | [[Record__Dump \| Simulation-Logs:-Record__Dump]] | Physical time of each data dump | [[ OPT__OUTPUT_TOTAL \| Outputs#OPT__OUTPUT_TOTAL ]], [[OPT__OUTPUT_PART \| Outputs#OPT__OUTPUT_PART]], [[OPT__OUTPUT_USER\| Outputs#OPT__OUTPUT_USER]] |
 | [[Record__LoadBalance \| Simulation-Logs:-Record__LoadBalance]] | Load-balancing estimation | [[OPT__RECORD_LOAD_BALANCE \| MPI and OpenMP#OPT__RECORD_LOAD_BALANCE]] |
-| [[Record__MemInfo \| Simulation-Logs:-Record__MemInfo]] | Free CPU memory | [[OPT__CK_MEMFREE \| Runtime Parameters:-Miscellaneous#OPT__CK_MEMFREE]] |
+| [[Record__MemInfo \| Simulation-Logs:-Record__MemInfo]] | Free CPU memory | [[OPT__RECORD_MEMORY \| Runtime Parameters:-Miscellaneous#OPT__RECORD_MEMORY]] |
 | [[Record__NCorrUnphy \| Simulation-Logs:-Record__NCorrUnphy]] | Number of cells corrected by the 1st-order flux correction | [[OPT__1ST_FLUX_CORR \| Hydro#OPT__1ST_FLUX_CORR ]] |
 | [[Record__Note \| Simulation-Logs:-Record__Note]] | Runtime parameters, compilation options, CPU/GPU specifications, OpenMP configuration, ... | None |
 | [[Record__PatchCount \| Simulation-Logs:-Record__PatchCount]] | Number of patches on each level in each MPI process | [[OPT__PATCH_COUNT \| Runtime-Parameters:-Refinement#OPT__PATCH_COUNT]] |
