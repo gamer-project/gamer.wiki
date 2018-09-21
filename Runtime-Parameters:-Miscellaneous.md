@@ -156,13 +156,16 @@ Check if all flux arrays are properly allocated. This is used mainly for debuggi
     * **Restriction:**
 
 <a name="OPT__CK_NEGATIVE"></a>
-* #### `OPT__CK_NEGATIVE` &ensp; (0=off, 1=on) &ensp; [0]
+* #### `OPT__CK_NEGATIVE` &ensp; (0=off, 1=mass density, 2=pressure and entropy, 3=both) &ensp; [0]
     * **Description:**
+Check if any of the target variables becomes negative.
     * **Restriction:**
 
 <a name="OPT__CK_MEMFREE"></a>
-* #### `OPT__CK_MEMFREE` &ensp; (&#8805;0.0) &ensp; [1.0]
+* #### `OPT__CK_MEMFREE` &ensp; (0=off, >0.0 &#8594; threshold in GB) &ensp; [1.0]
     * **Description:**
+Check the free memory. The program will be terminated automatically if the
+available memory becomes smaller than a given threshold.
     * **Restriction:**
 
 <a name="OPT__CK_PARTICLE"></a>
