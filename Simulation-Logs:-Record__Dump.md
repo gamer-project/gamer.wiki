@@ -13,5 +13,5 @@ DumpID                          Time                 Step
 
 <br>
 
-## Link
+## Links
 * [[Simulation Logs]]
