@@ -104,7 +104,8 @@ Only applicable when enabling the compilation options
 <a name="OPT__RECORD_LOAD_BALANCE"></a>
 * #### `OPT__RECORD_LOAD_BALANCE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-Record the load balancing information in the log file `Record__LoadBalance`.
+Record the load balancing information in the log file
+[[Record__LoadBalance | Simulation-Logs:-Record__LoadBalance]].
     * **Restriction:**
 Only applicable when enabling the compilation option
 [[LOAD_BALANCE | Installation: Simulation-Options#LOAD_BALANCE]].
