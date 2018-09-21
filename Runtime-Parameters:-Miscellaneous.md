@@ -99,57 +99,74 @@ Apply aggressive performance optimizations. This option is experimental.
     * **Restriction:**
 
 <a name="OPT__CK_REFINE"></a>
-* #### `OPT__CK_REFINE` &ensp; () &ensp; []
+* #### `OPT__CK_REFINE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Check the grid refinement (deprecated).
     * **Restriction:**
+Only work with the refinement option
+[[OPT__FLAG_RHO| Runtime-Parameters:-Refinement#OPT__FLAG_RHO]].
 
 <a name="OPT__CK_PROPER_NESTING"></a>
-* #### `OPT__CK_PROPER_NESTING` &ensp; () &ensp; []
+* #### `OPT__CK_PROPER_NESTING` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Check the proper-nesting condition.
     * **Restriction:**
 
 <a name="OPT__CK_CONSERVATION"></a>
-* #### `OPT__CK_CONSERVATION` &ensp; () &ensp; []
+* #### `OPT__CK_CONSERVATION` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Check the conservation law. The results will be recorded in the file
+[[Record__Conservation | Simulation-Logs:-Record__Conservation]].
     * **Restriction:**
 
 <a name="OPT__CK_NORMALIZE_PASSIVE"></a>
-* #### `OPT__CK_NORMALIZE_PASSIVE` &ensp; () &ensp; []
+* #### `OPT__CK_NORMALIZE_PASSIVE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Check the normalization of passive scalars. Make sure to turn on
+[[OPT__NORMALIZE_PASSIVE | Hydro#OPT__NORMALIZE_PASSIVE ]].
+Otherwise this check will likely fail.
     * **Restriction:**
 
 <a name="OPT__CK_RESTRICT"></a>
-* #### `OPT__CK_RESTRICT` &ensp; () &ensp; []
+* #### `OPT__CK_RESTRICT` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Check the data restriction (i.e., the averages of fine-grid data equal the
+coarse-grid data). Make sure to turn on both
+[[OPT__FIXUP_RESTRICT | Hydro#OPT__FIXUP_RESTRICT]] and
+[[OPT__INIT_RESTRICT | Initial-Conditions#OPT__INIT_RESTRICT]].
+Otherwise this check will likely fail.
     * **Restriction:**
 
 <a name="OPT__CK_FINITE"></a>
-* #### `OPT__CK_FINITE` &ensp; () &ensp; []
+* #### `OPT__CK_FINITE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Check if all variables are finite (i.e., not "NaN" or "Infinite").
     * **Restriction:**
 
 <a name="OPT__CK_PATCH_ALLOCATE"></a>
-* #### `OPT__CK_PATCH_ALLOCATE` &ensp; () &ensp; []
+* #### `OPT__CK_PATCH_ALLOCATE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Check if all patches are properly allocated. This is used mainly for debugging purposes.
     * **Restriction:**
 
 <a name="OPT__CK_FLUX_ALLOCATE"></a>
-* #### `OPT__CK_FLUX_ALLOCATE` &ensp; () &ensp; []
+* #### `OPT__CK_FLUX_ALLOCATE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Check if all flux arrays are properly allocated. This is used mainly for debugging purposes.
     * **Restriction:**
 
 <a name="OPT__CK_NEGATIVE"></a>
-* #### `OPT__CK_NEGATIVE` &ensp; () &ensp; []
+* #### `OPT__CK_NEGATIVE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__CK_MEMFREE"></a>
-* #### `OPT__CK_MEMFREE` &ensp; () &ensp; []
+* #### `OPT__CK_MEMFREE` &ensp; (&#8805;0.0) &ensp; [1.0]
     * **Description:**
     * **Restriction:**
 
 <a name="OPT__CK_PARTICLE"></a>
-* #### `OPT__CK_PARTICLE` &ensp; () &ensp; []
+* #### `OPT__CK_PARTICLE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
     * **Restriction:**
 
