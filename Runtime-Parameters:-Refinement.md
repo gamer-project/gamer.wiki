@@ -333,14 +333,14 @@ Disallow refinement near the boundaries.
 * #### `OPT__PATCH_COUNT` &ensp; (0=off, 1=every root-level step, 2=every substep) &ensp; [1]
     * **Description:**
 Record the number of patches on each level in the log file
-[[Record__PatchCount | Outputs:-Record__Patchcount]].
+[[Record__PatchCount | Simulation Logs:-Record__Patchcount]].
     * **Restriction:**
 
 <a name="OPT__PARTICLE_COUNT"></a>
 * #### `OPT__PARTICLE_COUNT` &ensp; (0=off, 1=every root-level step, 2=every substep) &ensp; [1]
     * **Description:**
 Record the number of particles on each level in the log file
-[[Record__ParticleCount | Outputs:-Record__Particlecount]].
+[[Record__ParticleCount | Simulation Logs:-Record__Particlecount]].
     * **Restriction:**
 
 <a name="OPT__REUSE_MEMORY"></a>
