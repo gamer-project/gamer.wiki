@@ -115,7 +115,7 @@ Check the proper-nesting condition.
 <a name="OPT__CK_CONSERVATION"></a>
 * #### `OPT__CK_CONSERVATION` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Check the conservation law. The results will be recorded in the file
+Check the conservation laws. The results will be recorded in the file
 [[Record__Conservation | Simulation-Logs:-Record__Conservation]].
     * **Restriction:**
 
