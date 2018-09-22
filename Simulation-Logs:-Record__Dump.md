@@ -1,8 +1,8 @@
 This file records the physical time and root-level steps associated with
 each data dump. See the following example, where
-* `DumpID`: Data dump ID
-* `Time`: Physical time
-* `Step`: Number of root-level updates
+* `DumpID`: data dump ID
+* `Time`: physical time
+* `Step`: number of root-level updates
 
 ``` markdown
 DumpID                          Time                 Step
