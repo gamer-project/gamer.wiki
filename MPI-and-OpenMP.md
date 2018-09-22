@@ -29,7 +29,8 @@ and set the OpenMP flag `OPENMPFLAG` properly in the `Makefile`
 [[OMP_NTHREAD | MPI-and-OpenMP#OMP_NTHREAD]]
 
 3. The recommended way for launching hybrid MPI/OpenMP jobs can vary from
-system to system. So please consult your system documentation.
+system to system. So please consult your system documentation. Also, check
+out the [Remarks](#remarks) below.
 
 
 ## Compilation Options
