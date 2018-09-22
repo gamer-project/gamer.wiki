@@ -1,4 +1,5 @@
 This file records the patch allocation and distribution.
+The patch dimension is currently fixed to (8, 8, 8).
 
 Example:
 ``` markdown
