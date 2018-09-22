@@ -1,4 +1,4 @@
-This file records the time-steps set by various constraints.
+This file records the timesteps set by various constraints.
 
 Example:
 ```markdown
@@ -17,7 +17,32 @@ Example:
 ```
 
 Table format:
-
+* `Lv`: AMR level
+* `Step`: cumulative root-level updates
+* `Counter`: cumulative updates on each level
+* `TimeOld`, `TimeNew`: update this level from `TimeOld` to `TimeNew`=`TimeOld`+`dTime`
+* `dTime`: adopted timestep (which is the minimum timestep of all constraints)
+* `Hydro_CFL`: CFL condition in hydrodynamics (see
+[[DT__FLUID | Runtime-Parameters:-Timestep#DT__FLUID]] and
+[[DT__FLUID_INIT | Runtime-Parameters:-Timestep#DT__FLUID_INIT]])
+* `Hydro_Acc`: gravitational acceleration in hydrodynamics (see
+[[DT__GRAVITY | Runtime-Parameters:-Timestep#DT__GRAVITY]])
+* `Data_Dump`: timestep to reach the next data dump time (see
+[[OPT__OUTPUT_MODE | Outputs#OPT__OUTPUT_MODE]] and
+[[OUTPUT_DT | Outputs#OUTPUT_DT]])
+* `End_Time`: timestep to reach the simulation end time (see
+[[END_T | Runtime-Parameters:-General#END_T]])
+* `Par_Vel`: particle velocity (see
+[[DT__PARVEL | Runtime-Parameters:-Timestep#DT__PARVEL]] and
+[[DT__PARVEL_MAX | Runtime-Parameters:-Timestep#DT__PARVEL_MAX]])
+* `Par_Acc`: particle acceleration (see
+[[DT__PARACC | Runtime-Parameters:-Timestep#DT__PARACC]])
+* `Sync_FaLv`: timestep to synchronize with the parent level (see also
+[[DT__SYNC_PARENT_LV | Runtime-Parameters:-Timestep#DT__SYNC_PARENT_LV]])
+* `Sync_SonLv`: timestep to help synchronize with the children level (see also
+[[DT__SYNC_CHILDREN_LV | Runtime-Parameters:-Timestep#DT__SYNC_CHILDREN_LV]])
+* `AutoRedDt`: timestep reducing factor used when the program fails (see
+[[AUTO_REDUCE_DT | Runtime-Parameters:-Timestep#AUTO_REDUCE_DT]])
 
 <br>
 
