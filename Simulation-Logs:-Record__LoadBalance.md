@@ -1,6 +1,8 @@
-This file records the estimated load-balancing information on each level
-in each MPI process as well as the estimated overall load imbalance.
-An example is given below.
+This file records the load-balancing information on each level in each
+MPI process as well as the overall load imbalance. The load imbalance factor
+is defined as <var>(Max-Ave)/Ave</var>, where <var>Max</var> and <var>Ave</var>
+are the maximum workload of one process and the average workload among all processes,
+respectively. An example is given below.
 
 ``` markdown
 Time 6.8000000e-01,  Step     461,  NPatch       333632,  NPar      9923891
@@ -35,7 +37,8 @@ Table format:
 * `Ave`: average workload on each level
 * `Max`: maximum workload per rank on each level
 * `Imb`: load imbalance on each level defined as `(Max-Ave)/Ave`
-* `Weighted load-imbalance factor`: estimated overall load imbalance
+* `Weighted load-imbalance factor`: overall load imbalance, where the fact that different
+levels may have different time-steps has been included in the weighting
 
 
 
