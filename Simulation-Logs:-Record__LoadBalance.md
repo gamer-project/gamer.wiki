@@ -2,8 +2,9 @@ This file records the load-balancing information on each level in each
 MPI process as well as the overall load imbalance. The load imbalance factor
 is defined as <var>(Max-Ave)/Ave</var>, where <var>Max</var> and <var>Ave</var>
 are the maximum workload of one process and the average workload among all processes,
-respectively. An example is given below.
+respectively.
 
+Example:
 ``` markdown
 Time 6.8000000e-01,  Step     461,  NPatch       333632,  NPar      9923891
 
