@@ -65,9 +65,9 @@ data dump frequency.
 <a name="OPT__OUTPUT_USER"></a>
 * #### `OPT__OUTPUT_USER` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Output user-specified data. See
-[[Adding Problem-specific Functionalities | Adding-New-Simulations#vi-add-problem-specific-functionalities]]
-for details.
+Output user-specified data. Edit `src/Output/Output_Uer.cpp`
+or a problem-specific function (for the latter, see
+[[Add Problem Specific Functionalities | Adding-New-Simulations#vi-add-problem-specific-functionalities]]).
     * **Restriction:**
 
 <a name="OPT__OUTPUT_PAR_TEXT"></a>
