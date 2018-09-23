@@ -113,9 +113,9 @@ Only applicable when enabling [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL).
 * #### `OPT__OUTPUT_MODE` &ensp; (1=const step, 2=const dt, 3=dump table) &ensp; [none]
     * **Description:**
 Choose the data output frequency.
-`1` every [OUTPUT_STEP](#OUTPUT_STEP) root-level step.
-`2` every [OUTPUT_DT](#OUTPUT_DT) time interval.
-`3` according to the dump table [[Input__DumpTable | Runtime-Parameters#input__dumptable]].
+        * `1`: Every [OUTPUT_STEP](#OUTPUT_STEP) root-level step
+        * `2`: Every [OUTPUT_DT](#OUTPUT_DT) time interval
+        * `3`: According to the dump timetable [[Input__DumpTable | Runtime-Parameters#input__dumptable]]
     * **Restriction:**
 Must enable at least one of the output options
 [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL),
