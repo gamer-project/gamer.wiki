@@ -1,4 +1,5 @@
-This page describes the timestep constraints.
+This page describes various timestep constraints. See also Section 2.6 in the
+[GAMER-2 code paper](https://arxiv.org/abs/1712.07070).
 
 
 ## Compilation Options
@@ -39,7 +40,8 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 Courant–Friedrichs–Lewy (CFL) safety factor for the hydrodynamic solver.
 The default value and stable regime depend on the adopted
 [[fluid scheme | Installation:-Simulation-Options#FLU_SCHEME]].
-See Section 2.6, Eqs. [1-2] in the [GAMER-2 code paper](https://arxiv.org/abs/1712.07070) for details.
+See Section 2.6, Eqs. [1-2] in the [GAMER-2 code paper](https://arxiv.org/abs/1712.07070)
+for the exact formulae.
     * **Restriction:**
 
 <a name="DT__FLUID_INIT"></a>
@@ -54,28 +56,44 @@ Useless for restart.
 * #### `DT__GRAVITY` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [-1.0]
     * **Description:**
 Safety factor when determining timestep from the gravitational acceleration of fluid.
-See Section 2.6, Eqs. [3] in the [GAMER-2 code paper](https://arxiv.org/abs/1712.07070) for details.
+See Section 2.6, Eq. [3] in the [GAMER-2 code paper](https://arxiv.org/abs/1712.07070)
+for the exact formula.
     * **Restriction:**
 
 <a name="DT__PARVEL"></a>
-* #### `DT__PARVEL` &ensp; () &ensp; []
+* #### `DT__PARVEL` &ensp; (&#8805;0.0) &ensp; [0.5]
     * **Description:**
+Safety factor when determining timestep from the particle velocity.
+See Section 2.6, Eq. [4] in the [GAMER-2 code paper](https://arxiv.org/abs/1712.07070)
+for the exact formula.
     * **Restriction:**
 
 <a name="DT__PARVEL_MAX"></a>
-* #### `DT__PARVEL_MAX` &ensp; () &ensp; []
+* #### `DT__PARVEL_MAX` &ensp; (&#8805;0.0; <0.0 &#8594; off) &ensp; [-1.0]
     * **Description:**
+Maximum allowed value of the timestep determined from the particle velocity.
+This can be useful when, for example, all particles are initially at rest,
+for which the timestep can be infinity.
     * **Restriction:**
 
 <a name="DT__PARACC"></a>
-* #### `DT__PARACC` &ensp; () &ensp; []
+* #### `DT__PARACC` &ensp; (>0.0; &#8804;0.0 &#8594; off) &ensp; [0.5]
     * **Description:**
+Safety factor when determining timestep from the particle acceleration.
+See Section 2.6, Eq. [3] in the [GAMER-2 code paper](https://arxiv.org/abs/1712.07070)
+for the exact formula.
     * **Restriction:**
+Only applicable when adopting the compilation option
+[[STORE_PAR_ACC | Installation: Simulation-Options#STORE_PAR_ACC]].
 
 <a name="DT__MAX_DELTA_A"></a>
-* #### `DT__MAX_DELTA_A` &ensp; () &ensp; []
+* #### `DT__MAX_DELTA_A` &ensp; (&#8805;0.0) &ensp; [0.01]
     * **Description:**
+Maximum allowed fraction of increase in the cosmic scale factor <var>a</var>.
+Specifically, it enforces &Delta;<var>a</var> &#8804; `DT__MAX_DELTA_A` &#8901; <var>a</var>.
     * **Restriction:**
+Only applicable when adopting the compilation option
+[[COMOVING | Installation: Simulation-Options#COMOVING]].
 
 <a name="DT__SYNC_PARENT_LV"></a>
 * #### `DT__SYNC_PARENT_LV` &ensp; () &ensp; []
