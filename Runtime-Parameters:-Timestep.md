@@ -122,8 +122,12 @@ or a problem-specific function (for the latter, see
     * **Restriction:**
 
 <a name="OPT__DT_LEVEL"></a>
-* #### `OPT__DT_LEVEL` &ensp; () &ensp; []
+* #### `OPT__DT_LEVEL` &ensp; (1=shared, 2=differ by two, 3=flexible) &ensp; [3]
     * **Description:**
+Constraints on the timesteps of adjacent levels.
+        * `1`: All levels must share the same timestep
+        * `2`: Timesteps of adjacent levels must differ by 2
+        * `3`: The only constraint is that the timestep of a children level cannot be larger than that of a parent level
     * **Restriction:**
 
 <a name="OPT__RECORD_DT"></a>
