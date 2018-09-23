@@ -112,10 +112,10 @@ Only applicable when enabling [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL).
 <a name="OPT__OUTPUT_MODE"></a>
 * #### `OPT__OUTPUT_MODE` &ensp; (1=const step, 2=const dt, 3=dump table) &ensp; [none]
     * **Description:**
-Output data
-(1) every [OUTPUT_STEP](#OUTPUT_STEP) root-level step,
-(2) every [OUTPUT_DT](#OUTPUT_DT) time interval, or
-(3) according to the dump table [[Input__DumpTable | Runtime-Parameters#input__dumptable]].
+Choose the data output frequency.
+`1` every [OUTPUT_STEP](#OUTPUT_STEP) root-level step.
+`2` every [OUTPUT_DT](#OUTPUT_DT) time interval.
+`3` according to the dump table [[Input__DumpTable | Runtime-Parameters#input__dumptable]].
     * **Restriction:**
 Must enable at least one of the output options
 [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL),
@@ -127,13 +127,13 @@ Must enable at least one of the output options
 <a name="OUTPUT_STEP"></a>
 * #### `OUTPUT_STEP` &ensp; (>0) &ensp; [none]
     * **Description:**
-See [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE).
+See [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE)=1.
     * **Restriction:**
 
 <a name="OUTPUT_DT"></a>
 * #### `OUTPUT_DT` &ensp; (>0.0) &ensp; [none]
     * **Description:**
-See [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE).
+See [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE)=2.
     * **Restriction:**
 
 <a name="OUTPUT_PART_X"></a>
