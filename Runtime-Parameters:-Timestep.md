@@ -140,7 +140,7 @@ Record the timesteps set by various constraints in the file
 * #### `AUTO_REDUCE_DT` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
 Automatically reduce timestep by a factor of
-[AUTO_REDUCE_DT_FACTOR](#AUTO_REDUCE_DT_FACTOR) when the program fails
+[AUTO_REDUCE_DT_FACTOR](#AUTO_REDUCE_DT_FACTOR) if the program fails
 until the timestep reducing factor becomes smaller than
 [AUTO_REDUCE_DT_FACTOR_MIN](#AUTO_REDUCE_DT_FACTOR_MIN).
     * **Restriction:**
