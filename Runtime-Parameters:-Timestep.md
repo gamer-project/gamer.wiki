@@ -1,4 +1,4 @@
-This page describes various timestep constraints. See also Section 2.6 in the
+This page describes various timestep constraints. See also Sections 2.1 and 2.6 in the
 [GAMER-2 code paper](https://arxiv.org/abs/1712.07070).
 
 
@@ -96,18 +96,29 @@ Only applicable when adopting the compilation option
 [[COMOVING | Installation: Simulation-Options#COMOVING]].
 
 <a name="DT__SYNC_PARENT_LV"></a>
-* #### `DT__SYNC_PARENT_LV` &ensp; () &ensp; []
+* #### `DT__SYNC_PARENT_LV` &ensp; (&#8805;0.0) &ensp; [0.1]
     * **Description:**
+Allow timestep to _increase_ by `1.0+DT__SYNC_PARENT` to help synchronize
+with the parent level. See also Section 2.1 in the
+[GAMER-2 code paper](https://arxiv.org/abs/1712.07070) for more details
     * **Restriction:**
+For [OPT__DT_LEVEL](#OPT__DT_LEVEL)=3 only.
 
 <a name="DT__SYNC_CHILDREN_LV"></a>
-* #### `DT__SYNC_CHILDREN_LV` &ensp; () &ensp; []
+* #### `DT__SYNC_CHILDREN_LV` &ensp; (&#8805;0.0; <0.0 &#8594; off) &ensp; [0.1]
     * **Description:**
+Allow timestep to _decrease_ by `1.0+DT__SYNC_CHILDREN_LV` to help synchronize
+with the children level. See also Section 2.1 in the
+[GAMER-2 code paper](https://arxiv.org/abs/1712.07070) for more details
     * **Restriction:**
+For [OPT__DT_LEVEL](#OPT__DT_LEVEL)=3 only.
 
 <a name="OPT__DT_USER"></a>
-* #### `OPT__DT_USER` &ensp; () &ensp; []
+* #### `OPT__DT_USER` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
+Enable a user-defined timestep criterion. Edit `src/Miscellaneous/Mis_GetTimeStep_User.cpp`
+or a problem-specific function (for the latter, see
+[[Add Problem Specific Functionalities | Adding-New-Simulations#vi-add-problem-specific-functionalities]]).
     * **Restriction:**
 
 <a name="OPT__DT_LEVEL"></a>
