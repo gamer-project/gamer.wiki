@@ -131,23 +131,32 @@ Constraints on the timesteps of adjacent levels.
     * **Restriction:**
 
 <a name="OPT__RECORD_DT"></a>
-* #### `OPT__RECORD_DT` &ensp; () &ensp; []
+* #### `OPT__RECORD_DT` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Record the timesteps set by various constraints in the file
+[[Record__TimeStep | Simulation-Logs:-Record__TimeStep]].
     * **Restriction:**
 
 <a name="AUTO_REDUCE_DT"></a>
-* #### `AUTO_REDUCE_DT` &ensp; () &ensp; []
+* #### `AUTO_REDUCE_DT` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
+Automatically reduce timestep by a factor of
+[AUTO_REDUCE_DT_FACTOR](#AUTO_REDUCE_DT_FACTOR) when the program fails
+until the timestep reducing factor becomes smaller than
+[AUTO_REDUCE_DT_FACTOR_MIN](#AUTO_REDUCE_DT_FACTOR_MIN).
     * **Restriction:**
+For [OPT__DT_LEVEL](#OPT__DT_LEVEL)=3 only.
 
 <a name="AUTO_REDUCE_DT_FACTOR"></a>
-* #### `AUTO_REDUCE_DT_FACTOR` &ensp; () &ensp; []
+* #### `AUTO_REDUCE_DT_FACTOR` &ensp; (>0.0) &ensp; [0.8]
     * **Description:**
+See [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
     * **Restriction:**
 
 <a name="AUTO_REDUCE_DT_FACTOR_MIN"></a>
-* #### `AUTO_REDUCE_DT_FACTOR_MIN` &ensp; () &ensp; []
+* #### `AUTO_REDUCE_DT_FACTOR_MIN` &ensp; (&#8805;0.0) &ensp; [0.1]
     * **Description:**
+See [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
     * **Restriction:**
 
 <br>
