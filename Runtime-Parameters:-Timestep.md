@@ -72,8 +72,8 @@ for the exact formula.
 * #### `DT__PARVEL_MAX` &ensp; (&#8805;0.0; <0.0 &#8594; off) &ensp; [-1.0]
     * **Description:**
 Maximum allowed value of the timestep determined from the particle velocity.
-This can be useful when, for example, all particles are initially at rest,
-for which the timestep can be infinity.
+This could be useful when, for example, all particles are initially at rest,
+for which the timestep determined from the particle velocity is infinity.
     * **Restriction:**
 
 <a name="DT__PARACC"></a>
