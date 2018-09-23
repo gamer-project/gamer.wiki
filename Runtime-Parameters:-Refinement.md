@@ -272,8 +272,9 @@ input file `Input__Flag_Lohner`.*
     * **Description:**
 Refinement criterion: user-defined. Edit `src/Refine/Flag_User.cpp`
 or a problem-specific function (for the latter, see
-[[Adding New Simulations]]). Specify the refinement thresholds
-on different levels in the input file `Input__Flag_User` with the
+[[Add Problem Specific Functionalities | Adding-New-Simulations#vi-add-problem-specific-functionalities]]).
+Specify the refinement thresholds on different levels in the input file
+`Input__Flag_User` with the
 [[specific format | Runtime Parameters#input__flag_]].
 An example file can be found at `example/input/Input__Flag_User`.
     * **Restriction:**
