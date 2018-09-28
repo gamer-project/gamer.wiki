@@ -1,5 +1,5 @@
-This page describes the supported interpolation schemes for grid refinement
-and preparing ghost zones around coarse-fine boundaries.
+This page describes the supported interpolation schemes for (i) grid refinement
+and (ii) preparing the ghost zones around any coarse-fine boundaries.
 
 
 ## Compilation Options
@@ -44,42 +44,52 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
     * **Description:**
 Enable temporal interpolation when preparing ghost zones.
     * **Restriction:**
-Only applicable when adopting the adaptive timestep
+Only applicable when adopting the adaptive timestep integration
 (i.e., [[OPT__DT_LEVEL | Runtime-Parameters:-Timestep#OPT__DT_LEVEL]]=2/3).
 
 <a name="OPT__FLU_INT_SCHEME"></a>
-* #### `OPT__FLU_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; []
+* #### `OPT__FLU_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; [-1]
     * **Description:**
+Interpolation scheme for preparing the ghost zones of the fluid solver.
     * **Restriction:**
 
 <a name="OPT__REF_FLU_INT_SCHEME"></a>
-* #### `OPT__REF_FLU_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; []
+* #### `OPT__REF_FLU_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; [-1]
     * **Description:**
+Interpolation scheme for computing the fluid variables on the newly refined patches.
     * **Restriction:**
 
 <a name="OPT__POT_INT_SCHEME"></a>
-* #### `OPT__POT_INT_SCHEME` &ensp; (only 4 & 5 in [Supported interpolation schemes](#INT_TABLE)) &ensp; []
+* #### `OPT__POT_INT_SCHEME` &ensp; (only 4 & 5 in [Supported interpolation schemes](#INT_TABLE)) &ensp; [5]
     * **Description:**
+Interpolation scheme for preparing the ghost-zone potential for the Poisson solver.
     * **Restriction:**
 
 <a name="OPT__RHO_INT_SCHEME"></a>
-* #### `OPT__RHO_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; []
+* #### `OPT__RHO_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; [4]
     * **Description:**
+Interpolation scheme for preparing the ghost-zone mass density for the Poisson solver.
     * **Restriction:**
 
 <a name="OPT__GRA_INT_SCHEME"></a>
-* #### `OPT__GRA_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; []
+* #### `OPT__GRA_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; [5]
     * **Description:**
+Interpolation scheme for preparing the ghost-zone potential for computing the
+gravitational acceleration.
     * **Restriction:**
 
 <a name="OPT__REF_POT_INT_SCHEME"></a>
-* #### `OPT__REF_POT_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; []
+* #### `OPT__REF_POT_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; [5]
     * **Description:**
+Interpolation scheme for computing the gravitational potential on the newly refined patches.
     * **Restriction:**
 
 <a name="INT_MONO_COEFF"></a>
 * #### `INT_MONO_COEFF` &ensp; (1.0 &#8804; input &#8804; 4.0) &ensp; [2.0]
     * **Description:**
+Slope limiter coefficient for ensuring monotonicity in interpolation.
+The interpolation results become more diffusive (and presumably also more stable)
+when adopting a smaller value.
     * **Restriction:**
 
 
