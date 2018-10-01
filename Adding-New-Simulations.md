@@ -77,7 +77,7 @@ For details see
 (only necessary when enabling
 [[PARTICLE | Installation:-Simulation Options#PARTICLE]]):
 
-    * Specify a particles initialization function.
+    * Specify a particle initialization function.
         1. Define the function `Par_Init_ByFunction_YourProblem()`.
 For details see
 [[Setting IC from Analytical Functions &#8212; Particles | Initial-Conditions#IC-Func-Particles]].
