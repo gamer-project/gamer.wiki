@@ -33,15 +33,15 @@ Other related parameters:
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="PAR_INIT"></a>
-* #### `PAR_INIT` &ensp; (1=function, 2=restart, 3="PAR_START" file) &ensp; [none]
+* #### `PAR_INIT` &ensp; (1=function, 2=restart, 3=`PAR_IC` file) &ensp; [none]
     * **Description:**
 Initialization methods for particles.
-`PAR_INIT=1`: using a particle initialization function &#8212; see
-[[Setting IC from Analytical Functions -- Particles | Initial Conditions#IC-Func-Particles]].
+`PAR_INIT=1`: using a particle initialization function; see
+[[Setting IC from Analytical Functions &#8212; Particles | Initial Conditions#IC-Func-Particles]].
 `PAR_INIT=2`:
 [[restarting from a simulation snapshot | Running the Code#restarting-from-a-snapshot]].
-`PAR_INIT=3`: loading a binary file named "PAR_IC" &#8212; see
-[[Setting IC from Files -- Particles | Initial Conditions#IC-File-Particles]].
+`PAR_INIT=3`: loading a binary file named `PAR_IC`; see
+[[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]].
     * **Restriction:**
 It will be automatically reset to `PAR_INIT=2` when adopting
 [[OPT__INIT | Initial Conditions#OPT__INIT ]]=2.
