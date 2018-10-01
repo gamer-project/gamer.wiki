@@ -213,7 +213,27 @@ See also
 
 <a name="IC-File-Grids"></a>
 ### Grids
-TBF.
+Set [OPT__INIT](#OPT__INIT)=3 to load the grid initial condition from a
+uniform-mesh binary file named `UM_IC`. This file will be used to initialize
+the simulation as if the entire computational domain is _fully refined_
+to the AMR level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL). The dimension of
+this uniform-mesh file can be either
+`[NFIELD][NZ][NY][NX]` (for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=1) or
+`[NZ][NY][NX][NFIELD]` (for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=2), where
+`NFIELD` is the number of fluid fields set by [OPT__UM_IC_NVAR](#OPT__UM_IC_NVAR)
+and `NX/Y/Z` are the grid dimensions (i.e., number of cells) along the x/y/z
+directions, respectively. Since `UM_IC` stores the initial condition of a uniform
+mesh on level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL), one must ensure that
+
+* `NX`=[[NX0_TOT_X | Runtime-Parameters:-General#NX0_TOT_X]]*2^[OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
+* `NY`=[[NX0_TOT_Y | Runtime-Parameters:-General#NX0_TOT_Y]]*2^[OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
+* `NZ`=[[NX0_TOT_Z | Runtime-Parameters:-General#NX0_TOT_Z]]*2^[OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
+
+For example,
+OPT__UM_IC_DOWNGRADE
+OPT__UM_IC_REFINE
+OPT__UM_IC_LOAD_NRANK
+
 
 <a name="IC-File-Particles"></a>
 ### Particles
@@ -287,6 +307,9 @@ See [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
 * #### `OPT__UM_IC_NVAR` &ensp; (0 &#8804; input < total number of gas fields) &ensp; [total number of gas fields]
     * **Description:**
 Number of fluid variables stored in the uniform-mesh initial condition file.
+The default value is
+5+[[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]]
+for [[MODEL | Installation: Simulation-Options#MODEL]]=HYDRO.
 See [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
     * **Restriction:**
 
