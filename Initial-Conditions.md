@@ -237,10 +237,16 @@ for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=1 and
 `[384][256][128][6]` for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=2,
 assuming the array indices are row-major.
 
+When enabling [OPT__UM_IC_DOWNGRADE](#OPT__UM_IC_DOWNGRADE), the initialization routine
+will derefine grids from level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL) to 0
+to remove patches not satisfying any refinement criterion.
+When enabling [OPT__UM_IC_REFINE](#OPT__UM_IC_REFINE), the initialization routine
+will refine grids from level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL) to
+[[ MAX_LEVEL | Runtime-Parameters:-Refinement#MAX_LEVEL]]
+to add patches satisfying any refinement criterion.
 
-OPT__UM_IC_DOWNGRADE
-OPT__UM_IC_REFINE
-OPT__UM_IC_LOAD_NRANK
+The initial condition file `UM_IC` can be loaded concurrently by multiple
+MPI processes. See [OPT__UM_IC_LOAD_NRANK](#OPT__UM_IC_LOAD_NRANK).
 
 
 <a name="IC-File-Particles"></a>
@@ -266,6 +272,7 @@ Parameters described on this page:
 [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT), &nbsp;
 [OPT__UM_IC_DOWNGRADE](#OPT__UM_IC_DOWNGRADE), &nbsp;
 [OPT__UM_IC_REFINE](#OPT__UM_IC_REFINE), &nbsp;
+[OPT__UM_IC_LOAD_NRANK](#OPT__UM_IC_LOAD_NRANK), &nbsp;
 [OPT__INIT_RESTRICT](#OPT__INIT_RESTRICT), &nbsp;
 [INIT_SUBSAMPLING_NCELL](#INIT_SUBSAMPLING_NCELL) &nbsp;
 
@@ -343,6 +350,16 @@ Refine the uniform-mesh initial condition data from level `OPT__UM_IC_LEVEL` to
 [[MAX_LEVEL | Runtime Parameters:-Refinement#MAX_LEVEL]] for cells satisfying the adopted
 refinement criteria.
 See [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
+    * **Restriction:**
+
+<a name="OPT__UM_IC_LOAD_NRANK"></a>
+* #### `OPT__UM_IC_LOAD_NRANK` &ensp; (>0) &ensp; [1]
+    * **Description:**
+Number of parallel I/O for loading the uniform-mesh initial condition file.
+Specifically, it allows `OPT__UM_IC_LOAD_NRANK` MPI processes to load the
+initial condition file concurrently. But the actually achieved parallel I/O
+depends on the system specifications.
+See also [Setting IC from Files &#8212; Grids](#IC-File-Grids).
     * **Restriction:**
 
 <a name="OPT__INIT_RESTRICT"></a>
