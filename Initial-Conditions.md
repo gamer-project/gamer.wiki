@@ -235,6 +235,7 @@ Parameters described on this page:
 [OPT__RESTART_RESET](#OPT__RESTART_RESET), &nbsp;
 [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL), &nbsp;
 [OPT__UM_IC_NVAR](#OPT__UM_IC_NVAR), &nbsp;
+[OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT), &nbsp;
 [OPT__UM_IC_DOWNGRADE](#OPT__UM_IC_DOWNGRADE), &nbsp;
 [OPT__UM_IC_REFINE](#OPT__UM_IC_REFINE), &nbsp;
 [OPT__INIT_RESTRICT](#OPT__INIT_RESTRICT), &nbsp;
@@ -242,6 +243,8 @@ Parameters described on this page:
 
 Other related parameters:
 [[PAR_INIT | Particles#PAR_INIT]], &nbsp;
+[[PAR_IC_FORMAT | Particles#PAR_IC_FORMAT]], &nbsp;
+[[PAR_IC_MASS | Particles#PAR_IC_MASS]], &nbsp;
 [[OPT__INIT_GRID_WITH_OMP | MPI and OpenMP#OPT__INIT_GRID_WITH_OMP]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
@@ -276,32 +279,39 @@ simulation starts over again.
 <a name="OPT__UM_IC_LEVEL"></a>
 * #### `OPT__UM_IC_LEVEL` &ensp; (0 &#8804; input < [[NLEVEL | Installation:-Simulation Options#NLEVEL]]) &ensp; [0]
     * **Description:**
-AMR level corresponding to the input uniform-mesh file.
-See [Setting IC from Files -- Grids](#IC-File-Grids) for details.
+AMR level corresponding to the uniform-mesh initial condition file.
+See [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
     * **Restriction:**
 
 <a name="OPT__UM_IC_NVAR"></a>
 * #### `OPT__UM_IC_NVAR` &ensp; (0 &#8804; input < total number of gas fields) &ensp; [total number of gas fields]
     * **Description:**
-Number of fluid variables stored in the input uniform-mesh file.
-See [Setting IC from Files -- Grids](#IC-File-Grids) for details.
+Number of fluid variables stored in the uniform-mesh initial condition file.
+See [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
+    * **Restriction:**
+
+<a name="OPT__UM_IC_FORMAT"></a>
+* #### `OPT__UM_IC_FORMAT` &ensp; (1=[v][z][y][x], 2=[z][y][x][v]; row-major and v=field) &ensp; [1]
+    * **Description:**
+Data format of the uniform-mesh initial condition file. See
+[Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
     * **Restriction:**
 
 <a name="OPT__UM_IC_DOWNGRADE"></a>
 * #### `OPT__UM_IC_DOWNGRADE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-Downgrade (i.e. derefine) the input uniform-mesh data for cells
+Downgrade (i.e. derefine) the uniform-mesh initial condition data for cells
 not satisfying any refinement criteria.
-See [Setting IC from Files -- Grids](#IC-File-Grids) for details.
+See [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
     * **Restriction:**
 
 <a name="OPT__UM_IC_REFINE"></a>
 * #### `OPT__UM_IC_REFINE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-Refine the input uniform-mesh data from level `OPT__UM_IC_LEVEL` to
+Refine the uniform-mesh initial condition data from level `OPT__UM_IC_LEVEL` to
 [[MAX_LEVEL | Runtime Parameters:-Refinement#MAX_LEVEL]] for cells satisfying the adopted
 refinement criteria.
-See [Setting IC from Files -- Grids](#IC-File-Grids) for details.
+See [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
     * **Restriction:**
 
 <a name="OPT__INIT_RESTRICT"></a>
@@ -326,8 +336,6 @@ Only applicable when adopting [OPT__INIT](#OPT__INIT)=1.
 
 
 ## Remarks
-
-TBF.
 
 
 <br>
