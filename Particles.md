@@ -73,7 +73,8 @@ for details.
     * **Description:**
 Assigning this particle mass to all particles when adopting
 [PAR_INIT](#PAR_INIT)=3. Note that when enabling this functionality (by setting `PAR_IC_MASS`&#8805;0.0),
-the particle IC file `PAR_IC` should not include the partilce mass data. See also
+the particle initial condition file `PAR_IC` should not include the particle mass data.
+See also
 [[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]].
     * **Restriction:**
 
