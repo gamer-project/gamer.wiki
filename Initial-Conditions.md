@@ -250,12 +250,12 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 * #### `OPT__INIT` &ensp; (1=function, 2=restart, 3=`UM_IC` file) &ensp; [none]
     * **Description:**
 Grid initialization method.
-`OPT__INIT=1`: using analytical functions &#8212; see
-[Setting IC from Analytical Functions -- Grids](#IC-Func-Grids).
+`OPT__INIT=1`: using analytical functions; see
+[Setting IC from Analytical Functions &#8212; Grids](#IC-Func-Grids).
 `OPT__INIT=2`:
 [[restarting from a simulation snapshot | Running-the-Code#restarting-from-a-snapshot]].
-`OPT__INIT=3`: loading a uniform-mesh binary file named `UM_IC` &#8212; see
-[Setting IC from Files -- Grids](#IC-File-Grids).
+`OPT__INIT=3`: loading a uniform-mesh binary file named `UM_IC`; see
+[Setting IC from Files &#8212; Grids](#IC-File-Grids).
     * **Restriction:**
 
 <a name="RESTART_LOAD_NRANK"></a>
