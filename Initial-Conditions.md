@@ -217,19 +217,27 @@ Set [OPT__INIT](#OPT__INIT)=3 to load the grid initial condition from a
 uniform-mesh binary file named `UM_IC`. This file will be used to initialize
 the simulation as if the entire computational domain is _fully refined_
 to the AMR level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL). The dimension of
-this uniform-mesh file can be either
+this uniform-mesh file (assuming a row-major array) can be either
 `[NFIELD][NZ][NY][NX]` (for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=1) or
 `[NZ][NY][NX][NFIELD]` (for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=2), where
 `NFIELD` is the number of fluid fields set by [OPT__UM_IC_NVAR](#OPT__UM_IC_NVAR)
 and `NX/Y/Z` are the grid dimensions (i.e., number of cells) along the x/y/z
-directions, respectively. Since `UM_IC` stores the initial condition of a uniform
-mesh on level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL), one must ensure that
+directions, respectively. Since `UM_IC` should store the initial condition of
+a uniform mesh corresponding to level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL),
+one must ensure that
 
 * `NX`=[[NX0_TOT_X | Runtime-Parameters:-General#NX0_TOT_X]]*2^[OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
 * `NY`=[[NX0_TOT_Y | Runtime-Parameters:-General#NX0_TOT_Y]]*2^[OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
 * `NZ`=[[NX0_TOT_Z | Runtime-Parameters:-General#NX0_TOT_Z]]*2^[OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
 
-For example,
+For example, for `NX0_TOT_X=16`, `NX0_TOT_Y=32`, `NX0_TOT_Z=48`, `OPT__UM_IC_LEVEL=3`, and
+`NCOMP_PASSIVE_USER=1`, `UM_IC` should have the dimension
+`[5+1][48*2^3][32*2^3][16*2^3]=[6][384][256][128]`
+for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=1 and
+`[384][256][128][6]` for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=2,
+assuming the array indices are row-major.
+
+
 OPT__UM_IC_DOWNGRADE
 OPT__UM_IC_REFINE
 OPT__UM_IC_LOAD_NRANK
