@@ -247,7 +247,7 @@ Other related parameters:
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="OPT__INIT"></a>
-* #### `OPT__INIT` &ensp; (1=function, 2=restart, 3="UM_IC" file) &ensp; [none]
+* #### `OPT__INIT` &ensp; (1=function, 2=restart, 3=`UM_IC` file) &ensp; [none]
     * **Description:**
 Grid initialization method.
 `OPT__INIT=1`: using analytical functions &#8212; see
