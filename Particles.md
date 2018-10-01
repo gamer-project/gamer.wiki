@@ -13,6 +13,8 @@ Related options:
 Parameters described on this page:
 [PAR_INIT](#PAR_INIT), &nbsp;
 [PAR_NPAR](#PAR_NPAR), &nbsp;
+[PAR_IC_FORMAT](#PAR_IC_FORMAT), &nbsp;
+[PAR_IC_MASS](#PAR_IC_MASS), &nbsp;
 [PAR_INTERP](#PAR_INTERP), &nbsp;
 [PAR_INTEG](#PAR_INTEG), &nbsp;
 [PAR_IMPROVE_ACC](#PAR_IMPROVE_ACC), &nbsp;
@@ -56,6 +58,11 @@ must be consistent with the number of particles loaded from an initial
 condition file (e.g., for [PAR_INIT](#PAR_INIT)=3 and test problems
 with their own particle initializers);
 useless when restarting from a snapshot (i.e., [PAR_INIT](#PAR_INIT)=2).
+
+<a name="PAR_IC_FORMAT"></a>
+* #### `PAR_IC_FORMAT` &ensp; (1=[attribute][id], 2=[id][attribute]; row-major) &ensp; [1]
+    * **Description:**
+    * **Restriction:**
 
 <a name="PAR_INTERP"></a>
 * #### `PAR_INTERP` &ensp; (1=NGP, 2=CIC, 3=TSC) &ensp; [2]
