@@ -80,12 +80,15 @@ void SetGridIC( real fluid[], const double x, const double y, const double z, co
 } // FUNCTION : SetGridIC
 ```
 
-If the IC does not have an analytical form and relies on table
+If the IC does not have an analytical form and relies on the table
 interpolation, one can use the helper functions
 `Aux_LoadTable()` to load text tables from the disk and
 `Mis_InterpolateFromTable()` to conduct linear interpolation.
 See `src/TestProblem/Hydro/ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp`
 for an example.
+
+See also
+[[ Add Problem-specific Grid Fields and Particle Attributes | Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes ]] for adding user-defined fluid fields.
 
 **Caution: when enabling [[OPENMP | Installation:-Simulation Options#OPENMP]],
 the grid IC function must be thread-safe** since it will be invoked by
@@ -203,7 +206,7 @@ void Par_Init_ByFunction( const long NPar_ThisRank, const long NPar_AllRank,
 ```
 
 See also
-[[ Add Problem-specific Grid Fields and Particle Attributes | Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes ]] for adding user-defind particle attributes.
+[[ Add Problem-specific Grid Fields and Particle Attributes | Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes ]] for adding user-defined particle attributes.
 
 
 ## Setting IC from Files
