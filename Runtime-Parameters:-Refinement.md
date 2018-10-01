@@ -49,7 +49,8 @@ Parameters described on this page:
 [OPT__MEMORY_POOL](#OPT__MEMORY_POOL) &nbsp;
 
 Other related parameters:
-[[OPT__UM_START_REFINE | Initial Conditions#OPT__UM_START_REFINE]], &nbsp;
+[[OPT__UM_IC_DOWNGRADE | Initial Conditions#OPT__UM_IC_DOWNGRADE]], &nbsp;
+[[OPT__UM_IC_REFINE | Initial Conditions#OPT__UM_IC_REFINE]], &nbsp;
 [[OPT__CK_REFINE | Runtime Parameters:-Miscellaneous#OPT__CK_REFINE]], &nbsp;
 [[Interpolation Schemes | Runtime Parameters:-Interpolation]] &nbsp;
 
