@@ -62,6 +62,19 @@ useless when restarting from a snapshot (i.e., [PAR_INIT](#PAR_INIT)=2).
 <a name="PAR_IC_FORMAT"></a>
 * #### `PAR_IC_FORMAT` &ensp; (1=[attribute][id], 2=[id][attribute]; row-major) &ensp; [1]
     * **Description:**
+Data format of the particle initial condition file `PAR_IC` used by
+[PAR_INIT](#PAR_INIT)=3. See
+[[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]]
+for details.
+    * **Restriction:**
+
+<a name="PAR_IC_MASS"></a>
+* #### `PAR_IC_MASS` &ensp; (&#8805;0.0; <0.0 &#8594; off) &ensp; [-1.0]
+    * **Description:**
+Assigning this particle mass to all particles when adopting
+[PAR_INIT](#PAR_INIT)=3. Note that when enabling this functionality (by setting `PAR_IC_MASS`&#8805;0.0),
+the particle IC file `PAR_IC` should not include the partilce mass data. See also
+[[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]].
     * **Restriction:**
 
 <a name="PAR_INTERP"></a>
