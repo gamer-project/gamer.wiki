@@ -232,12 +232,45 @@ one must ensure that
 * `NY`=[[NX0_TOT_Y | Runtime-Parameters:-General#NX0_TOT_Y]]*2^[OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
 * `NZ`=[[NX0_TOT_Z | Runtime-Parameters:-General#NX0_TOT_Z]]*2^[OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
 
-For example, for `NX0_TOT_X=16`, `NX0_TOT_Y=32`, `NX0_TOT_Z=48`, `OPT__UM_IC_LEVEL=3`, and
-`NCOMP_PASSIVE_USER=1`, `UM_IC` should have the dimension
-`[5+1][48*2^3][32*2^3][16*2^3]=[6][384][256][128]`
+For example, for `NX0_TOT_X=16`, `NX0_TOT_Y=32`, `NX0_TOT_Z=48`, `OPT__UM_IC_LEVEL=1`, and
+`NCOMP_PASSIVE_USER=0`, `UM_IC` should have the dimension
+`[5+0][48*2^1][32*2^1][16*2^1]=[5][96][64][32]`
 for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=1 or
-`[384][256][128][6]` for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=2,
-assuming the array indices are row-major.
+`[96][64][32][5]` for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=2,
+assuming the array indices are row-major. The following C++ example
+sets up a static and uniform gas with mass density of 1
+and total energy density of 2 (assuming [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=1).
+
+```c++
+#include <cstdio>
+
+int main()
+{
+   const int NX     = 32;
+   const int NY     = 64;
+   const int NZ     = 96;
+   const int NFIELD = 5;
+
+   float (*IC)[NZ][NY][NX] = new float [NFIELD][NZ][NY][NX];
+
+   for (int k=0; k<NZ; k++)
+   for (int j=0; j<NY; j++)
+   for (int i=0; i<NX; i++)
+   {
+      IC[0][k][j][i] = 1.0;   // mass density
+      IC[1][k][j][i] = 0.0;   // momentum density x
+      IC[2][k][j][i] = 0.0;   // momentum density y
+      IC[3][k][j][i] = 0.0;   // momentum density z
+      IC[4][k][j][i] = 2.0;   // total energy density
+   }
+
+   FILE *File = fopen( "UM_IC", "wb" );
+   fwrite( IC, sizeof(float), NFIELD*NZ*NY*NX, File );
+   fclose( File );
+
+   delete [] IC;
+}
+```
 
 The entire computational domain will always be first fully refined to the
 AMR level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL). After that, if
