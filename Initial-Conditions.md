@@ -285,6 +285,11 @@ in the regions satisfying any refinement criterion.
 The initial condition file `UM_IC` can be loaded concurrently by multiple
 MPI processes using [OPT__UM_IC_LOAD_NRANK](#OPT__UM_IC_LOAD_NRANK).
 
+**Caution: [OPT__INIT](#OPT__INIT)=3 does not fully support
+user-defined passively advected scalars (i.e.,
+[[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]]>0) yet.
+[[Ask developers for help | Home#need-helps]] if needed.**
+
 
 <a name="IC-File-Particles"></a>
 ### Particles
