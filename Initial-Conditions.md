@@ -214,9 +214,11 @@ See also
 <a name="IC-File-Grids"></a>
 ### Grids
 Set [OPT__INIT](#OPT__INIT)=3 to load the grid initial condition from a
-uniform-mesh binary file named `UM_IC`. This file will be used to initialize
-the simulation as if the entire computational domain is _fully refined_
-to the AMR level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL). The dimension of
+uniform-mesh binary file named `UM_IC`. This file will be used to provide the
+initial grid data of the entire computational domain _fully refined_
+to the AMR level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
+(but see also [OPT__UM_IC_DOWNGRADE](#OPT__UM_IC_DOWNGRADE) and
+[OPT__UM_IC_REFINE](#OPT__UM_IC_REFINE) described below). The dimension of
 this uniform-mesh file (assuming a row-major array) can be either
 `[NFIELD][NZ][NY][NX]` (for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=1) or
 `[NZ][NY][NX][NFIELD]` (for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=2), where
@@ -233,20 +235,22 @@ one must ensure that
 For example, for `NX0_TOT_X=16`, `NX0_TOT_Y=32`, `NX0_TOT_Z=48`, `OPT__UM_IC_LEVEL=3`, and
 `NCOMP_PASSIVE_USER=1`, `UM_IC` should have the dimension
 `[5+1][48*2^3][32*2^3][16*2^3]=[6][384][256][128]`
-for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=1 and
+for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=1 or
 `[384][256][128][6]` for [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT)=2,
 assuming the array indices are row-major.
 
-When enabling [OPT__UM_IC_DOWNGRADE](#OPT__UM_IC_DOWNGRADE), the initialization routine
-will derefine grids from level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL) to 0
-to remove patches not satisfying any refinement criterion.
-When enabling [OPT__UM_IC_REFINE](#OPT__UM_IC_REFINE), the initialization routine
-will refine grids from level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL) to
+The entire computational domain will always be first fully refined to the
+AMR level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL). After that, if
+[OPT__UM_IC_DOWNGRADE](#OPT__UM_IC_DOWNGRADE) is enabled, the initialization
+routine will remove grids on levels 1 &#8212; [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
+that do not satisfy any refinement criterion.
+Also, if [OPT__UM_IC_REFINE](#OPT__UM_IC_REFINE) is enabled, the initialization
+routine will add grids to levels [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)+1 &#8212;
 [[ MAX_LEVEL | Runtime-Parameters:-Refinement#MAX_LEVEL]]
-to add patches satisfying any refinement criterion.
+in the regions satisfying any refinement criterion.
 
 The initial condition file `UM_IC` can be loaded concurrently by multiple
-MPI processes. See [OPT__UM_IC_LOAD_NRANK](#OPT__UM_IC_LOAD_NRANK).
+MPI processes using [OPT__UM_IC_LOAD_NRANK](#OPT__UM_IC_LOAD_NRANK).
 
 
 <a name="IC-File-Particles"></a>
