@@ -214,7 +214,7 @@ See also
 <a name="IC-File-Grids"></a>
 ### Grids
 Set [OPT__INIT](#OPT__INIT)=3 to load the grid initial condition from a
-uniform-mesh binary file named `UM_IC`. This file will be used to provide the
+uniform-mesh binary file named **`UM_IC`**. This file will be used to provide the
 initial grid data of the entire computational domain _fully refined_
 to the AMR level [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)
 (but see also [OPT__UM_IC_DOWNGRADE](#OPT__UM_IC_DOWNGRADE) and
@@ -293,7 +293,64 @@ user-defined passively advected scalars (i.e.,
 
 <a name="IC-File-Particles"></a>
 ### Particles
-TBF.
+
+Set [[PAR_INIT | Particles#PAR_INIT]]=3 to load the particle initial condition
+from a binary file named **`PAR_IC`**. The dimension of this file (assuming a
+row-major array) can be either
+`[NUM_ATTRIBUTE][NUM_PARTICLE]` (for [[PAR_IC_FORMAT | Particles#par_ic_format]]=1) or
+`[NUM_PARTICLE][NUM_ATTRIBUTE]` (for [[PAR_IC_FORMAT | Particles#par_ic_format]]=2), where
+`NUM_ATTRIBUTE` is the number of particle attributes to be loaded
+and `NUM_PARTICLE` is the total number of particles
+(i.e., [[PAR_NPAR | Particles#par_npar]]).
+`NUM_ATTRIBUTE` is currently fixed to 7 (i.e., particle mass, position x/y/z,
+and velocity x/y/z) when [[PAR_IC_MASS | Particles#par_ic_mass]] is off
+and 6 when [[PAR_IC_MASS | Particles#par_ic_mass]]&#8805;0.0.
+For the latter, the file `PAR_IC` should not store the particle mass data
+since all particles will share the same particle mass
+[[PAR_IC_MASS | Particles#par_ic_mass]].
+The following C++ example constructs a particle initial condition
+file with 1000 particles (assuming [[PAR_IC_MASS | Particles#par_ic_mass]]<0
+and [[PAR_IC_FORMAT | Particles#par_ic_format]]=1).
+
+```c++
+#include <cstdio>
+
+int main()
+{
+   const int NUM_PARTICLE  = 1000;
+   const int NUM_ATTRIBUTE = 7;
+
+   float (*ParIC)[NUM_PARTICLE] = new float [NUM_ATTRIBUTE][NUM_PARTICLE];
+
+   for (int p=0; p<NUM_PARTICLE; p++)
+   {
+     // replace the following lines by your particle initial condition
+      ParIC[0][p] = 1.1;   // mass
+      ParIC[1][p] = 2.2;   // position x
+      ParIC[2][p] = 3.3;   // position y
+      ParIC[3][p] = 4.4;   // position z
+      ParIC[4][p] = 5.5;   // velocity x
+      ParIC[5][p] = 6.6;   // velocity y
+      ParIC[6][p] = 7.7;   // velocity z
+   }
+
+   FILE *File = fopen( "PAR_IC", "wb" );
+   fwrite( ParIC, sizeof(float), NUM_PARTICLE*NUM_ATTRIBUTE, File );
+   fclose( File );
+
+   delete [] ParIC;
+}
+```
+
+Note that it is not required to adopt [OPT__INIT](#OPT__INIT)=3 and
+[[PAR_INIT | Particles#PAR_INIT]]=3 at the same time. In other words,
+it is perfectly fine to set the grid initial condition from an analytical
+function and load the particle initial condition from a file (and vice versa).
+
+**Caution: [[PAR_INIT | Particles#PAR_INIT]]=3 does not support
+user-defined particle attributes (i.e.,
+[[PAR_NATT_USER | Installation: Simulation-Options#PAR_NATT_USER]]>0) yet.
+[[Ask developers for help | Home#need-helps]] if needed.**
 
 
 ## Compilation Options
