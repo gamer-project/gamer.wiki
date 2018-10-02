@@ -151,7 +151,27 @@ Only applicable to the wave dark matter simulations
 ## Remarks
 
 ### External Acceleration/Potential
-TBF.
+For adding an external acceleration, set [OPT__GRAVITY_TYPE](#OPT__GRAVITY_TYPE)=2/3
+and then edit the source file `src/SelfGravity/GPU_Gravity/CUPOT_ExternalAcc.cu`.
+Optionally, one can edit the source file `src/SelfGravity/Init_ExternalAcc.cpp` to set up
+the auxiliary array `ExtAcc_AuxArray[]`. This array will be passed to `CUPOT_ExternalAcc()`
+as the input array `UserArray[]`.
+
+Adding an external potential can be done in a similar way.
+Enable [OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT) and then edit the source file `src/SelfGravity/GPU_Poisson/CUPOT_ExternalPot.cu`. Optionally, one can edit the source file `src/SelfGravity/Init_ExternalPot.cpp` to set up
+the auxiliary array `ExtPot_AuxArray[]`. This array will be passed to `CUPOT_ExternalPot()`
+as the input array `UserArray[]`.
+
+Note that both the routines `CUPOT_ExternalAcc()` and `CUPOT_ExternalPot()` can be applied
+to CPU-only simulations directly. They will be simply renamed as `CPU_ExternalAcc()` and
+`CPU_ExternalPot()`, respectively. So one does not need to write redundant codes for
+CPU and GPU runs separately.
+
+**Caution: external potential is currently only applicable to the wave dark matter simulations
+(i.e., [[MODEL | Installation: Simulation-Options#MODEL]]=ELBDM). Hydrodynamic simulations
+(i.e., [[MODEL | Installation: Simulation-Options#MODEL]]=HYDRO) only supports
+external acceleration.**
+
 
 <br>
 
