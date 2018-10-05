@@ -28,5 +28,5 @@ parallel scalability and supports a rich set of physics modules.
 ### Need Helps?
 * Project leader: Hsi-Yu Schive (hyschive@phys.ntu.edu.tw)
 * Mailing list: [GAMER Google Group](https://groups.google.com/forum/#!forum/gamer-amr)
-* Live Chat: [GAMER Slack](https://join.slack.com/t/gamer-project/shared_invite/enQtNDQ5MTU3ODU5ODcyLWQ2ZTIzMzAyOTA5YzhiY2M1ODc5NDg5ZmRjNTMxNWMyNWQyMjY4NDg3NDFmNDhiMGViMWY0YzBiZjUxZjc0OTQ)
+* Live chat: [GAMER Slack](https://join.slack.com/t/gamer-project/shared_invite/enQtNDQ5MTU3ODU5ODcyLWQ2ZTIzMzAyOTA5YzhiY2M1ODc5NDg5ZmRjNTMxNWMyNWQyMjY4NDg3NDFmNDhiMGViMWY0YzBiZjUxZjc0OTQ)
 * Code papers: [GAMER-2](https://arxiv.org/abs/1712.07070) <a name="CODE_PAPER"></a>, [GAMER-MHD](http://iopscience.iop.org/article/10.3847/1538-4365/aac49e/meta) <a name="MHD_PAPER"></a> 
