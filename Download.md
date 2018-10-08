@@ -15,6 +15,8 @@ to the latest version, move to the code directory and type
 > git pull
 ```
 
+See [guides.github.com](https://guides.github.com/) for guides to git and GitHub.
+
 ### Caution
 
 To validate whether the downloaded code correctly retains the symbolic links
