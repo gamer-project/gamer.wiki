@@ -31,6 +31,9 @@ See step 1 in
 [[Quick Start: 1D Shock Tube -- Hybrid OpenMP/GPU | Quick-Start:-1D-Shock-Tube#hybrid-openmpgpu]]
 about how to set `GPU_ARCH`.
 
+**Caution: to enable MPI, one must comment out `SIMU_OPTION += -DSERIAL` and set
+`SIMU_OPTION += -DLOAD_BALANCE=HILBERT`.**
+
 #### MPI compiler:
 ``` makefile
 #CXX = g++                      # comment out the serial compiler
