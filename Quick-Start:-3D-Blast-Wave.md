@@ -26,6 +26,7 @@ SIMU_OPTION += -DGPU_ARCH=KEPLER
 #SIMU_OPTION += -DSERIAL
 SIMU_OPTION += -DLOAD_BALANCE=HILBERT
 SIMU_OPTION += -DOPENMP
+SIMU_OPTION += -DSUPPORT_HDF5
 ```
 See step 1 in
 [[Quick Start: 1D Shock Tube -- Hybrid OpenMP/GPU | Quick-Start:-1D-Shock-Tube#hybrid-openmpgpu]]
