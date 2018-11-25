@@ -146,10 +146,13 @@ ten-core CPUs and GPUs, and different OpenMP threads of the same MPI process
 to use different CPU cores of the same CPU.
 
 Depending on the system specifications, it might be beneficial to allow
-multiple MPI processes to access the same GPU. For instance, for the example
-above, you could adopt 32 MPI processes and 5 OpenMP threads. This will allow
-two MPI processes to share the same GPUs while still allow different OpenMP
-threads of the same MPI process to use different CPU cores of the same CPU.
+multiple MPI processes to access the same GPU. Using CUDA
+[Multi-Process Service (MPS)](https://docs.nvidia.com/deploy/pdf/CUDA_Multi_Process_Service_Overview.pdf)
+is recommended for this case and may boost the performance further.
+For instance, for the example above, you could adopt 32 MPI processes and
+5 OpenMP threads. This will allow two MPI processes to share the same GPUs
+while still allow different OpenMP threads of the same MPI process to use
+different CPU cores of the same CPU.
 See also [[Set and Validate GPU IDs | GPU#set-and-validate-gpu-ids]].
 
 Please also check
