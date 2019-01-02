@@ -8,11 +8,23 @@ To download the code, you will need to install
 > git clone https://github.com/gamer-project/gamer
 ```
 
-If you have downloaded the code previously and want to update
-to the latest version, move to the code directory and type
+By default, you will be using the development version after `git clone`.
+If you would like to switch to the stable version, type
 
 ```bash
-> git pull
+> git checkout stable
+```
+
+If you have downloaded the code previously and want to update
+to the latest development or stable version, move to the code directory and type
+one of the following commands
+
+```bash
+# for the development version
+> git pull origin master
+
+# for the stable version
+> git pull origin stable
 ```
 
 See [guides.github.com](https://guides.github.com/) for guides to git and GitHub.
