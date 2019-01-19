@@ -90,7 +90,7 @@ Record__Dump        Record__Performance  Xline_y0.000_z0.000_000001  Xline_y0.00
 ```
 
 8\. Plot a 1D text data file. You can use the sample [gnuplot](http://www.gnuplot.info)
-script `plot.gpt`.
+script `plot.gpt` (replace `display` by other image viewers if necessary).
 ``` bash
 > gnuplot plot.gpt
 > display Fig__Riemann_Density_000010.png
