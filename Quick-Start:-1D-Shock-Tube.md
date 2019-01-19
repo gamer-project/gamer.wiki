@@ -89,7 +89,7 @@ README              Record__PatchCount   Xline_y0.000_z0.000_000000  Xline_y0.00
 Record__Dump        Record__Performance  Xline_y0.000_z0.000_000001  Xline_y0.000_z0.000_000006  clean.sh
 ```
 
-8\. Plot a 1D text data file. You can use the sample gnuplot
+8\. Plot a 1D text data file. You can use the sample [gnuplot](http://www.gnuplot.info)
 script `plot.gpt`.
 ``` bash
 > gnuplot plot.gpt
