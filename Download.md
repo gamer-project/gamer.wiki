@@ -35,11 +35,11 @@ To validate whether the downloaded code correctly retains the symbolic links
 used by GAMER, try
 
 ```bash
-> ls -l gamer/src/SelfGravity/CPU_Gravity/
+> ls -l gamer/src/SelfGravity/GPU_Gravity/
 ```
 
-Correct: `CPU_ExternalAcc.cpp -> ../GPU_Gravity/CUPOT_ExternalAcc.cu` <br/>
-Incorrect: `CPU_ExternalAcc.cpp`
+Correct: `CUPOT_ExternalAcc.cu -> ../CPU_Gravity/CPU_ExternalAcc.cpp` <br/>
+Incorrect: `CUPOT_ExternalAcc.cu`
 
-If you get incorrect results, try adding either `--config core.symlinks=true`
-or `--config core.symlinks=false` to your `git clone` command.
+Try updating `git` if you get incorrect results. Adding either `--config core.symlinks=true`
+or `--config core.symlinks=false` to your `git clone` command may also help.
