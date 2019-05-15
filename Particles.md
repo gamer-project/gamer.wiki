@@ -57,7 +57,8 @@ Must be set when [PAR_INIT](#PAR_INIT)=1/3;
 must be consistent with the number of particles loaded from an initial
 condition file (e.g., for [PAR_INIT](#PAR_INIT)=3 and test problems
 with their own particle initializers);
-useless when restarting from a snapshot (i.e., [PAR_INIT](#PAR_INIT)=2).
+useless when restarting from a snapshot (i.e., [PAR_INIT](#PAR_INIT)=2);
+**must be an integer**.
 
 <a name="PAR_IC_FORMAT"></a>
 * #### `PAR_IC_FORMAT` &ensp; (1=[attribute][id], 2=[id][attribute]; row-major) &ensp; [1]
