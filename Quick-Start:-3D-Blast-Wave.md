@@ -109,7 +109,7 @@ End_GAMER ... done
 
 7\. The code should have generated several [[log files|Outputs#log-files]]
 `Record__*`, a series of 1D text data files `Diag_*`, and a series of
-[[HDF5 snapshots | Outputs:-HDF5 Snaptshots]] `Data_*`.
+HDF5 snapshots `Data_*`.
 ```bash
 > ls
 Data_000000  Data_000005  Data_000010  Diag_000004  Diag_000009         README               Record__Note         clean.sh
