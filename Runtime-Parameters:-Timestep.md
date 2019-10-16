@@ -10,6 +10,7 @@ Related options: none
 ## Runtime Parameters
 
 Parameters described on this page:
+[DT__MAX](#DT__MAX), &nbsp;
 [DT__FLUID](#DT__FLUID), &nbsp;
 [DT__FLUID_INIT](#DT__FLUID_INIT), &nbsp;
 [DT__GRAVITY](#DT__GRAVITY), &nbsp;
@@ -32,6 +33,13 @@ Other related parameters:
 
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
+
+<a name="DT__MAX"></a>
+* #### `DT__MAX` &ensp; (&#8805;0.0; <0.0 &#8594; off) &ensp; [-1.0]
+    * **Description:**
+Maximum allowed time-step on all levels. This can be used to, for example, avoid
+too large time-steps on lower levels.
+    * **Restriction:**
 
 <a name="DT__FLUID"></a>
 * #### `DT__FLUID` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [-1.0]
