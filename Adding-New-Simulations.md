@@ -191,7 +191,7 @@ to 1 (or N if there are N new fields) in the Makefile.
 file to store the new field index. For example,
 
     ```C++
-    static int NewFieldIdx;
+    static int NewFieldIdx = Idx_Undefined;
     ```
 
     Note that some field index variables have been pre-declared in
@@ -207,15 +207,15 @@ and get the field index. For example,
     ```C++
     void AddNewField_YourProblem()
     {
-       if ( NewFieldIdx != Idx_Undefined )
+       if ( NewFieldIdx == Idx_Undefined )
           NewFieldIdx = AddField( "NewFieldLabel", NORMALIZE_YES );
     }
     ```
 
     The field label `NewFieldLabel` will be used as the name of this field
 in the output files, and the field index `NewFieldIdx` can be used to
-access the field data (see the next step). The check `if ( NewFieldIdx != Idx_Undefined )`
-is just to avoid redundant assignment to the same field index variable.
+access the field data (see the next step). The check `if ( NewFieldIdx == Idx_Undefined )`
+is just to avoid redundant assignments to the same field index variable.
 
     The second parameter should be set to either `NORMALIZE_YES` or `NORMALIZE_NO`.
 It controls whether the new field will be renormalized by the total gas density
@@ -253,9 +253,17 @@ So we only highlight the differences in each of the 4 steps above.
 1. Set [[ PAR_NATT_USER | Installation:-Simulation-Options#PAR_NATT_USER ]]
 instead in the Makefile.
 
-2. Some particle attribute index variables have also been pre-declared in
+2. Declare a global integer variable on the top of the problem source
+file to store the new field index. For example,
+
+    ```C++
+    static int NewParAttIdx = Idx_Undefined;
+    ```
+
+Note that some particle attribute index variables have been pre-declared in
 `include/Field.h` (e.g., `ParMetalFrac`, which represents the particle
-metallicity fraction).
+metallicity fraction). Whenever applicable, skip this step and use these
+pre-declared index variables directly.
 
 3.  Define a function called, for example, `AddNewParticleAttribute_YourProblem()`
 and invoke `AddParticleAttribute()` for each of the new attribute. For example,
@@ -263,7 +271,7 @@ and invoke `AddParticleAttribute()` for each of the new attribute. For example,
     ```C++
     void AddNewParticleAttribute_YourProblem()
     {
-       if ( NewParAttIdx != Idx_Undefined )
+       if ( NewParAttIdx == Idx_Undefined )
           NewParAttIdx = AddParticleAttribute( "NewParAttLabel" );
     }
     ```
