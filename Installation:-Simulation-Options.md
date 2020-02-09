@@ -29,7 +29,7 @@ sign `=`. For example, use `-DFLU_SCHEME=CTU` instead of
 ## Option List
 
 All compile-time simulation options are listed below. They are
-classified into following categories:
+classified into the following categories:
 * [Physical Modules](#physical-modules)
 * [Hydro](#hydro-options)
 * [Gravity](#gravity-options)
