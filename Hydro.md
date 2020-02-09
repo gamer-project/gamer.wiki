@@ -8,6 +8,7 @@ Related options:
 [[RSOLVER | Installation: Simulation-Options#RSOLVER]], &nbsp;
 [[DUAL_ENERGY | Installation: Simulation-Options#DUAL_ENERGY]], &nbsp;
 [[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]] &nbsp;
+[[MHD | Installation: Simulation-Options#MHD]] &nbsp;
 
 
 ## Runtime Parameters
