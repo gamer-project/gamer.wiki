@@ -29,7 +29,7 @@ sign `=`. For example, use `-DFLU_SCHEME=CTU` instead of
 ## Option List
 
 All compile-time simulation options are listed below. They are
-classified the following categories:
+classified into following categories:
 * [Physical Modules](#physical-modules)
 * [Hydro](#hydro-options)
 * [Gravity](#gravity-options)
@@ -45,7 +45,7 @@ disabled). See the "Restriction" of each option carefully.**
 ### Physical Modules
 | Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
-| <a name="MODEL"></a> MODEL  | HYDRO<br>MHD<br>ELBDM | Physical models, where ELBDM is for &psi;DM | Must be set in any cases; MHD and ELBDM are not released yet |
+| <a name="MODEL"></a> MODEL  | HYDRO<br>ELBDM | Physical models, where ELBDM is for &psi;DM | Must be set in any cases; ELBDM is not released yet |
 | <a name="GRAVITY"></a> GRAVITY | | Enable [[gravity\|Gravity]] | May need to set [[FFTW_PATH\|Installation: External Libraries]] |
 | <a name="PARTICLE"></a> PARTICLE | | Enable [[particles\|Particles]] | Must enable GRAVITY |
 | <a name="SUPPORT_GRACKLE"></a> SUPPORT_GRACKLE | | Enable [[GRACKLE\|Chemistry and Radiation]] | May need to set [[GRACKLE_PATH\|Installation: External Libraries]] |
@@ -55,11 +55,12 @@ disabled). See the "Restriction" of each option carefully.**
 
 | Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
-| <a name="FLU_SCHEME"></a> FLU_SCHEME | RTVD<br>MHM<br>MHM_RP<br>CTU | Hydro schemes. RTVD: relaxing TVD; MHM: MUSCL-Hancock; MHM_RP: VL scheme; CTU: corner transport upwind | Must be set when MODEL=HYDRO |
+| <a name="FLU_SCHEME"></a> FLU_SCHEME | RTVD<br>MHM<br>MHM_RP<br>CTU | Hydro schemes. RTVD: relaxing TVD; MHM: MUSCL-Hancock; MHM_RP: VL scheme; CTU: corner transport upwind | MHD only supports MHM_RP and CTU |
 | <a name="LR_SCHEME"></a> LR_SCHEME | PLM<br>PPM | Spatial reconstruction. PLM: piecewise linear; PPM: piecewise parabolic | Useless for FLU_SCHEME=RTVD |
-| <a name="RSOLVER"></a> RSOLVER | EXACT<br>ROE<br>HLLE<br>HLLC | Riemann solvers | Useless for FLU_SCHEME=RTVD; Exact solver is experimental |
+| <a name="RSOLVER"></a> RSOLVER | EXACT<br>ROE<br>HLLE<br>HLLC<br>HLLD | Riemann solvers | Useless for FLU_SCHEME=RTVD; EXACT is experimental; pure hydrodynamics supports EXACT/ROE/HLLE/HLLC while MHD supports ROE/HLLE/HLLD |
 | <a name="DUAL_ENERGY"></a> DUAL_ENERGY | DE_ENPY | Enable dual energy formalism | Not supported for FLU_SCHEME=RTVD |
 | <a name="NCOMP_PASSIVE_USER"></a> NCOMP_PASSIVE_USER | &#8805; 0 | Number of user-defined passive scalars | See [[here\|Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes]] for details; not supported for FLU_SCHEME=RTVD |
+| <a name="MHD"></a> MHD | | Magnetohydrodynamics | |
 
 ### Gravity Options
 -- see [[Gravity]] for the related runtime parameters and other settings
