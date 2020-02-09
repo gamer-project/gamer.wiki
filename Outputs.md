@@ -20,6 +20,7 @@ Parameters described on this page:
 [OPT__OUTPUT_BASE](#OPT__OUTPUT_BASE), &nbsp;
 [OPT__OUTPUT_POT](#OPT__OUTPUT_POT), &nbsp;
 [OPT__OUTPUT_PAR_DENS](#OPT__OUTPUT_PAR_DENS), &nbsp;
+[OPT__OUTPUT_CC_MAG](#OPT__OUTPUT_CC_MAG), &nbsp;
 [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE), &nbsp;
 [OUTPUT_STEP](#OUTPUT_STEP), &nbsp;
 [OUTPUT_DT](#OUTPUT_DT), &nbsp;
@@ -108,6 +109,13 @@ the simulation snapshots. Particle interpolation scheme is set by
 [[PAR_INTERP | Particles#PAR_INTERP ]].
     * **Restriction:**
 Only applicable when enabling [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL).
+
+<a name="OPT__OUTPUT_CC_MAG"></a>
+* #### `OPT__OUTPUT_CC_MAG` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Output the cell-centered magnetic field (**mandatory for yt analysis**).
+    * **Restriction:**
+For [[MHD | Installation: Simulation-Options#MHD]] only.
 
 <a name="OPT__OUTPUT_MODE"></a>
 * #### `OPT__OUTPUT_MODE` &ensp; (1=const step, 2=const dt, 3=dump table) &ensp; [none]
