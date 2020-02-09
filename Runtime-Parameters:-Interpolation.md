@@ -62,14 +62,14 @@ Interpolation scheme for computing the fluid variables on the newly refined patc
     * **Restriction:**
 
 <a name="OPT__MAG_INT_SCHEME"></a>
-* #### `OPT__MAG_INT_SCHEME` &ensp; (only 2, 3, 4, 6 in ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [-1]
+* #### `OPT__MAG_INT_SCHEME` &ensp; (only 2, 3, 4, 6 in ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [4]
     * **Description:**
 Interpolation scheme for preparing the ghost-zone magnetic field of the fluid solver.
     * **Restriction:**
 For [[MHD | Installation: Simulation-Options#MHD]] only.
 
 <a name="OPT__REF_MAG_INT_SCHEME"></a>
-* #### `OPT__REF_MAG_INT_SCHEME` &ensp; (only 2, 3, 4, 6 in ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [-1]
+* #### `OPT__REF_MAG_INT_SCHEME` &ensp; (only 2, 3, 4, 6 in ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [4]
     * **Description:**
 Interpolation scheme for computing the magnetic field on the newly refined patches.
     * **Restriction:**
