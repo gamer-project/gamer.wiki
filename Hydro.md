@@ -27,6 +27,7 @@ Parameters described on this page:
 [OPT__1ST_FLUX_CORR_SCHEME](#OPT__1ST_FLUX_CORR_SCHEME), &nbsp;
 [DUAL_ENERGY_SWITCH](#DUAL_ENERGY_SWITCH), &nbsp;
 [OPT__FIXUP_FLUX](#OPT__FIXUP_FLUX), &nbsp;
+[OPT__FIXUP_ELECTRIC](#OPT__FIXUP_ELECTRIC), &nbsp;
 [OPT__FIXUP_RESTRICT](#OPT__FIXUP_RESTRICT), &nbsp;
 [OPT__CORR_AFTER_ALL_SYNC](#OPT__CORR_AFTER_ALL_SYNC), &nbsp;
 [OPT__NORMALIZE_PASSIVE](#OPT__NORMALIZE_PASSIVE), &nbsp;
@@ -142,6 +143,7 @@ The number of cells corrected by this option will be recorded in the file
     * **Restriction:**
 Only applicable when adopting the compilation option
 [[FLU_SCHEME | Installation: Simulation-Options#FLU_SCHEME]]=MHM/MHM_RP/CTU.
+Not currently supported for [[MHD | Installation: Simulation-Options#MHD]].
 
 <a name="OPT__1ST_FLUX_CORR_SCHEME"></a>
 * #### `OPT__1ST_FLUX_CORR_SCHEME` &ensp; (1=Roe, 2=HLLC, 3=HLLE) &ensp; [1]
@@ -166,13 +168,20 @@ Only applicable when enabling the compilation option
 <a name="OPT__FIXUP_FLUX"></a>
 * #### `OPT__FIXUP_FLUX` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-Enable the correction of coarse-grid data by the coarse-fine boundary fluxes.
+Correct the coarse-grid data by the fluxes on the coarse-fine boundaries.
     * **Restriction:**
+
+<a name="OPT__FIXUP_ELECTRIC"></a>
+* #### `OPT__FIXUP_ELECTRIC` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Correct the coarse-grid data by the electric field on the coarse-fine boundaries.
+    * **Restriction:**
+For [[MHD | Installation: Simulation-Options#MHD]] only.
 
 <a name="OPT__FIXUP_RESTRICT"></a>
 * #### `OPT__FIXUP_RESTRICT` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-Enable the correction of coarse-grid data by the volume-weighted average of
+Correct the coarse-grid data by the volume-weighted average of
 the child patch data.
     * **Restriction:**
 
