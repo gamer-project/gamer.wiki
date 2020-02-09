@@ -3,9 +3,11 @@ initial condition (IC):
 
 * [Setting IC from Analytical Functions](#setting-ic-from-analytical-functions)
     * [Grids](#IC-Func-Grids)
+    * [Magnetic Field](#IC-Func-BField)
     * [Particles](#IC-Func-Particles)
 * [Setting IC from Files](#setting-ic-from-files)
     * [Grids](#IC-File-Grids)
+    * [Magnetic Field](#IC-File-BField)
     * [Particles](#IC-File-Particles)
 * [Compilation Options](#compilation-options)
 * [Runtime Parameters](#runtime-parameters)
@@ -95,6 +97,41 @@ the grid IC function must be thread-safe** since it will be invoked by
 multiple threads in parallel. One can disable OpenMP parallelization
 for the grid IC function by adopting
 [[OPT__INIT_GRID_WITH_OMP| MPI-and-OpenMP#OPT__INIT_GRID_WITH_OMP]]=0.
+
+
+<a name="IC-Func-BField"></a>
+### Magnetic Field
+
+Set [OPT__INIT](#OPT__INIT)=1 and [OPT__INIT_BFIELD_BYFILE](#OPT__INIT_BFIELD_BYFILE)=0.
+Edit the following magnetic field IC function:
+
+* [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0:
+edit the function `Init_Function_BField_User()` in
+`src/Model_Hydro/Hydro_Init_ByFunction_AssignData.cpp`.
+
+* [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0:
+edit a problem-specific initialization function
+(usually named `SetBFieldIC()`). See also [[Adding New Simulations]].
+
+The magnetic field IC function (either `Init_Function_BField_User()` or `SetBFieldIC()`)
+has the following prototype:
+
+```C++
+void SetBFieldIC( real magnetic[], const double x, const double y, const double z, const double Time,
+                  const int lv, double AuxArray[] )
+```
+
+It is similar to the grid IC function `SetGridIC()`. One should set the
+variable `magnetic[]` at a given location `x/y/z` and time `Time`, where
+`magnetic[]` is a 1D array to store different magnetic field components
+accessible by the keys `MAGX`, `MAGY`, `MAGZ`.
+
+**Caution: when enabling [[OPENMP | Installation:-Simulation Options#OPENMP]],
+the magnetic field IC function must be thread-safe** since it will be invoked by
+multiple threads in parallel. One can disable OpenMP parallelization
+for the magnetic field IC function by adopting
+[[OPT__INIT_GRID_WITH_OMP| MPI-and-OpenMP#OPT__INIT_GRID_WITH_OMP]]=0.
+
 
 <a name="IC-Func-Particles"></a>
 ### Particles
@@ -291,6 +328,16 @@ user-defined passively advected scalars (i.e.,
 [[Ask developers for help | Home#need-helps]] if needed.**
 
 
+<a name="IC-File-BField"></a>
+### Magnetic Field
+Set [OPT__INIT](#OPT__INIT)=1 and [OPT__INIT_BFIELD_BYFILE](#OPT__INIT_BFIELD_BYFILE)=1
+to load the vector potential IC from a uniform-mesh HDF5 file
+named **`B_IC`**. The built-in routines will ensure the divergence-free
+constraint on the magnetic field.
+
+**Example: `tool/inits/gen_vec_pot.py`.**
+
+
 <a name="IC-File-Particles"></a>
 ### Particles
 
@@ -364,6 +411,7 @@ Related options:
 
 Parameters described on this page:
 [OPT__INIT](#OPT__INIT), &nbsp;
+[OPT__INIT_BFIELD_BYFILE](#OPT__INIT_BFIELD_BYFILE), &nbsp;
 [RESTART_LOAD_NRANK](#RESTART_LOAD_NRANK), &nbsp;
 [OPT__RESTART_RESET](#OPT__RESTART_RESET), &nbsp;
 [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL), &nbsp;
@@ -394,6 +442,14 @@ Grid initialization method.
 `OPT__INIT=3`: loading a uniform-mesh binary file named `UM_IC`; see
 [Setting IC from Files &#8212; Grids](#IC-File-Grids).
     * **Restriction:**
+
+<a name="OPT__INIT_BFIELD_BYFILE"></a>
+* #### `OPT__INIT_BFIELD_BYFILE` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Set the magnetic field from a vector potential file named `B_IC`; see
+[Setting IC from Files &#8212; Magnetic Field](#IC-File-BField).
+    * **Restriction:**
+For [[MHD | Installation: Simulation-Options#MHD]] only.
 
 <a name="RESTART_LOAD_NRANK"></a>
 * #### `RESTART_LOAD_NRANK` &ensp; (>0) &ensp; [1]
