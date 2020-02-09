@@ -3,6 +3,8 @@ Parameters described on this page:
 [OPT__TIMING_BARRIER](#OPT__TIMING_BARRIER), &nbsp;
 [OPT__TIMING_BALANCE](#OPT__TIMING_BALANCE), &nbsp;
 [OPT__TIMING_MPI](#OPT__TIMING_MPI), &nbsp;
+[OPT__RECORD_NOTE](#OPT__RECORD_NOTE), &nbsp;
+[OPT__RECORD_UNPHY](#OPT__RECORD_UNPHY), &nbsp;
 [OPT__RECORD_MEMORY](#OPT__RECORD_MEMORY), &nbsp;
 [OPT__RECORD_PERFORMANCE](#OPT__RECORD_PERFORMANCE), &nbsp;
 [OPT__MANUAL_CONTROL](#OPT__MANUAL_CONTROL), &nbsp;
@@ -60,6 +62,21 @@ Only applicable when enabling both the compilation options
 [[TIMING | Installation: Simulation-Options#TIMING]]
 and
 [[LOAD_BALANCE | Installation: Simulation-Options#LOAD_BALANCE]].
+
+<a name="OPT__RECORD_NOTE"></a>
+* #### `OPT__RECORD_NOTE` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Record the general simulation information, such as compilation options and
+runtime parameters, in the file
+[[Record__Note | Simulation-Logs:-Record__Note]].
+    * **Restriction:**
+
+<a name="OPT__RECORD_UNPHY"></a>
+* #### `OPT__RECORD_UNPHY` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Record the number of cells with unphysical results being corrected in the file
+[[Record__NCorrUnphy | Simulation-Logs:-Record__NCorrUnphy]].
+    * **Restriction:**
 
 <a name="OPT__RECORD_MEMORY"></a>
 * #### `OPT__RECORD_MEMORY` &ensp; (0=off, 1=on) &ensp; [1]
