@@ -174,7 +174,8 @@ Correct the coarse-grid data by the fluxes on the coarse-fine boundaries.
 <a name="OPT__FIXUP_ELECTRIC"></a>
 * #### `OPT__FIXUP_ELECTRIC` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-Correct the coarse-grid data by the electric field on the coarse-fine boundaries.
+Correct the coarse-grid magnetic field by the electric field on the
+coarse-fine boundaries.
     * **Restriction:**
 For [[MHD | Installation: Simulation-Options#MHD]] only.
 
