@@ -7,6 +7,7 @@ parallel scalability and supports a rich set of physics modules.
 
 ### Physics Modules
 * Hydrodynamics
+* [Magnetohydrodynamics](https://arxiv.org/abs/1804.03479)
 * Self-gravity
 * Particles
 * Chemistry and radiative processes with [GRACKLE](http://grackle.readthedocs.io/en/latest/index.html)
@@ -21,9 +22,10 @@ parallel scalability and supports a rich set of physics modules.
 * Data analysis with [yt](http://yt-project.org)
 
 ### Upcoming Physics and Features
-* [Magnetohydrodynamics](https://arxiv.org/abs/1804.03479)
 * [Wave dark matter (&psi;DM)](http://www.nature.com/nphys/journal/v10/n7/covers/index.html)
 * Non-Cartesian coordinates
+* General equation of state
+* Special relativistic hydrodynamics
 
 ### Need Helps?
 * Project leader: Hsi-Yu Schive (hyschive@phys.ntu.edu.tw)
