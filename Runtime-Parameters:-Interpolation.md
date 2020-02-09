@@ -13,6 +13,8 @@ Parameters described on this page:
 [OPT__INT_TIME](#OPT__INT_TIME), &nbsp;
 [OPT__FLU_INT_SCHEME](#OPT__FLU_INT_SCHEME), &nbsp;
 [OPT__REF_FLU_INT_SCHEME](#OPT__REF_FLU_INT_SCHEME), &nbsp;
+[OPT__MAG_INT_SCHEME](#OPT__MAG_INT_SCHEME), &nbsp;
+[OPT__REF_MAG_INT_SCHEME](#OPT__REF_MAG_INT_SCHEME), &nbsp;
 [OPT__POT_INT_SCHEME](#OPT__POT_INT_SCHEME), &nbsp;
 [OPT__RHO_INT_SCHEME](#OPT__RHO_INT_SCHEME), &nbsp;
 [OPT__GRA_INT_SCHEME](#OPT__GRA_INT_SCHEME), &nbsp;
@@ -48,38 +50,52 @@ Only applicable when adopting the adaptive timestep integration
 (i.e., [[OPT__DT_LEVEL | Runtime-Parameters:-Timestep#OPT__DT_LEVEL]]=2/3).
 
 <a name="OPT__FLU_INT_SCHEME"></a>
-* #### `OPT__FLU_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; [-1]
+* #### `OPT__FLU_INT_SCHEME` &ensp; (see ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [-1]
     * **Description:**
 Interpolation scheme for preparing the ghost zones of the fluid solver.
     * **Restriction:**
 
 <a name="OPT__REF_FLU_INT_SCHEME"></a>
-* #### `OPT__REF_FLU_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; [-1]
+* #### `OPT__REF_FLU_INT_SCHEME` &ensp; (see ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [-1]
     * **Description:**
 Interpolation scheme for computing the fluid variables on the newly refined patches.
     * **Restriction:**
 
+<a name="OPT__MAG_INT_SCHEME"></a>
+* #### `OPT__MAG_INT_SCHEME` &ensp; (only 2, 3, 4, 6 in ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [-1]
+    * **Description:**
+Interpolation scheme for preparing the ghost-zone magnetic field of the fluid solver.
+    * **Restriction:**
+For [[MHD | Installation: Simulation-Options#MHD]] only.
+
+<a name="OPT__REF_MAG_INT_SCHEME"></a>
+* #### `OPT__REF_MAG_INT_SCHEME` &ensp; (only 2, 3, 4, 6 in ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [-1]
+    * **Description:**
+Interpolation scheme for computing the magnetic field on the newly refined patches.
+    * **Restriction:**
+For [[MHD | Installation: Simulation-Options#MHD]] only.
+
 <a name="OPT__POT_INT_SCHEME"></a>
-* #### `OPT__POT_INT_SCHEME` &ensp; (only 4 & 5 in [Supported interpolation schemes](#INT_TABLE)) &ensp; [5]
+* #### `OPT__POT_INT_SCHEME` &ensp; (only 4 & 5 in ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [5]
     * **Description:**
 Interpolation scheme for preparing the ghost-zone potential for the Poisson solver.
     * **Restriction:**
 
 <a name="OPT__RHO_INT_SCHEME"></a>
-* #### `OPT__RHO_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; [4]
+* #### `OPT__RHO_INT_SCHEME` &ensp; (see ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [4]
     * **Description:**
 Interpolation scheme for preparing the ghost-zone mass density for the Poisson solver.
     * **Restriction:**
 
 <a name="OPT__GRA_INT_SCHEME"></a>
-* #### `OPT__GRA_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; [5]
+* #### `OPT__GRA_INT_SCHEME` &ensp; (see ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [5]
     * **Description:**
 Interpolation scheme for preparing the ghost-zone potential for computing the
 gravitational acceleration.
     * **Restriction:**
 
 <a name="OPT__REF_POT_INT_SCHEME"></a>
-* #### `OPT__REF_POT_INT_SCHEME` &ensp; (see [Supported interpolation schemes](#INT_TABLE)) &ensp; [5]
+* #### `OPT__REF_POT_INT_SCHEME` &ensp; (see ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [5]
     * **Description:**
 Interpolation scheme for computing the gravitational potential on the newly refined patches.
     * **Restriction:**
