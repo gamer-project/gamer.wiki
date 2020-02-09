@@ -52,6 +52,9 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 Fluid boundary conditions on the -x face.
 For the user-specified (i.e., inflow) boundary conditions, edit
 `src/Fluid/Flu_BoundaryCondition_User.cpp`
+for the cell-centered fluid variables and
+`src/Model_Hydro/MHD_BoundaryCondition_User.cpp`
+for the face-centered magnetic field, respectively,
 when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0
 or a problem-specific function
 when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0.
