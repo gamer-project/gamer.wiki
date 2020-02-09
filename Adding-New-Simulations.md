@@ -390,7 +390,8 @@ Add user-specified (i.e., inflow) boundary conditions.
 * **Prototype:**
 `void BC_YourProblem( real [], const double, const double, const double, const double, const int, double [] );`
 * **Function Pointer:**
-`BC_User_Ptr`
+`BC_User_Ptr` for the cell-centered fluid variables and
+`BC_BField_User_Ptr` for the face-centered magnetic field
 * **Runtime Option:**
 [[OPT__BC_FLU_* | Hydro#OPT__BC_FLU_XM]] = 4
 * **Example:**
