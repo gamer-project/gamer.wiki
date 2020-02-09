@@ -19,6 +19,8 @@ Parameters described on this page:
 [OPT__CK_NEGATIVE](#OPT__CK_NEGATIVE), &nbsp;
 [OPT__CK_MEMFREE](#OPT__CK_MEMFREE), &nbsp;
 [OPT__CK_PARTICLE](#OPT__CK_PARTICLE), &nbsp;
+[OPT__CK_INTERFACE_B](#OPT__CK_INTERFACE_B), &nbsp;
+[OPT__CK_DIVERGENCE_B](#OPT__CK_DIVERGENCE_B), &nbsp;
 
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
@@ -173,6 +175,22 @@ available memory becomes smaller than a given threshold.
     * **Description:**
 Check the particle allocation. This is used mainly for debugging purposes.
     * **Restriction:**
+
+<a name="OPT__CK_INTERFACE_B"></a>
+* #### `OPT__CK_INTERFACE_B` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Check the consistency of the magnetic field on the patch interfaces.
+This is used mainly for debugging purposes.
+    * **Restriction:**
+For [[MHD | Installation: Simulation-Options#MHD]] only.
+
+<a name="OPT__CK_DIVERGENCE_B"></a>
+* #### `OPT__CK_DIVERGENCE_B` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Check the divergence-free constraint on the magnetic field.
+This is used mainly for debugging purposes.
+    * **Restriction:**
+For [[MHD | Installation: Simulation-Options#MHD]] only.
 
 
 ## Remarks
