@@ -332,8 +332,8 @@ user-defined passively advected scalars (i.e.,
 ### Magnetic Field
 Set [OPT__INIT](#OPT__INIT)=1 and [OPT__INIT_BFIELD_BYFILE](#OPT__INIT_BFIELD_BYFILE)=1
 to load the vector potential IC from a uniform-mesh HDF5 file
-named **`B_IC`**. The built-in routines will ensure the divergence-free
-constraint on the magnetic field.
+named **`B_IC`**. The built-in routines will construct a corresponding
+divergence-free magnetic field automatically.
 
 **Example: `tool/inits/gen_vec_pot.py`.**
 
