@@ -4,7 +4,7 @@ It only takes three steps to enable AMR:
 
 * Set [MAX_LEVEL](#MAX_LEVEL)
 * Turn on at least one of the refinement criteria `OPT__FLAG_*`
-* Edit the corresponding input file
+* Edit the corresponding input file(s)
 [[Input__Flag_* | Runtime-Parameters#input__flag_]]
 to specify the refinement thresholds
 
@@ -32,6 +32,7 @@ Parameters described on this page:
 [OPT__FLAG_PRES_GRADIENT](#OPT__FLAG_PRES_GRADIENT), &nbsp;
 [OPT__FLAG_VORTICITY](#OPT__FLAG_VORTICITY), &nbsp;
 [OPT__FLAG_JEANS](#OPT__FLAG_JEANS), &nbsp;
+[OPT__FLAG_CURRENT](#OPT__FLAG_CURRENT), &nbsp;
 [OPT__FLAG_LOHNER_DENS](#OPT__FLAG_LOHNER_DENS), &nbsp;
 [OPT__FLAG_LOHNER_ENGY](#OPT__FLAG_LOHNER_ENGY), &nbsp;
 [OPT__FLAG_LOHNER_PRES](#OPT__FLAG_LOHNER_PRES), &nbsp;
@@ -190,6 +191,22 @@ with the [[specific format | Runtime Parameters#input__flag_]].
 An example file can be found at `example/input/Input__Flag_Jeans`.
 Recommended values: &#8805;4.
     * **Restriction:**
+
+<a name="OPT__FLAG_CURRENT"></a>
+* #### `OPT__FLAG_CURRENT` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Refinement criterion: current density in MHD. Specifically, a cell
+on level <var>l</var> will be flagged for refinement if its currenty
+density satisfies
+|&#8711;&#10799;<var>B</var>|&#8901;&Delta;&xi;<sub>l</sub>&#8287;/&#8287;|<var>B</var>|&#8287;&#8805;&#8287;&eta;<sub>l</sub>,
+where <var>B</var> is the magnetic field, &Delta;&xi;<sub>l</sub> is the cell
+width along &xi; on level <var>l</var>, and &eta;<sub>l</sub> is the
+refinement threshold on level <var>l</var>. Specify the refinement
+thresholds on different levels in the input file `Input__Flag_Current`
+with the [[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_Current`.
+    * **Restriction:**
+Must compile with [[MHD | Installation: Simulation-Options#MHD]].
 
 <a name="OPT__FLAG_LOHNER_DENS"></a>
 * #### `OPT__FLAG_LOHNER_DENS` &ensp; (0=off, 1=on) &ensp; [0]
@@ -371,7 +388,7 @@ Only applicable when adopting [OPT__REUSE_MEMORY](#OPT__REUSE_MEMORY)=1/2.
 
 ## Remarks
 
-### Potential Outside the Isolated Boundaries
+### Potential outside the isolated boundaries
 When adopting the isolated boundary conditions for gravity (i.e.,
 [[OPT__BC_POT | Gravity#OPT__BC_POT]]=2), the ghost zones of
 gravitational potential outside the simulation domain are currently
