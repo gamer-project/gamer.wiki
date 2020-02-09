@@ -73,7 +73,24 @@ For details see
     * Load IC from a uniform-mesh binary file. For details see
 [[Setting IC from Files &#8212; Grids | Initial-Conditions#IC-File-Grids]].
 
-2. Particles IC &#8212; choose one of the following two methods
+2. Magnetic field IC &#8212; choose one of the following two methods
+(only necessary when enabling
+[[MHD | Installation:-Simulation Options#MHD]]):
+
+    * Specify either the magnetic field or vector potential IC by
+editing the function `SetBFieldIC()` or `SetVecPotIC()` respectively
+in the problem source file. For details see
+[[Setting IC from Analytical Functions &#8212; Magnetic Field | Initial-Conditions#IC-Func-BField]].
+
+        **Caution: vector potential is not currently supported in this method.**
+
+    * Load either the magnetic field of vector potential IC from a
+uniform-mesh binary file. For details see
+[[Setting IC from Files &#8212; Magnetic Field | Initial-Conditions#IC-File-BField]].
+
+        **Caution: magnetic field is not currently supported in this method.**
+
+3. Particles IC &#8212; choose one of the following two methods
 (only necessary when enabling
 [[PARTICLE | Installation:-Simulation Options#PARTICLE]]):
 
