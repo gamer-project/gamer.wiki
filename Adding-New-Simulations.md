@@ -75,7 +75,7 @@ For details see
 
 2. Magnetic field IC &#8212; choose one of the following two methods
 (only necessary when enabling
-[[MHD | Installation:-Simulation Options#MHD]]):
+[[MHD | Installation:-Simulation-Options#MHD]]):
 
     * Specify either the magnetic field or vector potential IC by
 editing the function `SetBFieldIC()` or `SetVecPotIC()` respectively
@@ -92,7 +92,7 @@ uniform-mesh binary file. For details see
 
 3. Particles IC &#8212; choose one of the following two methods
 (only necessary when enabling
-[[PARTICLE | Installation:-Simulation Options#PARTICLE]]):
+[[PARTICLE | Installation:-Simulation-Options#PARTICLE]]):
 
     * Specify a particle initialization function.
         1. Define the function `Par_Init_ByFunction_NewProblem()`.
@@ -162,7 +162,7 @@ problem source file.
 
     **Caution: VARIABLE, DEFAULT, MIN, and MAX must have the same
 data type.** Some handy constants (e.g., Useless_bool, Eps_double, NoMin_int, ...)
-are defined in `include/ReadPara.h`. See [[Adding Parameters]] for details.
+are defined in `include/ReadPara.h`. See [[Adding Parameters | Adding-Parameters]] for details.
 
 3. [Optional] Edit `SetParameter()` to make a note of the values adopted
 during the runtime.
@@ -181,7 +181,7 @@ during the runtime.
     ```
 
 4. Add these parameters to the input file `Input__TestProb`
-(see [[Input__TestProb | Runtime Parameters#input__testprob]]
+(see [[Input__TestProb | Runtime-Parameters#input__testprob]]
 for the file format).
 This file must be put in the same directory as the executable `gamer`
 when running the code.
@@ -348,7 +348,7 @@ The following example illustrates the procedure to add a problem-specific
     ```
 
 4. Turn on the corresponding runtime option in
-[[Input__Parameter | Runtime Parameters#input__parameter]]
+[[Input__Parameter | Runtime-Parameters#input__parameter]]
 when running the code.
 
     ```
@@ -361,14 +361,14 @@ timestep constraints can be added in a similar way and are outlined below.
 ### Problem-specific Refinement Criteria
 * **Description:**
 Add user-specified refinement criteria. See
-[[OPT__FLAG_USER | Runtime Parameters:-Refinement#OPT__FLAG_USER]]
+[[OPT__FLAG_USER | Runtime-Parameters:-Refinement#OPT__FLAG_USER]]
 for details.
 * **Prototype:**
 `bool Flag_NewProblem( const int, const int, const int, const int, const int, const double );`
 * **Function Pointer:**
 `Flag_User_Ptr`
 * **Runtime Option:**
-[[OPT__FLAG_USER | Runtime Parameters:-Refinement#OPT__FLAG_USER]]
+[[OPT__FLAG_USER | Runtime-Parameters:-Refinement#OPT__FLAG_USER]]
 * **Example:**
 `src/Refine/Flag_User.cpp`
 
@@ -380,7 +380,7 @@ Add user-specified timestep constraints.
 * **Function Pointer:**
 `Mis_GetTimeStep_User_Ptr`
 * **Runtime Option:**
-[[OPT__DT_USER | Runtime Parameters:-Timestep#OPT__DT_USER]]
+[[OPT__DT_USER | Runtime-Parameters:-Timestep#OPT__DT_USER]]
 * **Example:**
 `src/Miscellaneous/Mis_GetTimeStep_User.cpp`
 
@@ -419,7 +419,7 @@ Perform user-specified simulation diagnostics.
 * **Function Pointer:**
 `Aux_Record_User_Ptr`
 * **Runtime Option:**
-[[OPT__RECORD_USER | Runtime Parameters:-Miscellaneous#OPT__RECORD_USER]]
+[[OPT__RECORD_USER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_USER]]
 * **Example:**
 `src/Auxiliary/Aux_Record_User.cpp`
 
