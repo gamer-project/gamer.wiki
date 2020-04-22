@@ -1,14 +1,24 @@
 Follow the steps below to add a new simulation.
 Mandatory steps are marked by &#x1F4CC;.
 
-&#x1F4CC; 1. [Register a New Problem](#i-register-a-new-problem) <br>
-&#x1F4CC; 2. [Copy the Problem Template](#ii-copy-the-problem-template) <br>
-&#x1F4CC; 3. [Set Initial Conditions](#iii-set-initial-conditions) <br>
-&ensp; &ensp; 4. [Add Problem-specific Parameters](#iv-add-problem-specific-parameters) <br>
-&ensp; &ensp; 5. [Add Problem-specific Grid Fields and Particle Attributes](#v-add-problem-specific-grid-fields-and-particle-attributes) <br>
-&ensp; &ensp; 6. [Add Problem-specific Functionalities](#vi-add-problem-specific-functionalities) <br>
-&ensp; &ensp; 7. [Add Problem-specific Validators](#vii-add-problem-specific-validators) <br>
-&ensp; &ensp; 8. [Store Problem-specific Input Files](#viii-store-problem-specific-input-files)
+1. [Register a New Problem](#i-register-a-new-problem) &#x1F4CC;
+2. [Copy the Problem Template](#ii-copy-the-problem-template) &#x1F4CC;
+3. [Set Initial Conditions](#iii-set-initial-conditions) &#x1F4CC;
+4. [Add Problem-specific Parameters](#iv-add-problem-specific-parameters)
+5. [Add Problem-specific Grid Fields and Particle Attributes](#v-add-problem-specific-grid-fields-and-particle-attributes)
+6. [Add Problem-specific Functionalities](#vi-add-problem-specific-functionalities)
+   *  [Output](#output)
+   *  [Refinement Criteria](#refinement-criteria)
+   *  [Timestep Constraints](#timestep-constraints)
+   *  [Boundary Conditions](#boundary-conditions)
+   *  [Fields Resetting](#fields-resetting)
+   *  [Diagnostics](#diagnostics)
+   *  [Initialization Function](#initialization-function)
+   *  [Finalize Function](#finalize-function)
+   *  [External Acceleration](#external-acceleration)
+   *  [External Potential](#external-potential)
+7. [Add Problem-specific Validators](#vii-add-problem-specific-validators)
+8. [Store Problem-specific Input Files](#viii-store-problem-specific-input-files)
 
 
 ## I. Register a New Problem
@@ -322,6 +332,7 @@ For example,
  
 ## VI. Add Problem-specific Functionalities
 
+### Output
 The following example illustrates the procedure to add a problem-specific
 (i.e., user-specified) data output routine.
 
@@ -358,7 +369,7 @@ when running the code.
 Other user-specified functionalities such as refinement criteria and
 timestep constraints can be added in a similar way and are outlined below.
 
-### Problem-specific Refinement Criteria
+### Refinement Criteria
 * **Description:**
 Add user-specified refinement criteria. See
 [[OPT__FLAG_USER | Runtime-Parameters:-Refinement#OPT__FLAG_USER]]
@@ -372,7 +383,7 @@ for details.
 * **Example:**
 `src/Refine/Flag_User.cpp`
 
-### Problem-specific Timestep Constraints
+### Timestep Constraints
 * **Description:**
 Add user-specified timestep constraints.
 * **Prototype:**
@@ -384,7 +395,7 @@ Add user-specified timestep constraints.
 * **Example:**
 `src/Miscellaneous/Mis_GetTimeStep_User.cpp`
 
-### Problem-specific Boundary Conditions
+### Boundary Conditions
 * **Description:**
 Add user-specified (i.e., inflow) boundary conditions.
 * **Prototype:**
@@ -398,7 +409,7 @@ Add user-specified (i.e., inflow) boundary conditions.
 `src/TestProblem/ELBDM/ExtPot/Init_TestProb_ELBDM_ExtPot.cpp`
 &#8594; `BC()`
 
-### Problem-specific Fields Resetting
+### Fields Resetting
 * **Description:**
 Reset fluid fields in specified regions after every sub-step.
 This can be used to implement sinks and sources of fluid fields.
@@ -411,7 +422,7 @@ This can be used to implement sinks and sources of fluid fields.
 * **Example:**
 `src/Fluid/Flu_ResetByUser.cpp`
 
-### Problem-specific Diagnostics
+### Diagnostics
 * **Description:**
 Perform user-specified simulation diagnostics.
 * **Prototype:**
@@ -423,7 +434,7 @@ Perform user-specified simulation diagnostics.
 * **Example:**
 `src/Auxiliary/Aux_Record_User.cpp`
 
-### Problem-specific Initialization Function
+### Initialization Function
 * **Description:**
 This function will be invoked at the end of the program initialization.
 * **Prototype:**
@@ -435,7 +446,7 @@ none
 * **Example:**
 none
 
-### Problem-specific Finalize Function
+### Finalize Function
 * **Description:**
 This function will be invoked just before the program ends.
 One common usage is to free problem-specific memory allocation.
@@ -449,7 +460,7 @@ none
 `src/TestProblem/Hydro/ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp`
 &#8594; `End_ClusterMerger()`
 
-### Problem-specific External Acceleration
+### External Acceleration
 * **Description:**
 Add external acceleration. See
 [[External Acceleration/Potential | Gravity#external-accelerationpotential]]
@@ -469,7 +480,7 @@ for details.
    * `src/TestProblem/Hydro/Plummer/ExtAcc_Plummer.cpp`
    * `src/TestProblem/Hydro/Plummer/ExtAcc_Plummer.cu`
 
-### Problem-specific External Potential
+### External Potential
 * **Description:**
 Add external potential. See
 [[External Acceleration/Potential | Gravity#external-accelerationpotential]]
