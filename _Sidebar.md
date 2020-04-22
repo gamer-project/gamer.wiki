@@ -6,7 +6,7 @@
 
 **User Guide**
 * [[Installation]]
-* [[Running the Code]]
+* [[ Running the Code | Running-the-Code ]]
 * [[Adding New Simulations]]
 * [[Runtime Parameters]]
 * [[MPI and OpenMP]]
