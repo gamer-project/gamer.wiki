@@ -150,26 +150,61 @@ Only applicable to the wave dark matter simulations
 ## Remarks
 
 ### External Acceleration/Potential
-For adding an external acceleration, set [OPT__GRAVITY_TYPE](#OPT__GRAVITY_TYPE)=2/3
-and then edit the source file `src/SelfGravity/GPU_Gravity/CUPOT_ExternalAcc.cu`.
-Optionally, one can edit the source file `src/SelfGravity/Init_ExternalAcc.cpp` to set up
-the auxiliary array `ExtAcc_AuxArray[]`. This array will be passed to `CUPOT_ExternalAcc()`
-as the input array `UserArray[]`.
+Follow the steps below to add external acceleration. Get familiar with the
+general procedure of
+[[Adding Problem-specific Functionalities | Adding-New-Simulations.md#vi-add-problem-specific-functionalities]]
+first and be aware that adding external acceleration/potential takes a few extra steps
+in order to utilize GPUs.
 
-Adding an external potential can be done in a similar way.
-Enable [OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT) and then edit the source file `src/SelfGravity/GPU_Poisson/CUPOT_ExternalPot.cu`. Optionally, one can edit the source file `src/SelfGravity/Init_ExternalPot.cpp` to set up
-the auxiliary array `ExtPot_AuxArray[]`. This array will be passed to `CUPOT_ExternalPot()`
-as the input array `UserArray[]`.
+1. Set [OPT__GRAVITY_TYPE](#OPT__GRAVITY_TYPE)=2/3.
+2. Go to your new test problem folder and copy the built-in point-mass acceleration
+routine as a template:
+   ```
+   cp ../../../SelfGravity/CPU_Gravity/CPU_ExtAcc_PointMass.cpp ExtAcc_NewProblem.cpp
+   ```
+3. Edit `ExtAcc_NewProblem.cpp` to
+   * Replace the keyword `PointMass` by `NewProblem` (or whatever appropriate).
+   * Edit the routine `ExtAcc_NewProblem()`, which should return the external
+     acceleration `Acc[]` at `(x, y, z, Time)`.
+4. Link `ExtAcc_NewProblem.cpp` to a corresponding CUDA source file:
+   ```
+   ln -s ExtAcc_NewProblem.cpp ExtAcc_NewProblem.cu
+   ```
+   This avoids writing redundant codes for CPU and GPU runs separately.
+5. Edit your problem source file (e.g., `Init_TestProb_Hydro_NewProblem.cpp`) to
+   * Add a function `Init_ExtAccAuxArray_NewProblem()` for setting up the
+     auxiliary array `ExtAcc_AuxArray[]`, which will be automatically
+     passed to `ExtAcc_NewProblem()` as the input array `UserArray[]`. For example,
+     see `src/SelfGravity/Init_ExtAccAuxArray_PointMass.cpp`.
+   * Declare function prototypes on top of the file:
+   ```C++
+   void SetCPUExtAcc_NewProblem( ExtAcc_t &CPUExtAcc_Ptr );
+   # ifdef GPU
+   void SetGPUExtAcc_NewProblem( ExtAcc_t &GPUExtAcc_Ptr );
+   # endif
+   ```
+   * Set up the following function pointers in your problem initialization
+   function (e.g., `Init_TestProb_Hydro_NewProblem`):
+   ```C++
+   #  ifdef GRAVITY
+      Init_ExtAccAuxArray_Ptr = Init_ExtAccAuxArray_NewProblem;
+      SetCPUExtAcc_Ptr        = SetCPUExtAcc_NewProblem;
+   #  ifdef GPU
+      SetGPUExtAcc_Ptr        = SetGPUExtAcc_NewProblem;
+   #  endif // #ifdef GPU
+   #  endif // #ifdef GRAVITY
+   ```
 
-Note that both the routines `CUPOT_ExternalAcc()` and `CUPOT_ExternalPot()` can be applied
-to CPU-only simulations directly. They will be simply renamed as `CPU_ExternalAcc()` and
-`CPU_ExternalPot()`, respectively. So one does not need to write redundant codes for
-CPU and GPU runs separately.
+Adding external potential can be done in a very similar way.
+Enable [OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT) and then follw the procedure
+above except for replacing the keyword `Acc` by `Pot`.
 
-**Caution: external potential is currently only applicable to the wave dark matter simulations
-(i.e., [[MODEL | Installation:-Simulation-Options#MODEL]]=ELBDM). Hydrodynamic simulations
-(i.e., [[MODEL | Installation:-Simulation-Options#MODEL]]=HYDRO) only supports
-external acceleration.**
+
+**Caution: Hydrodynamic simulations
+(i.e., [[MODEL | Installation:-Simulation-Options#MODEL]]=HYDRO)
+only supports external acceleration while wave dark matter simulations
+(i.e., [[MODEL | Installation:-Simulation-Options#MODEL]]=ELBDM)
+only supports external potential.**
 
 
 <br>
