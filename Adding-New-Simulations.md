@@ -423,6 +423,18 @@ Perform user-specified simulation diagnostics.
 * **Example:**
 `src/Auxiliary/Aux_Record_User.cpp`
 
+### Problem-specific Initialization Function
+* **Description:**
+This function will be invoked at the end of the program initialization.
+* **Prototype:**
+`void Init_NewProblem();`
+* **Function Pointer:**
+`Init_User_Ptr`
+* **Runtime Option:**
+none
+* **Example:**
+none
+
 ### Problem-specific Finalize Function
 * **Description:**
 This function will be invoked just before the program ends.
