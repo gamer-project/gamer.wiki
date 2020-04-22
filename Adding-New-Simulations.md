@@ -15,24 +15,24 @@ Mandatory steps are marked by &#x1F4CC;.
 
 1. Add new problem name and ID to `include/Typedef.h` with the
 type `TestProbID_t`. The following example adds
-`TESTPROB_HYDRO_YOUR_PROBLEM = 123`:
+`TESTPROB_HYDRO_NEW_PROBLEM = 123`:
 
     ```C++
     typedef int TestProbID_t;
     const TestProbID_t
        ...
-       TESTPROB_HYDRO_YOUR_PROBLEM = 123,
+       TESTPROB_HYDRO_NEW_PROBLEM = 123,
        ...
     ```
 
 2. Edit `src/Init/Init_TestProb.cpp` to register a new problem.
 The following example assumes that your new problem initialization
-function is called `Init_TestProb_Hydro_YourProblem()`:
+function is called `Init_TestProb_Hydro_NewProblem()`:
 
     1. Add the new function prototype on the top of this file.
 
         ```C++
-        void Init_TestProb_Hydro_YourProblem();
+        void Init_TestProb_Hydro_NewProblem();
         ```
 
     2. Invoke the new problem initializer.
@@ -41,7 +41,7 @@ function is called `Init_TestProb_Hydro_YourProblem()`:
         switch ( TESTPROB_ID )
         {
            ...
-           case TESTPROB_HYDRO_YOUR_PROBLEM : Init_TestProb_Hydro_YourProblem(); break;
+           case TESTPROB_HYDRO_NEW_PROBLEM : Init_TestProb_Hydro_NewProblem(); break;
            ...
         }
         ```
@@ -53,14 +53,14 @@ function is called `Init_TestProb_Hydro_YourProblem()`:
 
     ```bash
     > cd src/TestProblem/Hydro/
-    > cp -r ../Template YourProblem
-    > cd YourProblem
-    > mv Init_TestProb_Template.cpp Init_TestProb_Hydro_YourProblem.cpp
+    > cp -r ../Template NewProblem
+    > cd NewProblem
+    > mv Init_TestProb_Template.cpp Init_TestProb_Hydro_NewProblem.cpp
     ```
 
-2. Edit `Init_TestProb_Hydro_YourProblem.cpp` (hereafter referred to as the
+2. Edit `Init_TestProb_Hydro_NewProblem.cpp` (hereafter referred to as the
 *problem source file*) to replace all strings
-`Init_TestProb_Template` by `Init_TestProb_Hydro_YourProblem`.
+`Init_TestProb_Template` by `Init_TestProb_Hydro_NewProblem`.
 
 
 ## III. Set Initial Conditions
@@ -95,7 +95,7 @@ uniform-mesh binary file. For details see
 [[PARTICLE | Installation:-Simulation Options#PARTICLE]]):
 
     * Specify a particle initialization function.
-        1. Define the function `Par_Init_ByFunction_YourProblem()`.
+        1. Define the function `Par_Init_ByFunction_NewProblem()`.
 For details see
 [[Setting IC from Analytical Functions &#8212; Particles | Initial-Conditions#IC-Func-Particles]].
 
@@ -103,7 +103,7 @@ For details see
 
             ```C++
             #ifdef PARTICLE
-            void Par_Init_ByFunction_YourProblem(
+            void Par_Init_ByFunction_NewProblem(
                     const long NPar_ThisRank, const long NPar_AllRank,
                     real *ParMass, real *ParPosX, real *ParPosY, real *ParPosZ,
                     real *ParVelX, real *ParVelY, real *ParVelZ, real *ParTime,
@@ -112,11 +112,11 @@ For details see
             ```
 
         3. Set the function pointer `Par_Init_ByFunction_Ptr` in
-`Init_TestProb_Hydro_YourProblem()`.
+`Init_TestProb_Hydro_NewProblem()`.
 
             ```C++
             #  ifdef PARTICLE
-               Par_Init_ByFunction_Ptr = Par_Init_ByFunction_YourProblem;
+               Par_Init_ByFunction_Ptr = Par_Init_ByFunction_NewProblem;
             #  endif
             ```
 
@@ -217,12 +217,12 @@ for example, [[ GRACKLE_METAL | Chemistry-and-Radiation#GRACKLE_METAL ]]).
 Whenever applicable, skip this step and use these pre-declared index variables
 directly.
 
-3. Define a function called, for example, `AddNewField_YourProblem()`
+3. Define a function called, for example, `AddNewField_NewProblem()`
 and invoke `AddField()` for each of the new field to set the field label
 and get the field index. For example,
 
     ```C++
-    void AddNewField_YourProblem()
+    void AddNewField_NewProblem()
     {
        if ( NewFieldIdx == Idx_Undefined )
           NewFieldIdx = AddField( "NewFieldLabel", NORMALIZE_YES );
@@ -240,10 +240,10 @@ after every update when enabling
 [[ OPT__NORMALIZE_PASSIVE | Hydro#OPT__NORMALIZE_PASSIVE ]].
 
     One must also set the function pointer `Init_Field_User_Ptr` in the problem
-initialization function `Init_TestProb_Hydro_YourProblem()`.
+initialization function `Init_TestProb_Hydro_NewProblem()`.
 
     ```C++
-    Init_Field_User_Ptr = AddNewField_YourProblem;
+    Init_Field_User_Ptr = AddNewField_NewProblem;
     ```
 
     **Caution:** the built-in field `Metal` with the field index `Idx_Metal`
@@ -282,11 +282,11 @@ Note that some particle attribute index variables have been pre-declared in
 metallicity fraction). Whenever applicable, skip this step and use these
 pre-declared index variables directly.
 
-3.  Define a function called, for example, `AddNewParticleAttribute_YourProblem()`
+3.  Define a function called, for example, `AddNewParticleAttribute_NewProblem()`
 and invoke `AddParticleAttribute()` for each of the new attribute. For example,
 
     ```C++
-    void AddNewParticleAttribute_YourProblem()
+    void AddNewParticleAttribute_NewProblem()
     {
        if ( NewParAttIdx == Idx_Undefined )
           NewParAttIdx = AddParticleAttribute( "NewParAttLabel" );
@@ -298,7 +298,7 @@ attribute data (see the next step). One must also set the function pointer
 `Par_Init_Attribute_User_Ptr` in the problem initialization function.
 
     ```C++
-    Par_Init_Attribute_User_Ptr = AddNewParticleAttribute_YourProblem;
+    Par_Init_Attribute_User_Ptr = AddNewParticleAttribute_NewProblem;
     ```
 
 4. Assign initial values to the new particle attribute by using the
@@ -308,7 +308,7 @@ corresponding attribute index to access the pointer array
 For example,
 
     ```C++
-    void Par_Init_ByFunction_YourProblem( const long NPar_ThisRank, const long NPar_AllRank,
+    void Par_Init_ByFunction_NewProblem( const long NPar_ThisRank, const long NPar_AllRank,
                                           real *ParMass, real *ParPosX, real *ParPosY, real *ParPosZ,
                                           real *ParVelX, real *ParVelY, real *ParVelZ, real *ParTime,
                                           real *AllAttribute[PAR_NATT_TOTAL] )
@@ -325,10 +325,10 @@ For example,
 The following example illustrates the procedure to add a problem-specific
 (i.e., user-specified) data output routine.
 
-1. Define a new data output function called, for example, `Output_YourProblem()`.
+1. Define a new data output function called, for example, `Output_NewProblem()`.
 
     ```C++
-    void Output_YourProblem()
+    void Output_NewProblem()
     {
        ...
     }
@@ -337,14 +337,14 @@ The following example illustrates the procedure to add a problem-specific
 2. Put its function prototype on the top of the problem source file.
 
     ```C++
-    void Output_YourProblem();
+    void Output_NewProblem();
     ```
 
 3. Set the corresponding function pointer in the problem initialization function
-`Init_TestProb_Hydro_YourProblem()`.
+`Init_TestProb_Hydro_NewProblem()`.
 
     ```C++
-    Output_User_Ptr = Output_YourProblem;
+    Output_User_Ptr = Output_NewProblem;
     ```
 
 4. Turn on the corresponding runtime option in
@@ -364,7 +364,7 @@ Add user-specified refinement criteria. See
 [[OPT__FLAG_USER | Runtime Parameters:-Refinement#OPT__FLAG_USER]]
 for details.
 * **Prototype:**
-`bool Flag_YourProblem( const int, const int, const int, const int, const int, const double );`
+`bool Flag_NewProblem( const int, const int, const int, const int, const int, const double );`
 * **Function Pointer:**
 `Flag_User_Ptr`
 * **Runtime Option:**
@@ -388,7 +388,7 @@ Add user-specified timestep constraints.
 * **Description:**
 Add user-specified (i.e., inflow) boundary conditions.
 * **Prototype:**
-`void BC_YourProblem( real [], const double, const double, const double, const double, const int, double [] );`
+`void BC_NewProblem( real [], const double, const double, const double, const double, const int, double [] );`
 * **Function Pointer:**
 `BC_User_Ptr` for the cell-centered fluid variables and
 `BC_BField_User_Ptr` for the face-centered magnetic field
@@ -403,7 +403,7 @@ Add user-specified (i.e., inflow) boundary conditions.
 Reset fluid fields in specified regions after every sub-step.
 This can be used to implement sinks and sources of fluid fields.
 * **Prototype:**
-`bool Flu_ResetByYourProblem( real [], const double, const double, const double, const double, const int, double [] );`
+`bool Flu_ResetByNewProblem( real [], const double, const double, const double, const double, const int, double [] );`
 * **Function Pointer:**
 `Flu_ResetByUser_Func_Ptr`
 * **Runtime Option:**
@@ -415,7 +415,7 @@ This can be used to implement sinks and sources of fluid fields.
 * **Description:**
 Perform user-specified simulation diagnostics.
 * **Prototype:**
-`void Aux_Record_YourProblem();`
+`void Aux_Record_NewProblem();`
 * **Function Pointer:**
 `Aux_Record_User_Ptr`
 * **Runtime Option:**
@@ -428,7 +428,7 @@ Perform user-specified simulation diagnostics.
 This function will be invoked just before the program ends.
 One common usage is to free problem-specific memory allocation.
 * **Prototype:**
-`void End_YourProblem();`
+`void End_NewProblem();`
 * **Function Pointer:**
 `End_User_Ptr`
 * **Runtime Option:**
@@ -443,7 +443,7 @@ Add external acceleration. See
 [[External Acceleration/Potential | Gravity#external-accelerationpotential]]
 for details.
 * **Prototype:**
-`void Init_ExternalAcc_YourProblem();`
+`void Init_ExternalAcc_NewProblem();`
 * **Function Pointer:**
 `Init_ExternalAcc_Ptr`
 * **Runtime Option:**
@@ -457,7 +457,7 @@ Add external potential. See
 [[External Acceleration/Potential | Gravity#external-accelerationpotential]]
 for details.
 * **Prototype:**
-`void Init_ExternalPot_YourProblem();`
+`void Init_ExternalPot_NewProblem();`
 * **Function Pointer:**
 `Init_ExternalPot_Ptr`
 * **Runtime Option:**
@@ -517,7 +517,7 @@ and other relevant files such as README and analysis scripts.
 
     ```bash
     > cd example/test_problem/Hydro
-    > cp -rL ../Template YourProblem
+    > cp -rL ../Template NewProblem
     ```
 
  2. Add and properly set all relevant input files `Input__*`.
