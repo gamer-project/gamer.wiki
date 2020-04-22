@@ -152,7 +152,7 @@ Only applicable to the wave dark matter simulations
 ### External Acceleration/Potential
 Follow the steps below to add external acceleration. Get familiar with the
 general procedure of
-[[Adding Problem-specific Functionalities | Adding-New-Simulations.md#vi-add-problem-specific-functionalities]]
+[[Adding Problem-specific Functionalities | Adding-New-Simulations#vi-add-problem-specific-functionalities]]
 first and be aware that adding external acceleration/potential takes a few extra steps
 in order to utilize GPUs.
 
@@ -177,23 +177,23 @@ routine as a template:
      passed to `ExtAcc_NewProblem()` as the input array `UserArray[]`. For example,
      see `src/SelfGravity/Init_ExtAccAuxArray_PointMass.cpp`.
    * Declare function prototypes on top of the file:
-   ```C++
-   void SetCPUExtAcc_NewProblem( ExtAcc_t &CPUExtAcc_Ptr );
-   # ifdef GPU
-   void SetGPUExtAcc_NewProblem( ExtAcc_t &GPUExtAcc_Ptr );
-   # endif
-   ```
+      ```C++
+      void SetCPUExtAcc_NewProblem( ExtAcc_t &CPUExtAcc_Ptr );
+      # ifdef GPU
+      void SetGPUExtAcc_NewProblem( ExtAcc_t &GPUExtAcc_Ptr );
+      # endif
+      ```
    * Set up the following function pointers in your problem initialization
    function (e.g., `Init_TestProb_Hydro_NewProblem`):
-   ```C++
-   #  ifdef GRAVITY
-      Init_ExtAccAuxArray_Ptr = Init_ExtAccAuxArray_NewProblem;
-      SetCPUExtAcc_Ptr        = SetCPUExtAcc_NewProblem;
-   #  ifdef GPU
-      SetGPUExtAcc_Ptr        = SetGPUExtAcc_NewProblem;
-   #  endif // #ifdef GPU
-   #  endif // #ifdef GRAVITY
-   ```
+      ```C++
+      # ifdef GRAVITY
+         Init_ExtAccAuxArray_Ptr = Init_ExtAccAuxArray_NewProblem;
+         SetCPUExtAcc_Ptr        = SetCPUExtAcc_NewProblem;
+      #  ifdef GPU
+         SetGPUExtAcc_Ptr        = SetGPUExtAcc_NewProblem;
+      #  endif // #ifdef GPU
+      # endif // #ifdef GRAVITY
+      ```
 
 Adding external potential can be done in a very similar way.
 Enable [OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT) and then follw the procedure
