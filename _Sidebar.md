@@ -1,29 +1,29 @@
-**[[Home]]**
+**[[ Home | Home ]]**
 
 **Getting Started**
-* [[Download]]
-* [[Quick Start]]
+* [[ Download | Download ]]
+* [[ Quick Start | Quick-Start ]]
 
 **User Guide**
-* [[Installation]]
+* [[ Installation | Installation ]]
 * [[ Running the Code | Running-the-Code ]]
-* [[Adding New Simulations]]
-* [[Runtime Parameters]]
-* [[MPI and OpenMP]]
-* [[GPU]]
-* [[Physics Modules]]
-* [[Outputs]]
-* [[Simulation Logs]]
-* [[Data Analysis]]
-* [[Test Problems]]
+* [[ Adding New Simulations | Adding-New-Simulations ]]
+* [[ Runtime Parameters | Runtime-Parameters ]]
+* [[ MPI and OpenMP | MPI-and-OpenMP ]]
+* [[ GPU | GPU ]]
+* [[ Physics Modules | Physics-Modules ]]
+* [[ Outputs | Outputs ]]
+* [[ Simulation Logs | Simulation-Logs ]]
+* [[ Data Analysis | Data-Analysis ]]
+* [[ Test Problems | Test-Problems ]]
 
 
 **Advanced Topics**
-* [[Performance Optimizations]]
-* [[Bitwise Reproducibility]]
+* [[ Performance Optimizations | Performance-Optimizations ]]
+* [[ Bitwise Reproducibility | Bitwise-Reproducibility ]]
 
 **Developer Guide**
-   * [[Adding Parameters]]
-   * [[AMR Structure]]
-   * [[Style Guide]]
-   * [[How to Contribute]]
+   * [[ Adding Parameters | Adding-Parameters ]]
+   * [[ AMR Structure | AMR-Structure ]]
+   * [[ Style Guide | Style-Guide ]]
+   * [[ How to Contribute | How-to-Contribute ]]
