@@ -475,8 +475,7 @@ for details.
 * **Runtime Option:**
 [[OPT__GRAVITY_TYPE | Gravity#OPT__GRAVITY_TYPE]] = 2/3
 * **Example:**
-   * `src/TestProblem/Hydro/Plummer/Init_TestProb_Hydro_Plummer.cpp` &#8594;
-`Init_ExtAccAuxArray_Plummer()`
+   * `src/TestProblem/Hydro/Plummer/Init_TestProb_Hydro_Plummer.cpp`
    * `src/TestProblem/Hydro/Plummer/ExtAcc_Plummer.cpp`
    * `src/TestProblem/Hydro/Plummer/ExtAcc_Plummer.cu`
 
@@ -486,14 +485,18 @@ Add external potential. See
 [[External Acceleration/Potential | Gravity#external-accelerationpotential]]
 for details.
 * **Prototype:**
-`void Init_ExternalPot_NewProblem();`
+   * `void Init_ExtPotAuxArray_NewProblem( double [] );`
+   * `GPU_DEVICE_NOINLINE static void ExtPot_NewProblem( const double, const double, const double, const double, const double [] );`
 * **Function Pointer:**
-`Init_ExternalPot_Ptr`
+   * `Init_ExtPotAuxArray_Ptr`
+   * `SetCPUExtPot_Ptr`
+   * `SetGPUExtPot_Ptr`
 * **Runtime Option:**
 [[OPT__EXTERNAL_POT | Gravity#OPT__EXTERNAL_POT]]
 * **Example:**
-`src/TestProblem/ELBDM/ExtPot/Init_TestProb_ELBDM_ExtPot.cpp`
-&#8594; `Init_ExtPot()`
+   * `src/TestProblem/ELBDM/ExtPot/Init_TestProb_ELBDM_ExtPot.cpp`
+   * `src/SelfGravity/CPU_Poisson/CPU_ExtPot_PointMass.cpp`
+   * `src/SelfGravity/GPU_Poisson/CUPOT_ExtPot_PointMass.cu`
 
 
 ## VII. Add Problem-specific Validators
