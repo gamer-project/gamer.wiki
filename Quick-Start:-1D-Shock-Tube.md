@@ -12,14 +12,14 @@ This page includes three demos:
 
 2\. Edit the `Makefile` to validate the following settings.
 Note that we have enabled
-[[SERIAL | Installation:-Simulation Options#SERIAL]]
+[[SERIAL | Installation:-Simulation-Options#SERIAL]]
 and disabled
-[[GPU | Installation:-Simulation Options#GPU]],
-[[LOAD_BALANCE | Installation:-Simulation Options#LOAD_BALANCE]], and
-[[OPENMP | Installation:-Simulation Options#OPENMP]]
+[[GPU | Installation:-Simulation-Options#GPU]],
+[[LOAD_BALANCE | Installation:-Simulation-Options#LOAD_BALANCE]], and
+[[OPENMP | Installation:-Simulation-Options#OPENMP]]
 to run in a CPU-only mode
 without OpenMP and MPI.
-See [[Installation: Simulation Options|Installation: Simulation Options]]
+See [[Installation: Simulation Options|Installation:-Simulation-Options]]
 for a complete list of all compile-time simulation options.
 ``` makefile
 SIMU_OPTION += -DMODEL=HYDRO
@@ -31,6 +31,7 @@ SIMU_OPTION += -DMODEL=HYDRO
 SIMU_OPTION += -DSERIAL
 #SIMU_OPTION += -DLOAD_BALANCE=HILBERT
 #SIMU_OPTION += -DOPENMP
+
 ```
 
 3\. Compile the code.
@@ -112,7 +113,7 @@ Next, we enable OpenMP for the same test problem.
 Repeat the steps above with the following modifications.
 
 1\. Enable
-[[OPENMP | Installation:-Simulation Options#OPENMP]]
+[[OPENMP | Installation:-Simulation-Options#OPENMP]]
 in the `Makefile` and recompile the code.
 ``` makefile
 SIMU_OPTION += -DOPENMP
@@ -121,9 +122,9 @@ SIMU_OPTION += -DOPENMP
 before `make` and copy the new executable to the working directory.**
 
 2\. Set the number of OpenMP threads by editing the runtime parameter
-[[OMP_NTHREAD | MPI and OpenMP#OMP_NTHREAD]]
+[[OMP_NTHREAD | MPI-and-OpenMP#OMP_NTHREAD]]
 in the input file
-[[Input__Parameter | Runtime Parameters#input__parameter]].
+[[Input__Parameter | Runtime-Parameters#input__parameter]].
 The following example uses 4 threads.
 ```
 OMP_NTHREAD      4      # number of OpenMP threads (<=0=auto -> omp_get_max_threads) [-1]
@@ -146,7 +147,7 @@ Input__Flag_Lohner  Input__Parameter  Input__TestProb  README  ReferenceSolution
 
 5\. Validate the OpenMP settings by searching for the keyword "OpenMP"
 in the log file
-[[Record__Note | Outputs:-Record__Note]].
+[[Record__Note | Simulation-Logs:-Record__Note]].
 You should see something like
 ```
 OpenMP Diagnosis
@@ -164,12 +165,12 @@ CPU core IDs of all OpenMP threads (tid == thread ID):
 Check the following things:
 * **The number under `NThread` is the same as the runtime
 parameter
-[[OMP_NTHREAD | MPI and OpenMP#OMP_NTHREAD]]
+[[OMP_NTHREAD | MPI-and-OpenMP#OMP_NTHREAD]]
 you just set**
 * **Different threads use different CPU cores**
 
 6\. Check the performance. It should be about
-[[OMP_NTHREAD | MPI and OpenMP#OMP_NTHREAD]]
+[[OMP_NTHREAD | MPI-and-OpenMP#OMP_NTHREAD]]
 times faster
 than the case without OpenMP.
 ``` bash
@@ -186,8 +187,8 @@ To enable both GPU and OpenMP, repeat the steps in
 following modifications.
 
 1\. Edit the `Makefile` as described below and recompile the code.
-* Enable [[GPU | Installation:-Simulation Options#GPU]].
-* Set [[GPU_ARCH | Installation:-Simulation Options#GPU_ARCH]]
+* Enable [[GPU | Installation:-Simulation-Options#GPU]].
+* Set [[GPU_ARCH | Installation:-Simulation-Options#GPU_ARCH]]
 to the GPU architecture in your system
 (see [CUDA GPU list](https://developer.nvidia.com/cuda-gpus) and
 [CUDA compute capability](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability)).
@@ -212,7 +213,7 @@ Run the code with the new executable.
 
 3\. Validate the GPU settings by searching for the keyword "Device Diagnosis"
 in the log file
-[[Record__Note | Outputs:-Record__Note]].
+[[Record__Note | Simulation-Logs:-Record__Note]].
 You should see something like
 ```
 Device Diagnosis
@@ -269,6 +270,6 @@ Total Processing Time : 9.417532 s
 <br>
 
 ## Links
-* [[Next demo -- 3D Blast Wave: hybrid MPI/OpenMP/GPU + yt analysis | Quick Start: 3D Blast Wave]]
-* [[Back to the main page of Quick Start | Quick Start]]
+* [[Next demo -- 3D Blast Wave: hybrid MPI/OpenMP/GPU + yt analysis | Quick-Start:-3D-Blast-Wave]]
+* [[Back to the main page of Quick Start | Quick-Start]]
 
