@@ -443,13 +443,19 @@ Add external acceleration. See
 [[External Acceleration/Potential | Gravity#external-accelerationpotential]]
 for details.
 * **Prototype:**
-`void Init_ExternalAcc_NewProblem();`
+   * `void Init_ExtAccAuxArray_NewProblem( double [] );`
+   * `GPU_DEVICE_NOINLINE static void ExtAcc_NewProblem( real [], const double, const double, const double, const double, const double [] );`
 * **Function Pointer:**
-`Init_ExternalAcc_Ptr`
+   * `Init_ExtAccAuxArray_Ptr`
+   * `SetCPUExtAcc_Ptr`
+   * `SetGPUExtAcc_Ptr`
 * **Runtime Option:**
 [[OPT__GRAVITY_TYPE | Gravity#OPT__GRAVITY_TYPE]] = 2/3
 * **Example:**
-`src/SelfGravity/Init_ExternalAcc.cpp`
+   * `src/TestProblem/Hydro/Plummer/Init_TestProb_Hydro_Plummer.cpp` &#8594;
+`Init_ExtAccAuxArray_Plummer()`
+   * `src/TestProblem/Hydro/Plummer/ExtAcc_Plummer.cpp`
+   * `src/TestProblem/Hydro/Plummer/ExtAcc_Plummer.cu`
 
 ### Problem-specific External Potential
 * **Description:**
