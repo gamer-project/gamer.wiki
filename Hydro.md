@@ -35,6 +35,7 @@ Parameters described on this page:
 [OPT__RESET_FLUID](#OPT__RESET_FLUID), &nbsp;
 [MIN_DENS](#MIN_DENS), &nbsp;
 [MIN_PRES](#MIN_PRES), &nbsp;
+[MIN_EINT](#MIN_EINT), &nbsp;
 [JEANS_MIN_PRES](#JEANS_MIN_PRES), &nbsp;
 [JEANS_MIN_PRES_LEVEL](#JEANS_MIN_PRES_LEVEL), &nbsp;
 [JEANS_MIN_PRES_NCELL](#JEANS_MIN_PRES_NCELL) &nbsp;
@@ -225,13 +226,19 @@ for details.
 <a name="MIN_DENS"></a>
 * #### `MIN_DENS` &ensp; (&#8805;0.0) &ensp; [0.0]
     * **Description:**
-Gas density floor.
+Gas mass density floor.
     * **Restriction:**
 
 <a name="MIN_PRES"></a>
 * #### `MIN_PRES` &ensp; (&#8805;0.0) &ensp; [0.0]
     * **Description:**
 Gas pressure floor.
+    * **Restriction:**
+
+<a name="MIN_EINT"></a>
+* #### `MIN_EINT` &ensp; (&#8805;0.0) &ensp; [0.0]
+    * **Description:**
+Gas internal energy density floor.
     * **Restriction:**
 
 <a name="JEANS_MIN_PRES"></a>
@@ -257,6 +264,7 @@ See [JEANS_MIN_PRES](#JEANS_MIN_PRES).
     * **Description:**
 See [JEANS_MIN_PRES](#JEANS_MIN_PRES).
     * **Restriction:**
+Must be an integer.
 
 
 ## Remarks
