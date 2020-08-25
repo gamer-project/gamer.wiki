@@ -17,6 +17,7 @@ Mandatory steps are marked by &#x1F4CC;.
    *  [Finalize Function](#finalize-function)
    *  [External Acceleration](#external-acceleration)
    *  [External Potential](#external-potential)
+   *  [Equation of State](#equation-of-state) 
 7. [Add Problem-specific Validators](#vii-add-problem-specific-validators)
 8. [Store Problem-specific Input Files](#viii-store-problem-specific-input-files)
 
@@ -497,6 +498,17 @@ for details.
    * `src/TestProblem/ELBDM/ExtPot/Init_TestProb_ELBDM_ExtPot.cpp`
    * `src/SelfGravity/CPU_Poisson/CPU_ExtPot_PointMass.cpp`
    * `src/SelfGravity/GPU_Poisson/CUPOT_ExtPot_PointMass.cu`
+
+### Equation of State
+* **Description:**
+Add a user-specified equation of state. See [[here | equation-of-state]] for details.
+* **Function Pointer:**
+   * `EoS_Init_Ptr`
+* **Compilation Option:**
+[[EOS | Installation: Simulation-Options#EOS]]
+* **Example:**
+   * `src/EoS/User_Template`
+   * `src/EoS/Gamma`
 
 
 ## VII. Add Problem-specific Validators
