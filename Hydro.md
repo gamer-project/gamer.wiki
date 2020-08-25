@@ -8,7 +8,8 @@ Related options:
 [[RSOLVER | Installation: Simulation-Options#RSOLVER]], &nbsp;
 [[DUAL_ENERGY | Installation: Simulation-Options#DUAL_ENERGY]], &nbsp;
 [[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]], &nbsp;
-[[MHD | Installation: Simulation-Options#MHD]] &nbsp;
+[[MHD | Installation: Simulation-Options#MHD]], &nbsp;
+[[EOS | Installation: Simulation-Options#EOS]] &nbsp;
 
 
 ## Runtime Parameters
@@ -274,3 +275,4 @@ Must be an integer.
 
 ## Links
 * [[Main page of Runtime Parameters | Runtime Parameters]]
+* [[Equation of state |equation-of-state]]
