@@ -175,7 +175,8 @@ routine as a template:
    * Add a function `Init_ExtAccAuxArray_NewProblem()` for setting up the
      auxiliary array `ExtAcc_AuxArray[]`, which will be automatically
      passed to `ExtAcc_NewProblem()` as the input array `UserArray[]`. For example,
-     see `src/SelfGravity/Init_ExtAccAuxArray_PointMass.cpp`.
+     see `src/SelfGravity/Init_ExtAccAuxArray_PointMass.cpp`. The array size is
+     set by `EXT_ACC_NAUX_MAX` in `include/Macro.h` (default is 10).
    * Declare function prototypes on top of the file:
       ```C++
       void SetCPUExtAcc_NewProblem( ExtAcc_t &CPUExtAcc_Ptr );
