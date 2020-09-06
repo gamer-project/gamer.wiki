@@ -20,6 +20,7 @@ Parameters described on this page:
 [OPT__GRA_INT_SCHEME](#OPT__GRA_INT_SCHEME), &nbsp;
 [OPT__REF_POT_INT_SCHEME](#OPT__REF_POT_INT_SCHEME), &nbsp;
 [INT_MONO_COEFF](#INT_MONO_COEFF), &nbsp;
+[INT_OPP_SIGN_0TH_ORDER](#INT_OPP_SIGN_0TH_ORDER) &nbsp;
 
 Other related parameters: None
 
@@ -106,6 +107,14 @@ Interpolation scheme for computing the gravitational potential on the newly refi
 Slope limiter coefficient for ensuring monotonicity in interpolation.
 The interpolation results become more diffusive (and presumably also more stable)
 when adopting a smaller value.
+    * **Restriction:**
+
+<a name="INT_OPP_SIGN_0TH_ORDER"></a>
+* #### `INT_OPP_SIGN_0TH_ORDER` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Apply 0th-order interpolation if the values to be interpolated change
+signs in adjacent cells. This helps avoid introducing unphysically large
+velocity in low-density valleys.
     * **Restriction:**
 
 
