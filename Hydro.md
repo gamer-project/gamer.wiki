@@ -37,6 +37,7 @@ Parameters described on this page:
 [MIN_DENS](#MIN_DENS), &nbsp;
 [MIN_PRES](#MIN_PRES), &nbsp;
 [MIN_EINT](#MIN_EINT), &nbsp;
+[OPT__LAST_RESORT_FLOOR](#OPT__LAST_RESORT_FLOOR), &nbsp;
 [JEANS_MIN_PRES](#JEANS_MIN_PRES), &nbsp;
 [JEANS_MIN_PRES_LEVEL](#JEANS_MIN_PRES_LEVEL), &nbsp;
 [JEANS_MIN_PRES_NCELL](#JEANS_MIN_PRES_NCELL) &nbsp;
@@ -44,6 +45,7 @@ Parameters described on this page:
 Other related parameters:
 [[DT__FLUID | Runtime Parameters:-Timestep#DT__FLUID]], &nbsp;
 [[DT__FLUID_INIT | Runtime Parameters:-Timestep#DT__FLUID_INIT]], &nbsp;
+[[AUTO_REDUCE_DT | Runtime Parameters:-Timestep#AUTO_REDUCE_DT]], &nbsp;
 [[FLU_GPU_NPGROUP | GPU#FLU_GPU_NPGROUP]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
@@ -222,6 +224,15 @@ sources or sinks to a simulation. To specify how to reset fluid variables,
 edit the source file `src/Fluid/Flu_ResetByUser.cpp` directly or add a
 specific routine to your test problem files. See [[Adding New Simulations]]
 for details.
+    * **Restriction:**
+
+<a name="OPT__LAST_RESORT_FLOOR"></a>
+* #### `OPT__LAST_RESORT_FLOOR` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Apply floor values (e.g., [MIN_DENS](#MIN_DENS) and [MIN_EINT](#MIN_EINT)) when both
+[OPT__1ST_FLUX_CORR](#OPT__1ST_FLUX_CORR) and
+[[AUTO_REDUCE_DT | Runtime Parameters:-Timestep#AUTO_REDUCE_DT]]
+fail. Always enable this option unless for debugging purposes.
     * **Restriction:**
 
 <a name="MIN_DENS"></a>
