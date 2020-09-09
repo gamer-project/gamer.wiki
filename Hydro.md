@@ -9,7 +9,8 @@ Related options:
 [[DUAL_ENERGY | Installation: Simulation-Options#DUAL_ENERGY]], &nbsp;
 [[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]], &nbsp;
 [[MHD | Installation: Simulation-Options#MHD]], &nbsp;
-[[EOS | Installation: Simulation-Options#EOS]] &nbsp;
+[[EOS | Installation: Simulation-Options#EOS]], &nbsp;
+[[BAROTROPIC_EOS | Installation: Simulation-Options#BAROTROPIC_EOS]] &nbsp;
 
 
 ## Runtime Parameters
