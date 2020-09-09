@@ -2,11 +2,18 @@ This page describes various equation of states (EoS) supported by the
 compilation option [[EOS | Installation: Simulation-Options#EOS]].
 
 * [`EOS_GAMMA`](#EOS_GAMMA): constant-gamma EoS
+* [`EOS_ISOTHERMAL`](#EOS_ISOTHERMAL): isothermal EoS
 * [`EOS_USER`](#EOS_USER): user-specified EoS
 
 
 ## EOS_GAMMA
-This EoS models an ideal gas with a constant adiabatic index [[gamma | Hydro#gamma]].
+An ideal-gas EoS with a constant adiabatic index [[gamma | Hydro#gamma]].
+
+
+## EOS_ISOTHERMAL
+An isothermal EoS with a constant sound speed set by
+[[MOLECULAR_WEIGHT | Hydro#MOLECULAR_WEIGHT]] and
+[[ISO_TEMP | Hydro#ISO_TEMP]].
 
 
 ## EOS_USER
