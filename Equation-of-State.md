@@ -7,7 +7,7 @@ compilation option [[EOS | Installation: Simulation-Options#EOS]].
 
 
 ## EOS_GAMMA
-An ideal-gas EoS with a constant adiabatic index [[gamma | Hydro#gamma]].
+An ideal-gas EoS with a constant adiabatic index [[GAMMA | Hydro#gamma]].
 
 
 ## EOS_ISOTHERMAL
