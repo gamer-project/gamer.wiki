@@ -23,6 +23,7 @@ Parameters described on this page:
 [OPT__BC_FLU_ZP](#OPT__BC_FLU_ZP), &nbsp;
 [GAMMA](#GAMMA), &nbsp;
 [MOLECULAR_WEIGHT](#MOLECULAR_WEIGHT), &nbsp;
+[ISO_TEMP](#ISO_TEMP), &nbsp;
 [OPT__LR_LIMITER](#OPT__LR_LIMITER), &nbsp;
 [MINMOD_COEFF](#MINMOD_COEFF), &nbsp;
 [OPT__1ST_FLUX_CORR](#OPT__1ST_FLUX_CORR), &nbsp;
@@ -119,6 +120,14 @@ Mean molecular weight. It is currently only used for post-processing
 (e.g., when analyzing gas temperature with yt).
     * **Restriction:**
 
+<a name="ISO_TEMP"></a>
+* #### `ISO_TEMP` &ensp; (>0.0) &ensp; [none]
+    * **Description:**
+Temperature in kelvin for the isothermal equation of state.
+    * **Restriction:**
+Only applicable when adopting the compilation option
+[[EOS | Installation: Simulation-Options#EOS]]=`EOS_ISOTHERMAL`.
+
 <a name="OPT__LR_LIMITER"></a>
 * #### `OPT__LR_LIMITER` &ensp; (1=van Leer, 2=generalized minmod, 3=van Albada, 4=van Leer+generalized minmod) &ensp; [4]
     * **Description:**
@@ -126,7 +135,7 @@ Slope limiter for data reconstruction. The coefficient of the
 generalized minmod limiter can be set by [MINMOD_COEFF](#MINMOD_COEFF).
     * **Restriction:**
 Only applicable when adopting the compilation option
-[[FLU_SCHEME | Installation: Simulation-Options#FLU_SCHEME]]=MHM/MHM_RP/CTU.
+[[FLU_SCHEME | Installation: Simulation-Options#FLU_SCHEME]]=`MHM/MHM_RP/CTU`.
 
 <a name="MINMOD_COEFF"></a>
 * #### `MINMOD_COEFF` &ensp; (1.0 &#8804; input &#8804; 2.0) &ensp; [1.5]
