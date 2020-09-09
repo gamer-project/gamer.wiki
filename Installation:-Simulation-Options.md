@@ -61,7 +61,8 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="DUAL_ENERGY"></a> DUAL_ENERGY | DE_ENPY | Enable dual energy formalism | Not supported for FLU_SCHEME=RTVD |
 | <a name="NCOMP_PASSIVE_USER"></a> NCOMP_PASSIVE_USER | &#8805; 0 | Number of user-defined passive scalars | See [[here\|Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes]] for details; not supported for FLU_SCHEME=RTVD |
 | <a name="MHD"></a> MHD | | Magnetohydrodynamics | |
-| <a name="EOS"></a> EOS | EOS_GAMMA<br>EOS_USER | [[Equation of state \|equation-of-state]] | The following options only support EOS_GAMMA: FLU_SCHEME=RTVD/CTU, RSOLVER=EXACT/ROE, COMOVING, DUAL_ENERGY |
+| <a name="EOS"></a> EOS | EOS_GAMMA<br>EOS_ISOTHERMAL<br>EOS_USER | [[Equation of state \|equation-of-state]] | The following options only support EOS_GAMMA: FLU_SCHEME=RTVD/CTU, RSOLVER=EXACT/ROE, COMOVING, DUAL_ENERGY; see also [BAROTROPIC_EOS](#BAROTROPIC_EOS) |
+| <a name="BAROTROPIC_EOS"></a> BAROTROPIC_EOS || Is [EOS](#EOS) barotropic? | Must be disabled for `EOS_GAMMA` and enabled for `EOS_ISOTHERMAL` |
 
 ### Gravity Options
 -- see [[Gravity]] for the related runtime parameters and other settings
