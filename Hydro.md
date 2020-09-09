@@ -110,15 +110,17 @@ See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 <a name="GAMMA"></a>
 * #### `GAMMA` &ensp; (>1.0) &ensp; [none]
     * **Description:**
-Ideal gas ratio of specific heats (i.e., adiabatic index).
+Ratio of specific heats (i.e., adiabatic index) in the ideal gas EoS.
     * **Restriction:**
-Isothermal equation of state (i.e., `GAMMA=1.0`) is not supported.
+Only applicable when adopting the compilation option
+[[EOS | Installation: Simulation-Options#EOS]]=`EOS_GAMMA`.
+Does not support the isothermal EoS (i.e., `GAMMA=1.0`), for which
+one should adopt [[EOS | Installation: Simulation-Options#EOS]]=`EOS_ISOTHERMAL`.
 
 <a name="MOLECULAR_WEIGHT"></a>
 * #### `MOLECULAR_WEIGHT` &ensp; (>0.0) &ensp; [0.6]
     * **Description:**
-Mean molecular weight. It is currently only used for post-processing
-(e.g., when analyzing gas temperature with yt).
+Mean molecular weight.
     * **Restriction:**
 
 <a name="ISO_TEMP"></a>
