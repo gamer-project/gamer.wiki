@@ -213,7 +213,7 @@ when running the code.
 It takes 4 small steps to add a new grid field:
 
 1. Set [[ NCOMP_PASSIVE_USER | Installation:-Simulation-Options#NCOMP_PASSIVE_USER]]
-to 1 (or N if there are N new fields) in the Makefile.
+to `N` (for `N` new fields) in the Makefile.
 
 2. Declare a global integer variable on the top of the problem source
 file to store the new field index. For example,
@@ -257,8 +257,8 @@ initialization function `Init_TestProb_Hydro_NewProblem()`.
     Init_Field_User_Ptr = AddNewField_NewProblem;
     ```
 
-    **Caution:** the built-in field `Metal` with the field index `Idx_Metal`
-will be added automatically when enabling [[ GRACKLE_METAL | Chemistry-and-Radiation#GRACKLE_METAL ]].
+    **Caution: the built-in field `Metal` with the field index `Idx_Metal`
+will be added automatically when enabling [[ GRACKLE_METAL | Chemistry-and-Radiation#GRACKLE_METAL ]].**
 
 4. Assign initial values to the new field in `SetGridIC()` using the corresponding
 field index. For example,
@@ -268,10 +268,11 @@ field index. For example,
                     const int lv, double AuxArray[] )
     {
         ...
-        fluid[NewFieldIdx] = 1.0;
+        fluid[NewFieldIdx] = 3.7; // it should be mass density instead of mass fraction
         ...
     }
     ```
+    **Caution: assign mass density instead of mass fraction to `fluid[NewFieldIdx]`.**
 
 ### Particle Attributes
 
