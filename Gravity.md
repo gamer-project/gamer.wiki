@@ -22,8 +22,9 @@ Parameters described on this page:
 [MG_NPOST_SMOOTH](#MG_NPOST_SMOOTH), &nbsp;
 [MG_TOLERATED_ERROR](#MG_TOLERATED_ERROR), &nbsp;
 [OPT__GRA_P5_GRADIENT](#OPT__GRA_P5_GRADIENT), &nbsp;
-[OPT__GRAVITY_TYPE](#OPT__GRAVITY_TYPE), &nbsp;
-[OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT)
+[OPT__SELF_GRAVITY](#OPT__SELF_GRAVITY), &nbsp;
+[OPT__EXT_ACC](#OPT__EXT_ACC), &nbsp;
+[OPT__EXT_POT](#OPT__EXT_POT)
 
 Other related parameters:
 [[DT__GRAVITY | Runtime-Parameters:-Timestep#DT__GRAVITY]], &nbsp;
@@ -127,25 +128,30 @@ as well when adopting the compilation option
 [[UNSPLIT_GRAVITY | Installation:-Simulation-Options#UNSPLIT_GRAVITY]])
 in the header file `Macro.h`. Unsupported for particle update.
 
-<a name="OPT__GRAVITY_TYPE"></a>
-* #### `OPT__GRAVITY_TYPE` &ensp; (1=self gravity, 2=external gravity, 3=both) &ensp; [none]
+<a name="OPT__SELF_GRAVITY"></a>
+* #### `OPT__SELF_GRAVITY` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-Gravity source. See
+Enable self-gravity.
+    * **Restriction:**
+
+<a name="OPT__EXT_ACC"></a>
+* #### `OPT__EXT_ACC` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Add external acceleration. See
 [External Acceleration/Potential](#external-accelerationpotential)
 for how to specify external acceleration.
     * **Restriction:**
-External acceleration (`OPT__GRAVITY_TYPE=2/3`) is only supported
-for hydro and MHD.
+Not applicable to the wave dark matter simulations
+([[MODEL | Installation:-Simulation-Options#MODEL]]=ELBDM).
 
-<a name="OPT__EXTERNAL_POT"></a>
-* #### `OPT__EXTERNAL_POT` &ensp; (0=off, 1=on) &ensp; [0]
+<a name="OPT__EXT_POT"></a>
+* #### `OPT__EXT_POT` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
 Add external potential. See
 [External Acceleration/Potential](#external-accelerationpotential)
 for how to specify external potential.
     * **Restriction:**
-Only applicable to the wave dark matter simulations
-([[MODEL | Installation:-Simulation-Options#MODEL]]=ELBDM).
+
 
 ## Remarks
 
