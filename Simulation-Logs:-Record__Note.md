@@ -283,8 +283,9 @@ SOR_MAX_ITER                    60
 SOR_MIN_ITER                    10
 POT_GPU_NPGROUP                 768
 OPT__GRA_P5_GRADIENT            0
-OPT__GRAVITY_TYPE               1
-OPT__EXTERNAL_POT               0
+OPT__SELF_GRAVITY               1
+OPT__EXT_ACC                    0
+OPT__EXT_POT                    0
 AveDensity_Init                 2.9407660e-04
 ***********************************************************************************
 
