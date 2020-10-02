@@ -468,18 +468,15 @@ Add external acceleration. See
 [[External Acceleration/Potential | Gravity#external-accelerationpotential]]
 for details.
 * **Prototype:**
-   * `void Init_ExtAccAuxArray_NewProblem( double [] );`
-   * `GPU_DEVICE_NOINLINE static void ExtAcc_NewProblem( real [], const double, const double, const double, const double, const double [] );`
+   * `void Init_ExtAcc_NewProblem();`
 * **Function Pointer:**
-   * `Init_ExtAccAuxArray_Ptr`
-   * `SetCPUExtAcc_Ptr`
-   * `SetGPUExtAcc_Ptr`
+   * `Init_ExtAcc_Ptr`
 * **Runtime Option:**
-[[OPT__GRAVITY_TYPE | Gravity#OPT__GRAVITY_TYPE]] = 2/3
+[[OPT__EXT_ACC | Gravity#OPT__EXT_ACC]]
 * **Example:**
    * `src/TestProblem/Hydro/Plummer/Init_TestProb_Hydro_Plummer.cpp`
    * `src/TestProblem/Hydro/Plummer/ExtAcc_Plummer.cpp`
-   * `src/TestProblem/Hydro/Plummer/ExtAcc_Plummer.cu`
+   * `src/SelfGravity/CPU_Gravity/CPU_ExtAcc_PointMass.cpp`
 
 ### External Potential
 * **Description:**
@@ -487,18 +484,15 @@ Add external potential. See
 [[External Acceleration/Potential | Gravity#external-accelerationpotential]]
 for details.
 * **Prototype:**
-   * `void Init_ExtPotAuxArray_NewProblem( double [] );`
-   * `GPU_DEVICE_NOINLINE static void ExtPot_NewProblem( const double, const double, const double, const double, const double [] );`
+   * `void Init_ExtPot_NewProblem();`
 * **Function Pointer:**
-   * `Init_ExtPotAuxArray_Ptr`
-   * `SetCPUExtPot_Ptr`
-   * `SetGPUExtPot_Ptr`
+   * `Init_ExtPot_Ptr`
 * **Runtime Option:**
-[[OPT__EXTERNAL_POT | Gravity#OPT__EXTERNAL_POT]]
+[[OPT__EXT_POT | Gravity#OPT__EXT_POT]]
 * **Example:**
-   * `src/TestProblem/ELBDM/ExtPot/Init_TestProb_ELBDM_ExtPot.cpp`
+   * `src/TestProblem/Hydro/Plummer/Init_TestProb_Hydro_Plummer.cpp`
+   * `src/TestProblem/Hydro/Plummer/ExtPot_Plummer.cpp`
    * `src/SelfGravity/CPU_Poisson/CPU_ExtPot_PointMass.cpp`
-   * `src/SelfGravity/GPU_Poisson/CUPOT_ExtPot_PointMass.cu`
 
 ### Equation of State
 * **Description:**
