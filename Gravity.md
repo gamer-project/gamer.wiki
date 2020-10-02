@@ -162,7 +162,7 @@ general procedure of
 first and be aware that adding external acceleration/potential takes a few extra steps
 in order to utilize GPUs.
 
-1. Set [OPT__GRAVITY_TYPE](#OPT__GRAVITY_TYPE)=2/3.
+1. Enable [OPT__EXT_ACC](#OPT__EXT_ACC).
 2. Go to your new test problem folder and copy the built-in point-mass acceleration
 routine as a template:
    ```
@@ -170,6 +170,10 @@ routine as a template:
    ```
 3. Edit `ExtAcc_NewProblem.cpp` to
    * Replace the keyword `PointMass` by `NewProblem` (or whatever appropriate).
+   * Edit the routine `SetExtAccAuxArray_NewProblem()` to set the
+     auxiliary array `AuxArray[]`, which will be automatically
+     passed to `ExtAcc_NewProblem()` as the input array `UserArray[]`.
+     The array size is set by `EXT_ACC_NAUX_MAX` in `include/Macro.h` (default 20).
    * Edit the routine `ExtAcc_NewProblem()`, which should return the external
      acceleration `Acc[]` at `(x, y, z, Time)`.
 4. Link `ExtAcc_NewProblem.cpp` to a corresponding CUDA source file:
@@ -178,40 +182,26 @@ routine as a template:
    ```
    This avoids writing redundant codes for CPU and GPU runs separately.
 5. Edit your problem source file (e.g., `Init_TestProb_Hydro_NewProblem.cpp`) to
-   * Add a function `Init_ExtAccAuxArray_NewProblem()` for setting up the
-     auxiliary array `ExtAcc_AuxArray[]`, which will be automatically
-     passed to `ExtAcc_NewProblem()` as the input array `UserArray[]`. For example,
-     see `src/SelfGravity/Init_ExtAccAuxArray_PointMass.cpp`. The array size is
-     set by `EXT_ACC_NAUX_MAX` in `include/Macro.h` (default is 10).
-   * Declare function prototypes on top of the file:
+   * Declare a function prototype on top of the file:
       ```C++
-      void SetCPUExtAcc_NewProblem( ExtAcc_t &CPUExtAcc_Ptr );
-      # ifdef GPU
-      void SetGPUExtAcc_NewProblem( ExtAcc_t &GPUExtAcc_Ptr );
-      # endif
+      void Init_ExtAcc_NewProblem();
       ```
-   * Set up the following function pointers in your problem initialization
-   function (e.g., `Init_TestProb_Hydro_NewProblem`):
+   * Set up a function pointer in your problem initialization
+   function (e.g., `Init_TestProb_Hydro_NewProblem()`):
       ```C++
       # ifdef GRAVITY
-         Init_ExtAccAuxArray_Ptr = Init_ExtAccAuxArray_NewProblem;
-         SetCPUExtAcc_Ptr        = SetCPUExtAcc_NewProblem;
-      #  ifdef GPU
-         SetGPUExtAcc_Ptr        = SetGPUExtAcc_NewProblem;
-      #  endif // #ifdef GPU
-      # endif // #ifdef GRAVITY
+        Init_ExtAcc_Ptr = Init_ExtAcc_NewProblem
+      # endif
       ```
 
 Adding external potential can be done in a very similar way.
-Enable [OPT__EXTERNAL_POT](#OPT__EXTERNAL_POT) and then follw the procedure
-above except for replacing the keyword `Acc` by `Pot`.
+Enable [OPT__EXT_POT](#OPT__EXT_POT) and then follow the procedure
+above and replace `Acc` by `Pot`. A point-mass example can be found
+at `src/SelfGravity/CPU_Poisson/CPU_ExtPot_PointMass.cpp`.
 
-
-**Caution: Hydrodynamic simulations
-(i.e., [[MODEL | Installation:-Simulation-Options#MODEL]]=HYDRO)
-only supports external acceleration while wave dark matter simulations
+**Caution: wave dark matter simulations
 (i.e., [[MODEL | Installation:-Simulation-Options#MODEL]]=ELBDM)
-only supports external potential.**
+does not support external acceleration. Just use external potential.**
 
 
 <br>
