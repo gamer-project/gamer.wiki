@@ -269,7 +269,7 @@ does not support external acceleration. Just use external potential.**
 
 #### Using Table:
 
-External potential can also be set via a table loaded from disk.
+External potential can also be set via interpolating a table loaded from disk.
 Set [OPT__EXT_POT](#OPT__EXT_POT)`=2` and all `EXT_POT_TABLE_*` parameters.
 The following C++ example creates such a table with a point-mass potential.
 
@@ -317,6 +317,10 @@ int main()
    delete [] ExtPot;
 }
 ```
+
+[Optional] To implement a user-specified interpolation routine, use
+`src/SelfGravity/CPU_Poisson/CPU_ExtPot_Tabular.cpp` as a template and
+follow the steps [2-5] in [Using Analytical Function](#using-analytical-function).
 
 **Caution: external acceleration does not support this functionality yet.**
 
