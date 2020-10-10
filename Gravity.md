@@ -24,7 +24,15 @@ Parameters described on this page:
 [OPT__GRA_P5_GRADIENT](#OPT__GRA_P5_GRADIENT), &nbsp;
 [OPT__SELF_GRAVITY](#OPT__SELF_GRAVITY), &nbsp;
 [OPT__EXT_ACC](#OPT__EXT_ACC), &nbsp;
-[OPT__EXT_POT](#OPT__EXT_POT)
+[OPT__EXT_POT](#OPT__EXT_POT), &nbsp;
+[EXT_POT_TABLE_NAME](#EXT_POT_TABLE_NAME), &nbsp;
+[EXT_POT_TABLE_NPOINT_X](#EXT_POT_TABLE_NPOINT_X), &nbsp;
+[EXT_POT_TABLE_NPOINT_Y](#EXT_POT_TABLE_NPOINT_Y), &nbsp;
+[EXT_POT_TABLE_NPOINT_Z](#EXT_POT_TABLE_NPOINT_Z), &nbsp;
+[EXT_POT_TABLE_DH](#EXT_POT_TABLE_DH), &nbsp;
+[EXT_POT_TABLE_EDGEL_X](#EXT_POT_TABLE_EDGEL_X), &nbsp;
+[EXT_POT_TABLE_EDGEL_Y](#EXT_POT_TABLE_EDGEL_Y), &nbsp;
+[EXT_POT_TABLE_EDGEL_Z](#EXT_POT_TABLE_EDGEL_Z)
 
 Other related parameters:
 [[DT__GRAVITY | Runtime-Parameters:-Timestep#DT__GRAVITY]], &nbsp;
@@ -145,12 +153,65 @@ Not applicable to the wave dark matter simulations
 ([[MODEL | Installation:-Simulation-Options#MODEL]]=ELBDM).
 
 <a name="OPT__EXT_POT"></a>
-* #### `OPT__EXT_POT` &ensp; (0=off, 1=on) &ensp; [0]
+* #### `OPT__EXT_POT` &ensp; (0=off, 1=function, 2=table) &ensp; [0]
     * **Description:**
 Add external potential. See
 [External Acceleration/Potential](#external-accelerationpotential)
 for how to specify external potential.
     * **Restriction:**
+
+<a name="EXT_POT_TABLE_NAME"></a>
+* #### `EXT_POT_TABLE_NAME` &ensp; (string) &ensp; [none]
+    * **Description:**
+For [OPT__EXT_POT](#OPT__EXT_POT)`=2`: table name.
+    * **Restriction:**
+
+<a name="EXT_POT_TABLE_NPOINT_X"></a>
+* #### `EXT_POT_TABLE_NPOINT_X` &ensp; (>1) &ensp; [none]
+    * **Description:**
+For [OPT__EXT_POT](#OPT__EXT_POT)`=2`: table size (i.e., number of data points) along the x direction.
+    * **Restriction:**
+
+<a name="EXT_POT_TABLE_NPOINT_Y"></a>
+* #### `EXT_POT_TABLE_NPOINT_Y` &ensp; (>1) &ensp; [none]
+    * **Description:**
+See [EXT_POT_TABLE_NPOINT_X](#EXT_POT_TABLE_NPOINT_X).
+    * **Restriction:**
+
+<a name="EXT_POT_TABLE_NPOINT_Z"></a>
+* #### `EXT_POT_TABLE_NPOINT_Z` &ensp; (>1) &ensp; [none]
+    * **Description:**
+See [EXT_POT_TABLE_NPOINT_X](#EXT_POT_TABLE_NPOINT_X).
+    * **Restriction:**
+
+<a name="EXT_POT_TABLE_DH"></a>
+* #### `EXT_POT_TABLE_DH` &ensp; (>0.0) &ensp; [none]
+    * **Description:**
+For [OPT__EXT_POT](#OPT__EXT_POT)`=2`: spatial interval between adjacent tabular data.
+    * **Restriction:**
+
+<a name="EXT_POT_TABLE_EDGEL_X"></a>
+* #### `EXT_POT_TABLE_EDGEL_X` &ensp; (cover the simulation domain) &ensp; [none]
+    * **Description:**
+For [OPT__EXT_POT](#OPT__EXT_POT)`=2`: starting x coordinate of the tabular data.
+    * **Restriction:**
+Must cover the simulation domain. Specifically, `EXT_POT_TABLE_EDGEL_X` must be
+smaller or equal to the domain left edge and
+`EXT_POT_TABLE_EDGEL_X + (EXT_POT_TABLE_NPOINT_X-1)*EXT_POT_TABLE_DH`
+must be larger or equal to the domain right edge.
+
+<a name="EXT_POT_TABLE_EDGEL_Y"></a>
+* #### `EXT_POT_TABLE_EDGEL_Y` &ensp; (cover the simulation domain) &ensp; [none]
+    * **Description:**
+See [EXT_POT_TABLE_EDGEL_X](#EXT_POT_TABLE_EDGEL_X).
+    * **Restriction:**
+
+<a name="EXT_POT_TABLE_EDGEL_Z"></a>
+* #### `EXT_POT_TABLE_EDGEL_Z` &ensp; (cover the simulation domain) &ensp; [none]
+    * **Description:**
+See [EXT_POT_TABLE_EDGEL_X](#EXT_POT_TABLE_EDGEL_X).
+    * **Restriction:**
+
 
 
 ## Remarks
