@@ -493,6 +493,8 @@ for details.
    * `src/TestProblem/Hydro/Plummer/Init_TestProb_Hydro_Plummer.cpp`
    * `src/TestProblem/Hydro/Plummer/ExtPot_Plummer.cpp`
    * `src/SelfGravity/CPU_Poisson/CPU_ExtPot_PointMass.cpp`
+   * `src/SelfGravity/CPU_Poisson/CPU_ExtPot_Tabular.cpp`
+
 
 ### Equation of State
 * **Description:**
