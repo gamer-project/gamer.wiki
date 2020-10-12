@@ -8,7 +8,7 @@ parallel scalability and supports a rich set of physics modules.
 ### Physics Modules
 * Hydrodynamics
 * [Magnetohydrodynamics](https://arxiv.org/abs/1804.03479)
-* Self-gravity
+* Self-gravity and external gravity
 * Particles
 * Chemistry and radiative processes with [GRACKLE](http://grackle.readthedocs.io/en/latest/index.html)
 * General equation of state
