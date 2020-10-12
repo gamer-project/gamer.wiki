@@ -11,6 +11,7 @@ parallel scalability and supports a rich set of physics modules.
 * Self-gravity
 * Particles
 * Chemistry and radiative processes with [GRACKLE](http://grackle.readthedocs.io/en/latest/index.html)
+* General equation of state
 
 ### Other Features
 * Adaptive mesh refinement
@@ -24,7 +25,6 @@ parallel scalability and supports a rich set of physics modules.
 ### Upcoming Physics and Features
 * [Wave dark matter (&psi;DM)](http://www.nature.com/nphys/journal/v10/n7/covers/index.html)
 * Non-Cartesian coordinates
-* General equation of state
 * Special relativistic hydrodynamics
 
 ### Need Helps?
