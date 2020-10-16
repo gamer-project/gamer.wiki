@@ -81,7 +81,7 @@ See the restrictions on [FLU_GPU_NPGROUP](#FLU_GPU_NPGROUP) and
 
 To query all GPUs on a node, use the command
 ``` bash
-> nvidiam-smi
+> nvidia-smi
 ```
 Here is an example on a node with 2 Tesla K40m GPUs:
 ```
