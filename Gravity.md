@@ -191,14 +191,14 @@ For [OPT__EXT_POT](#OPT__EXT_POT)`=2`: spatial interval between adjacent tabular
     * **Restriction:**
 
 <a name="EXT_POT_TABLE_EDGEL_X"></a>
-* #### `EXT_POT_TABLE_EDGEL_X` &ensp; (cover the simulation domain) &ensp; [none]
+* #### `EXT_POT_TABLE_EDGEL_X` &ensp; (cover the simulation domain plus ghost zones) &ensp; [none]
     * **Description:**
 For [OPT__EXT_POT](#OPT__EXT_POT)`=2`: starting x coordinate of the tabular data.
     * **Restriction:**
-Must cover the simulation domain. Specifically, `EXT_POT_TABLE_EDGEL_X` must be
-smaller or equal to the domain left edge and
+Must cover the simulation domain plus gravity ghost zones. Specifically, `EXT_POT_TABLE_EDGEL_X` must be
+smaller or equal to `DomainLeftEdge - 1*RootLevelCell` and
 `EXT_POT_TABLE_EDGEL_X + (EXT_POT_TABLE_NPOINT_X-1)*EXT_POT_TABLE_DH`
-must be larger or equal to the domain right edge.
+must be larger or equal to `DomainRightEdge + 1*RootLevelCell`.
 
 <a name="EXT_POT_TABLE_EDGEL_Y"></a>
 * #### `EXT_POT_TABLE_EDGEL_Y` &ensp; (cover the simulation domain) &ensp; [none]
