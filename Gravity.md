@@ -283,11 +283,11 @@ int main()
 {
 // parameters
    const char  *Filename = "ExtPotTable";       // EXT_POT_TABLE_NAME
-   const int    NX       = 129;                 // EXT_POT_TABLE_NPOINT_X
-   const int    NY       = 129;                 // EXT_POT_TABLE_NPOINT_Y
-   const int    NZ       = 129;                 // EXT_POT_TABLE_NPOINT_Z
+   const int    NX       = 131;                 // EXT_POT_TABLE_NPOINT_X
+   const int    NY       = 131;                 // EXT_POT_TABLE_NPOINT_Y
+   const int    NZ       = 131;                 // EXT_POT_TABLE_NPOINT_Z
    const double dh       = 0.0078125;           // EXT_POT_TABLE_NPOINT_DH
-   const double EdgeL[3] = { 0.0, 0.0, 0.0 };   // EXT_POT_TABLE_EDGEL_X/Y/Z
+   const double EdgeL[3] = { -dh, -dh, -dh };   // EXT_POT_TABLE_EDGEL_X/Y/Z
 
 // set the external potential array
    const double G  = 1.0;                       // gravitational constant
