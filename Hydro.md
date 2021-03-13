@@ -35,6 +35,7 @@ Parameters described on this page:
 [OPT__FIXUP_RESTRICT](#OPT__FIXUP_RESTRICT), &nbsp;
 [OPT__CORR_AFTER_ALL_SYNC](#OPT__CORR_AFTER_ALL_SYNC), &nbsp;
 [OPT__NORMALIZE_PASSIVE](#OPT__NORMALIZE_PASSIVE), &nbsp;
+[OPT__INT_FRAC_PASSIVE_LR](#OPT__INT_FRAC_PASSIVE_LR), &nbsp;
 [OPT__RESET_FLUID](#OPT__RESET_FLUID), &nbsp;
 [MIN_DENS](#MIN_DENS), &nbsp;
 [MIN_PRES](#MIN_PRES), &nbsp;
@@ -225,6 +226,13 @@ Must be turned on when enabling the compilation option
     * **Description:**
 Renormalize passively advected scalars after every update to ensure that
 the sum of their mass fractions equals unity. See also
+[[ Add Problem-specific Grid Fields and Particle Attributes | Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes ]].
+    * **Restriction:**
+
+<a name="OPT__INT_FRAC_PASSIVE_LR"></a>
+* #### `OPT__INT_FRAC_PASSIVE_LR` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Convert specified passive scalars from mass density to fraction during data reconstruction. See also
 [[ Add Problem-specific Grid Fields and Particle Attributes | Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes ]].
     * **Restriction:**
 
