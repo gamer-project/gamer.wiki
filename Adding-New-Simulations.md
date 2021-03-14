@@ -236,7 +236,7 @@ and get the field index. For example,
     void AddNewField_NewProblem()
     {
        if ( NewFieldIdx == Idx_Undefined )
-          NewFieldIdx = AddField( "NewFieldLabel", NORMALIZE_YES );
+          NewFieldIdx = AddField( "NewFieldLabel", NORMALIZE_YES, INTERP_FRAC_YES );
     }
     ```
 
@@ -249,6 +249,11 @@ is just to avoid redundant assignments to the same field index variable.
 It controls whether the new field will be renormalized by the total gas density
 after every update when enabling
 [[ OPT__NORMALIZE_PASSIVE | Hydro#OPT__NORMALIZE_PASSIVE ]].
+
+    The third parameter should be set to either `INTERP_FRAC_YES` or `INTERP_FRAC_NO`.
+It controls whether the new field will be converted to mass fraction during interpolation
+when enabling 
+[[ OPT__INT_FRAC_PASSIVE_LR | Hydro#OPT__INT_FRAC_PASSIVE_LR ]].
 
     One must also set the function pointer `Init_Field_User_Ptr` in the problem
 initialization function `Init_TestProb_Hydro_NewProblem()`.
