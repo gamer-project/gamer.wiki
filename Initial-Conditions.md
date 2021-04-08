@@ -415,6 +415,7 @@ Parameters described on this page:
 [RESTART_LOAD_NRANK](#RESTART_LOAD_NRANK), &nbsp;
 [OPT__RESTART_RESET](#OPT__RESTART_RESET), &nbsp;
 [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL), &nbsp;
+[OPT__UM_IC_NLEVEL](#OPT__UM_IC_NLEVEL), &nbsp;
 [OPT__UM_IC_NVAR](#OPT__UM_IC_NVAR), &nbsp;
 [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT), &nbsp;
 [OPT__UM_IC_DOWNGRADE](#OPT__UM_IC_DOWNGRADE), &nbsp;
@@ -469,7 +470,14 @@ simulation starts over again.
 <a name="OPT__UM_IC_LEVEL"></a>
 * #### `OPT__UM_IC_LEVEL` &ensp; (0 &#8804; input < [[NLEVEL | Installation:-Simulation Options#NLEVEL]]) &ensp; [0]
     * **Description:**
-AMR level corresponding to the uniform-mesh initial condition file.
+Starting AMR level in the uniform-mesh initial condition file.
+See [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
+    * **Restriction:**
+
+<a name="OPT__UM_IC_NLEVEL"></a>
+* #### `OPT__UM_IC_NLEVEL` &ensp; (1 &#8804; input &#8804; [[NLEVEL | Installation:-Simulation Options#NLEVEL]]-[OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL)) &ensp; [1]
+    * **Description:**
+Number of AMR levels in the uniform-mesh initial condition file.
 See [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
     * **Restriction:**
 
