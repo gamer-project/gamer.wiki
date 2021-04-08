@@ -322,6 +322,10 @@ in the regions satisfying any refinement criterion.
 The initial condition file `UM_IC` can be loaded concurrently by multiple
 MPI processes using [OPT__UM_IC_LOAD_NRANK](#OPT__UM_IC_LOAD_NRANK).
 
+To support AMR data in `UM_IC`, set [OPT__UM_IC_NLEVEL](#OPT__UM_IC_NLEVEL)>1 and
+edit the input table `Input__UM_IC_RefineRegion`. See `example/input/Input__UM_IC_RefineRegion`
+and the example code `tool/inits/create_UM_IC.cpp` for details.
+
 **Caution: [OPT__INIT](#OPT__INIT)=3 does not fully support
 user-defined passively advected scalars (i.e.,
 [[NCOMP_PASSIVE_USER | Installation: Simulation-Options#NCOMP_PASSIVE_USER]]>0) yet.
