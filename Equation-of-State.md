@@ -41,6 +41,9 @@ in `include/Macro.h` (default is 10).
         * `EoS_DensEint2Pres_NewProblem()`: convert gas mass density and internal energy density to gas pressure.
         * `EoS_DensPres2Eint_NewProblem()`: convert gas mass density and pressure to gas internal energy density.
         * `EoS_DensPres2CSqr_NewProblem()`: convert gas mass density and pressure to sound speed squared.
+        * `EoS_DensEint2Temp_NewProblem()`: convert gas mass density and internal energy to gas temperature [OPTIONAL].
+        * `EoS_DensTemp2Pres_NewProblem()`: convert gas mass density and temperature to gas pressure [OPTIONAL].
+        * `EoS_General_NewProblem()`: general conversion between user-specified input and output variables [OPTIONAL].
 
         **Caution:**
         * All conversion functions must be thread-safe and not use any global variable.
