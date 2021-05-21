@@ -134,7 +134,7 @@ Only applicable when adopting the compilation option
 [[EOS | Installation: Simulation-Options#EOS]]=`EOS_ISOTHERMAL`.
 
 <a name="OPT__LR_LIMITER"></a>
-* #### `OPT__LR_LIMITER` &ensp; (1=van Leer, 2=generalized minmod, 3=van Albada, 4=van Leer+generalized minmod) &ensp; [4]
+* #### `OPT__LR_LIMITER` &ensp; (-1&#8594; set to default, 0=none, 1=van Leer, 2=generalized minmod, 3=van Albada, 4=van Leer+generalized minmod, 6=central) &ensp; [-1]
     * **Description:**
 Slope limiter for data reconstruction. The coefficient of the
 generalized minmod limiter can be set by [MINMOD_COEFF](#MINMOD_COEFF).
