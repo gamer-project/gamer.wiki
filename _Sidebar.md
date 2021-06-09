@@ -16,6 +16,7 @@
 * [[ Simulation Logs | Simulation-Logs ]]
 * [[ Data Analysis | Data-Analysis ]]
 * [[ Test Problems | Test-Problems ]]
+* [[ Troubleshooting | Troubleshooting ]]
 
 
 **Advanced Topics**
