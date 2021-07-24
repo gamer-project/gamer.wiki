@@ -365,8 +365,8 @@ The following example illustrates the procedure to add a problem-specific
     Output_User_Ptr = Output_NewProblem;
     ```
 
-4. Turn on the corresponding runtime option in
-[[Input__Parameter | Runtime-Parameters#input__parameter]]
+4. Turn on the corresponding runtime option
+[[OPT__OUTPUT_USER | Outputs#OPT__OUTPUT_USER]].
 when running the code.
 
     ```
