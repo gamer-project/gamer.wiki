@@ -152,7 +152,7 @@ solutions.
     * **Restriction:**
 
 <a name="OPT__1ST_FLUX_CORR"></a>
-* #### `OPT__1ST_FLUX_CORR` &ensp; (0=off, 1=3D, 2=3D+1D) &ensp; [2]
+* #### `OPT__1ST_FLUX_CORR` &ensp; (<0 &#8594; set to default, 0=off, 1=3D, 2=3D+1D) &ensp; [2]
     * **Description:**
 Correct unphysical results (e.g., negative density or pressure) by
 recalculating the solutions of failed cells with only first-order
@@ -165,10 +165,10 @@ The number of cells corrected by this option will be recorded in the file
     * **Restriction:**
 Only applicable when adopting the compilation option
 [[FLU_SCHEME | Installation: Simulation-Options#FLU_SCHEME]]=MHM/MHM_RP/CTU.
-Not currently supported for [[MHD | Installation: Simulation-Options#MHD]].
+[[MHD | Installation: Simulation-Options#MHD]] currently does not support `3D+1D`.
 
 <a name="OPT__1ST_FLUX_CORR_SCHEME"></a>
-* #### `OPT__1ST_FLUX_CORR_SCHEME` &ensp; (1=Roe, 2=HLLC, 3=HLLE) &ensp; [1]
+* #### `OPT__1ST_FLUX_CORR_SCHEME` &ensp; (<0 &#8594; set to default, 0=none, 1=Roe, 2=HLLC, 3=HLLE, 4=HLLD) &ensp; [1]
     * **Description:**
 Riemann solver for `OPT__1ST_FLUX_CORR`.
     * **Restriction:**
