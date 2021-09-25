@@ -245,6 +245,10 @@ void Par_Init_ByFunction( const long NPar_ThisRank, const long NPar_AllRank,
 See also
 [[ Add Problem-specific Grid Fields and Particle Attributes | Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes ]] for adding user-defined particle attributes.
 
+GAMER has a built-in routine for constructing a particle initial condition in equilibrium
+(e.g., Plummer, NFW, tabular). Please refer to the test problem `Hydro/ParticleEquilibriumIC`
+for its usage.
+
 
 ## Setting IC from Files
 
