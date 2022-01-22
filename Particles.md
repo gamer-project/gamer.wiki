@@ -20,6 +20,7 @@ Parameters described on this page:
 [PAR_IMPROVE_ACC](#PAR_IMPROVE_ACC), &nbsp;
 [PAR_PREDICT_POS](#PAR_PREDICT_POS), &nbsp;
 [PAR_REMOVE_CELL](#PAR_REMOVE_CELL) &nbsp;
+[OPT__FREEZE_PAR](#OPT__FREEZE_PAR) &nbsp;
 
 Other related parameters:
 [[DT__PARVEL | Runtime Parameters:-Timestep#DT__PARVEL]], &nbsp;
@@ -123,6 +124,13 @@ interpolation scheme ([PAR_INTERP](#PAR_INTERP)).
     * **Restriction:**
 Only applicable when adopting the isolated gravity boundary condition
 (i.e., [[OPT__BC_POT | Gravity#OPT__BC_POT]]=2).
+
+<a name="OPT__FREEZE_PAR"></a>
+* #### `OPT__FREEZE_PAR` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Do not update particle position and velocity (except for tracer particles).
+It can be useful for evolving fluid in a static gravitational potential of particles.
+    * **Restriction:**
 
 
 ## Remarks
