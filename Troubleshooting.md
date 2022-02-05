@@ -1,6 +1,14 @@
-```
-ERROR : CUDA ERROR : out of memory !!
-```
-Solution: Reduce [[NSTREAM | GPU#NSTREAM]]
-in [[Input__Parameter | Runtime-Parameters#input__parameter]]
-to 16 or even smaller if the issue persists.
+* #### Running out of GPU memory
+   * **Description**:
+   ```
+   ERROR : CUDA ERROR : out of memory !!
+   ```
+   * **Solution**: Reduce [[NSTREAM | GPU#NSTREAM]] until the issue is resolved.
+* * *
+
+* #### Instability with MHD
+   * **Description**: See this [issue](https://github.com/gamer-project/gamer/issues/80#issuecomment-1030177067) report.
+   * **Solution**: Update `CUDA` to 11.3 or higher. 
+
+* * *
+
