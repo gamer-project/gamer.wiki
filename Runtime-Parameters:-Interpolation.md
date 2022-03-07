@@ -20,6 +20,7 @@ Parameters described on this page:
 [OPT__GRA_INT_SCHEME](#OPT__GRA_INT_SCHEME), &nbsp;
 [OPT__REF_POT_INT_SCHEME](#OPT__REF_POT_INT_SCHEME), &nbsp;
 [INT_MONO_COEFF](#INT_MONO_COEFF), &nbsp;
+[MONO_MAX_ITER](#MONO_MAX_ITER), &nbsp;
 [INT_OPP_SIGN_0TH_ORDER](#INT_OPP_SIGN_0TH_ORDER) &nbsp;
 
 Other related parameters: None
@@ -107,6 +108,13 @@ Interpolation scheme for computing the gravitational potential on the newly refi
 Slope limiter coefficient for ensuring monotonicity in interpolation.
 The interpolation results become more diffusive (and presumably also more stable)
 when adopting a smaller value.
+    * **Restriction:**
+
+<a name="MONO_MAX_ITER"></a>
+* #### `MONO_MAX_ITER` &ensp; (0=off, &#8805;0=on) &ensp; [0]
+    * **Description:**
+Maximum number of iterations to reduce [INT_MONO_COEFF](#INT_MONO_COEFF)
+when interpolation fails. It improves code stability.
     * **Restriction:**
 
 <a name="INT_OPP_SIGN_0TH_ORDER"></a>
