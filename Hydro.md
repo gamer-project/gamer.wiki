@@ -27,6 +27,7 @@ Parameters described on this page:
 [ISO_TEMP](#ISO_TEMP), &nbsp;
 [OPT__LR_LIMITER](#OPT__LR_LIMITER), &nbsp;
 [MINMOD_COEFF](#MINMOD_COEFF), &nbsp;
+[MINMOD_MAX_ITER](#MINMOD_MAX_ITER), &nbsp;
 [OPT__1ST_FLUX_CORR](#OPT__1ST_FLUX_CORR), &nbsp;
 [OPT__1ST_FLUX_CORR_SCHEME](#OPT__1ST_FLUX_CORR_SCHEME), &nbsp;
 [DUAL_ENERGY_SWITCH](#DUAL_ENERGY_SWITCH), &nbsp;
@@ -150,6 +151,14 @@ Coefficient of the generalized minmod limiter for data reconstruction
 ([OPT__LR_LIMITER](#OPT__LR_LIMITER)=2/4).
 Smaller values lead to more diffusive but also more stable
 solutions.
+    * **Restriction:**
+
+<a name="MINMOD_MAX_ITER"></a>
+* #### `MINMOD_MAX_ITER` &ensp; (0=off, &#8805;0=on) &ensp; [0]
+    * **Description:**
+Maximum number of iterations to reduce [MINMOD_COEFF](#MINMOD_COEFF)
+when data reconstruction fails. It improves the code stability but
+may break the strict conservation.
     * **Restriction:**
 
 <a name="OPT__1ST_FLUX_CORR"></a>
