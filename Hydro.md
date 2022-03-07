@@ -157,8 +157,8 @@ solutions.
 * #### `MINMOD_MAX_ITER` &ensp; (0=off, &#8805;0=on) &ensp; [0]
     * **Description:**
 Maximum number of iterations to reduce [MINMOD_COEFF](#MINMOD_COEFF)
-when data reconstruction fails. It improves the code stability but
-may break the strict conservation.
+when data reconstruction fails. It improves code stability but
+may break strict conservation.
     * **Restriction:**
 
 <a name="OPT__1ST_FLUX_CORR"></a>
