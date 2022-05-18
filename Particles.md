@@ -15,6 +15,7 @@ Parameters described on this page:
 [PAR_NPAR](#PAR_NPAR), &nbsp;
 [PAR_IC_FORMAT](#PAR_IC_FORMAT), &nbsp;
 [PAR_IC_MASS](#PAR_IC_MASS), &nbsp;
+[PAR_IC_TYPE](#PAR_IC_TYPE), &nbsp;
 [PAR_INTERP](#PAR_INTERP), &nbsp;
 [PAR_INTEG](#PAR_INTEG), &nbsp;
 [PAR_IMPROVE_ACC](#PAR_IMPROVE_ACC), &nbsp;
@@ -76,6 +77,16 @@ for details.
 Assigning this particle mass to all particles when adopting
 [PAR_INIT](#PAR_INIT)=3. Note that when enabling this functionality (by setting `PAR_IC_MASS`&#8805;0.0),
 the particle initial condition file `PAR_IC` should not include the particle mass data.
+See also
+[[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]].
+    * **Restriction:**
+
+<a name="PAR_IC_TYPE"></a>
+* #### `PAR_IC_TYPE` &ensp; (&#8805;0; <0 &#8594; off) &ensp; [-1]
+    * **Description:**
+Assigning this particle type to all particles when adopting
+[PAR_INIT](#PAR_INIT)=3. Note that when enabling this functionality (by setting `PAR_IC_TYPE`&#8805;0),
+the particle initial condition file `PAR_IC` should not include the particle type data.
 See also
 [[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]].
     * **Restriction:**
