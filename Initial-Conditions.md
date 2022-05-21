@@ -167,6 +167,11 @@ redistributed automatically to their host leaf patches. Therefore,
 function as long as each MPI rank initializes exactly `NPar_ThisRank`
 particles**.
 
+The built-in particle types (defined in `include/Macro.h`) include
+`PTYPE_TRACER`, `PTYPE_GENERIC_MASSIVE`, `PTYPE_DARK_MATTER`, and `PTYPE_STAR`.
+For `PTYPE_TRACER`, one must also enable the compilation option
+[[TRACER | Installation: Simulation-Options#TRACER]].
+
 The following example shows `Par_Init_ByFunction()` in
 `src/Particle/Par_Init_ByFunction.cpp`:
 
