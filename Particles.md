@@ -18,6 +18,8 @@ Parameters described on this page:
 [PAR_IC_TYPE](#PAR_IC_TYPE), &nbsp;
 [PAR_INTERP](#PAR_INTERP), &nbsp;
 [PAR_INTEG](#PAR_INTEG), &nbsp;
+[PAR_TR_INTERP](#PAR_TR_INTERP), &nbsp;
+[PAR_TR_INTEG](#PAR_TR_INTEG), &nbsp;
 [PAR_IMPROVE_ACC](#PAR_IMPROVE_ACC), &nbsp;
 [PAR_PREDICT_POS](#PAR_PREDICT_POS), &nbsp;
 [PAR_REMOVE_CELL](#PAR_REMOVE_CELL) &nbsp;
@@ -94,7 +96,7 @@ See also
 <a name="PAR_INTERP"></a>
 * #### `PAR_INTERP` &ensp; (1=NGP, 2=CIC, 3=TSC) &ensp; [2]
     * **Description:**
-Particle interpolation schemes:
+Massive particle interpolation schemes:
 NGP=nearest-grid-point, CIC=cloud-in-cell, TSC=triangular-shape cloud.
 Accuracy: TSC > CIC > NGP. Performance: NGP > CIC > TSC. In general,
 NGP is not recommended.
@@ -103,7 +105,20 @@ NGP is not recommended.
 <a name="PAR_INTEG"></a>
 * #### `PAR_INTEG` &ensp; (1=Euler, 2=KDK) &ensp; [2]
     * **Description:**
-Particle integration scheme. Euler integration is only first-order accurate
+Massive particle integration scheme. Euler integration is only first-order accurate
+and is generally not recommended.
+    * **Restriction:**
+
+<a name="PAR_TR_INTERP"></a>
+* #### `PAR_TR_INTERP` &ensp; (1=NGP, 2=CIC, 3=TSC) &ensp; [3]
+    * **Description:**
+Tracer particle interpolation schemes. See [PAR_INTERP](#PAR_INTERP) for details.
+    * **Restriction:**
+
+<a name="PAR_TR_INTEG"></a>
+* #### `PAR_TR_INTEG` &ensp; (1=Euler, 2=RK2) &ensp; [2]
+    * **Description:**
+Tracer particle integration scheme. Euler integration is only first-order accurate
 and is generally not recommended.
     * **Restriction:**
 
