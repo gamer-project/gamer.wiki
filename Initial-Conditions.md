@@ -412,6 +412,12 @@ int main()
 }
 ```
 
+The built-in particle types (defined in `include/Macro.h`) include
+`PTYPE_TRACER=0.0`, `PTYPE_GENERIC_MASSIVE=1.0`, `PTYPE_DARK_MATTER=2.0`, and `PTYPE_STAR=3.0`.
+They have the floating-point types for now but will be changed to integers in the future.
+For `PTYPE_TRACER`, one must also enable the compilation option
+[[TRACER | Installation: Simulation-Options#TRACER]].
+
 Note that it is not required to adopt [OPT__INIT](#OPT__INIT)=3 and
 [[PAR_INIT | Particles#PAR_INIT]]=3 at the same time. In other words,
 it is perfectly fine to set the grid initial condition from an analytical
