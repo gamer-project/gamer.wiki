@@ -118,7 +118,7 @@ For details see
                     const long NPar_ThisRank, const long NPar_AllRank,
                     real *ParMass, real *ParPosX, real *ParPosY, real *ParPosZ,
                     real *ParVelX, real *ParVelY, real *ParVelZ, real *ParTime,
-                    real *AllAttribute[PAR_NATT_TOTAL] );
+                    real *ParType, real *AllAttribute[PAR_NATT_TOTAL] );
             #endif
             ```
 
