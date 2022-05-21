@@ -323,6 +323,7 @@ Note that the flag buffers (i.e.,
 [FLAG_BUFFER_SIZE_MAXM2_LV](#FLAG_BUFFER_SIZE_MAXM2_LV))
 do not apply to this refinement criterion.
     * **Restriction:**
+Currently always includes tracer particles.
 
 <a name="OPT__FLAG_NPAR_CELL"></a>
 * #### `OPT__FLAG_NPAR_CELL` &ensp; (0=off, 1=on) &ensp; [0]
@@ -332,6 +333,7 @@ Specify the refinement thresholds on different levels in the input file
 `Input__Flag_NParCell` with the [[specific format | Runtime Parameters#input__flag_]].
 An example file can be found at `example/input/Input__Flag_NParCell`.
     * **Restriction:**
+Currently always excludes tracer particles.
 
 <a name="OPT__FLAG_PAR_MASS_CELL"></a>
 * #### `OPT__FLAG_PAR_MASS_CELL` &ensp; (0=off, 1=on) &ensp; [0]
