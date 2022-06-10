@@ -78,7 +78,7 @@ Interpolation scheme for computing the magnetic field on the newly refined patch
 For [[MHD | Installation: Simulation-Options#MHD]] only.
 
 <a name="OPT__POT_INT_SCHEME"></a>
-* #### `OPT__POT_INT_SCHEME` &ensp; (only 4 & 5 in ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [5]
+* #### `OPT__POT_INT_SCHEME` &ensp; (only 4 & 5 in ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [4]
     * **Description:**
 Interpolation scheme for preparing the ghost-zone potential for the Poisson solver.
     * **Restriction:**
@@ -90,14 +90,14 @@ Interpolation scheme for preparing the ghost-zone mass density for the Poisson s
     * **Restriction:**
 
 <a name="OPT__GRA_INT_SCHEME"></a>
-* #### `OPT__GRA_INT_SCHEME` &ensp; (see ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [5]
+* #### `OPT__GRA_INT_SCHEME` &ensp; (see ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [4]
     * **Description:**
 Interpolation scheme for preparing the ghost-zone potential for computing the
 gravitational acceleration.
     * **Restriction:**
 
 <a name="OPT__REF_POT_INT_SCHEME"></a>
-* #### `OPT__REF_POT_INT_SCHEME` &ensp; (see ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [5]
+* #### `OPT__REF_POT_INT_SCHEME` &ensp; (see ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [4]
     * **Description:**
 Interpolation scheme for computing the gravitational potential on the newly refined patches.
     * **Restriction:**
