@@ -93,7 +93,7 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="MAX_PATCH"></a> MAX_PATCH | &#8805; 8 | Maximum number of patches that can be allocated on each AMR level (recommended value: 1000000 or even larger since it is not memory-consuming) | |
 | <a name="PATCH_SIZE"></a> PATCH_SIZE | &#8805; 8 | Number of cells along each direction in a single patch | Must be an even number |
 | <a name="GPU"></a> GPU | | Enable GPU acceleration | Must specify GPU_ARCH as well; may need to set [[CUDA_PATH\|Installation: External Libraries]] |
-| <a name="GPU_ARCH"></a> GPU_ARCH | FERMI<br>KEPLER<br>MAXWELL<br>PASCAL<br>VOLTA<br>TURING<br>AMPERE | GPU architecture (see [CUDA GPU list](https://developer.nvidia.com/cuda-gpus) and [CUDA compute capability](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability)) | Must enable GPU; the Volta architecture is not supported yet |
+| <a name="GPU_ARCH"></a> GPU_ARCH | FERMI<br>KEPLER<br>MAXWELL<br>PASCAL<br>VOLTA<br>TURING<br>AMPERE | GPU architecture (see [CUDA GPU list](https://developer.nvidia.com/cuda-gpus) and [CUDA compute capability](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability)) | Must enable GPU |
 | <a name="GAMER_DEBUG"></a> GAMER_DEBUG | | Run GAMER in a debug mode | |
 | <a name="BITWISE_REPRODUCIBILITY"></a> BITWISE_REPRODUCIBILITY | | Enable [[bitwise reproducibility\|Bitwise Reproducibility]]. It may deteriorate performance, especially for the runs with a large number of particles. | |
 | <a name="TIMING"></a> TIMING | | Record the wall time of various GAMER routines in the file [[Record__Timing \| Simulation-Logs:-Record__Timing]] (recommended) |
