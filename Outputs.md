@@ -137,7 +137,7 @@ Must enable at least one of the output options
 * #### `OPT__OUTPUT_RESTART` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
 Output a snapshot immediately after restarting a simulation. It can be useful
-if the physical quantities change during restart (e.g., new particles are added).
+if some physical quantities change during restart (e.g., new particles are added).
     * **Restriction:**
 
 <a name="OUTPUT_STEP"></a>
