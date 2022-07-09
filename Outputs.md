@@ -22,6 +22,7 @@ Parameters described on this page:
 [OPT__OUTPUT_PAR_DENS](#OPT__OUTPUT_PAR_DENS), &nbsp;
 [OPT__OUTPUT_CC_MAG](#OPT__OUTPUT_CC_MAG), &nbsp;
 [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE), &nbsp;
+[OPT__OUTPUT_RESTART](#OPT__OUTPUT_RESTART), &nbsp;
 [OUTPUT_STEP](#OUTPUT_STEP), &nbsp;
 [OUTPUT_DT](#OUTPUT_DT), &nbsp;
 [OUTPUT_PART_X](#OUTPUT_PART_X), &nbsp;
@@ -131,6 +132,13 @@ Must enable at least one of the output options
 [OPT__OUTPUT_USER](#OPT__OUTPUT_USER),
 [OPT__OUTPUT_PAR_TEXT](#OPT__OUTPUT_PAR_TEXT), and
 [OPT__OUTPUT_BASEPS](#OPT__OUTPUT_BASEPS).
+
+<a name="OPT__OUTPUT_RESTART"></a>
+* #### `OPT__OUTPUT_RESTART` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Output a snapshot immediately after restarting a simulation. It can be useful
+if the physical quantities change during restart (e.g., new particles are added).
+    * **Restriction:**
 
 <a name="OUTPUT_STEP"></a>
 * #### `OUTPUT_STEP` &ensp; (>0) &ensp; [none]
