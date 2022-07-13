@@ -55,7 +55,8 @@ Only applicable when adopting the adaptive timestep integration
 <a name="OPT__INT_PRIM"></a>
 * #### `OPT__INT_PRIM` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-When the interpolation on conserved variables fails, switch to the interpolation on primitive variables. 
+Perform interpolation on primitive variables when interpolation
+on conserved variables fails.
     * **Restriction:**
 
 <a name="OPT__FLU_INT_SCHEME"></a>
