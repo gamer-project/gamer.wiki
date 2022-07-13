@@ -11,6 +11,7 @@ Related options: None
 
 Parameters described on this page:
 [OPT__INT_TIME](#OPT__INT_TIME), &nbsp;
+[OPT__INT_PRIM](#OPT__INT_PRIM), &nbsp;
 [OPT__FLU_INT_SCHEME](#OPT__FLU_INT_SCHEME), &nbsp;
 [OPT__REF_FLU_INT_SCHEME](#OPT__REF_FLU_INT_SCHEME), &nbsp;
 [OPT__MAG_INT_SCHEME](#OPT__MAG_INT_SCHEME), &nbsp;
@@ -50,6 +51,12 @@ Enable temporal interpolation when preparing ghost zones.
     * **Restriction:**
 Only applicable when adopting the adaptive timestep integration
 (i.e., [[OPT__DT_LEVEL | Runtime-Parameters:-Timestep#OPT__DT_LEVEL]]=2/3).
+
+<a name="OPT__INT_PRIM"></a>
+* #### `OPT__INT_PRIM` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+When the interpolation on conserved variables fails, switch to the interpolation on primitive variables. 
+    * **Restriction:**
 
 <a name="OPT__FLU_INT_SCHEME"></a>
 * #### `OPT__FLU_INT_SCHEME` &ensp; (see ["Supported interpolation schemes"](#INT_TABLE)) &ensp; [-1]
