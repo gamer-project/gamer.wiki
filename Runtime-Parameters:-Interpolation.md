@@ -119,7 +119,7 @@ when adopting a smaller value.
     * **Restriction:**
 
 <a name="MONO_MAX_ITER"></a>
-* #### `MONO_MAX_ITER` &ensp; (0=off, &#8805;0=on) &ensp; [0]
+* #### `MONO_MAX_ITER` &ensp; (0=off, &#8805;0=on) &ensp; [10]
     * **Description:**
 Maximum number of iterations to reduce [INT_MONO_COEFF](#INT_MONO_COEFF)
 when interpolation fails. It improves code stability.
