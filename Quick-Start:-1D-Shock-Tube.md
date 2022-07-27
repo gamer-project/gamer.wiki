@@ -192,14 +192,14 @@ following modifications.
 to the GPU architecture in your system
 (see [CUDA GPU list](https://developer.nvidia.com/cuda-gpus) and
 [CUDA compute capability](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability)).
-It currently supports four values: `FERMI`, `KEPLER`, `MAXWELL`, and `PASCAL`.
+It supports various values such as `MAXWELL`, `PASCAL`, `TURING`, AND `AMPERE`.
 * Set `CUDA_PATH` to the location of your CUDA installation.
 
-The following example assumes that the `KEPLER` architecture
+The following example assumes that the `TURING` architecture
 is adopted and CUDA is installed at `/usr/local/cuda`.
 ``` makefile
 SIMU_OPTION += -DGPU
-SIMU_OPTION += -DGPU_ARCH=KEPLER
+SIMU_OPTION += -DGPU_ARCH=TURING
 
 CUDA_PATH   := /usr/local/cuda
 ```
