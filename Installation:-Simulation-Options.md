@@ -39,7 +39,7 @@ classified into the following categories:
 **Caution:
 some combinations are mandatory (e.g., `RSOLVER` must be set when
 `FLU_SCHEME=CTU`), while some combinations are prohibited
-(e.g., currently `PARTICLE` is not supported when `GRAVITY` is
+(e.g., `PARTICLE` is not supported when both `GRAVITY` and `TRACER` are
 disabled). See the "Restriction" of each option carefully.**
 
 ### Physical Modules
@@ -47,7 +47,7 @@ disabled). See the "Restriction" of each option carefully.**
 |:---:|:---:|---|---|
 | <a name="MODEL"></a> MODEL  | HYDRO<br>ELBDM | Physical models, where ELBDM is for &psi;DM | Must be set in any cases; ELBDM is not released yet |
 | <a name="GRAVITY"></a> GRAVITY | | Enable [[gravity\|Gravity]] | May need to set [[FFTW_PATH\|Installation: External Libraries]] |
-| <a name="PARTICLE"></a> PARTICLE | | Enable [[particles\|Particles]] | Must enable GRAVITY |
+| <a name="PARTICLE"></a> PARTICLE | | Enable [[particles\|Particles]] | Must enable `GRAVITY` or `TRACER` |
 | <a name="SUPPORT_GRACKLE"></a> SUPPORT_GRACKLE | | Enable [[GRACKLE\|Chemistry and Radiation]] | May need to set [[GRACKLE_PATH\|Installation: External Libraries]] |
 
 ### Hydro Options
@@ -72,7 +72,7 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="POT_SCHEME"></a> POT_SCHEME | SOR<br>MG | Poisson solver. SOR: successive-overrelaxation (recommended); MG: multigrid | Must be set when GRAVITY is enabled |
 | <a name="STORE_POT_GHOST"></a> STORE_POT_GHOST | | Store the ghost-zone potential (recommended when PARTICLE is enabled) | Must be enabled when both STAR_FORMATION and STORE_PAR_ACC are adopted |
 | <a name="UNSPLIT_GRAVITY"></a> UNSPLIT_GRAVITY | | Use operator-unsplit method to couple gravity to the adopted physical model (recommended) | Not supported for MODEL=ELBDM |
-| <a name="COMOVING"></a> COMOVING | | Cosmological simulations | Not supported when PARTICLE is enabled |
+| <a name="COMOVING"></a> COMOVING | | Cosmological simulations | |
 
 ### Particle Options
 -- see [[Particles]] for the related runtime parameters and other settings
@@ -95,7 +95,8 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="GPU"></a> GPU | | Enable GPU acceleration | Must specify GPU_ARCH as well; may need to set [[CUDA_PATH\|Installation: External Libraries]] |
 | <a name="GPU_ARCH"></a> GPU_ARCH | FERMI<br>KEPLER<br>MAXWELL<br>PASCAL<br>VOLTA<br>TURING<br>AMPERE | GPU architecture (see [CUDA GPU list](https://developer.nvidia.com/cuda-gpus) and [CUDA compute capability](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability)) | Must enable GPU |
 | <a name="GAMER_DEBUG"></a> GAMER_DEBUG | | Run GAMER in a debug mode | |
-| <a name="BITWISE_REPRODUCIBILITY"></a> BITWISE_REPRODUCIBILITY | | Enable [[bitwise reproducibility\|Bitwise Reproducibility]]. It may deteriorate performance, especially for the runs with a large number of particles. | |
+| <a name="BITWISE_REPRODUCIBILITY"></a> BITWISE_REPRODUCIBILITY | | Enable [[bitwise reproducibility\|Bitwise Reproducibility]]. It may deteriorate performance, especially for
+ runs with a large number of particles. | |
 | <a name="TIMING"></a> TIMING | | Record the wall time of various GAMER routines in the file [[Record__Timing \| Simulation-Logs:-Record__Timing]] (recommended) |
 | <a name="TIMING_SOLVER"></a> TIMING_SOLVER | | Record the wall time of individual GPU solvers in the file [[Record__Timing \| Simulation-Logs:-Record__Timing]]. It will disable the CPU/GPU overlapping and thus deteriorate performance notably. | Must enable TIMING |
 | <a name="FLOAT8"></a> FLOAT8 | | Enable double precision floating-point accuracy. Note that it will have a serious impact on performance. | |
