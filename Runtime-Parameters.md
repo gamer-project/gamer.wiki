@@ -45,6 +45,9 @@ Input file templates are put in `example/input/`.
 * [[Particles | Particles#runtime-parameters]]
 -- Particle parameters
 
+* [[Cosmology | Runtime Parameters:-Cosmology]]
+-- Cosmological parameters
+
 * [[Chemistry and Radiation | Chemistry and Radiation#runtime-parameters]]
 -- GRACKLE parameters
 
