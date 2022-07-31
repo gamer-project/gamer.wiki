@@ -111,13 +111,15 @@ to km/s, one can use `vel_kms = vel_code*UNIT_V*Const_s/Const_km;`.
 ### Units in Cosmological Simulations
 When enabling [[COMOVING | Installation: Simulation-Options#COMOVING]],
 the unit system is currently fixed as follows.
-- [UNIT_L](#UNIT_L) = <var>h</var><sup>-1</sup> <var>Mpc</var>, where <var>h</var> is the dimensionless Hubble constant.
+- [UNIT_L](#UNIT_L) = <var>h</var><sup>-1</sup> <var>Mpc</var>,
+where <var>h</var>=[[HUBBLE0 | Runtime Parameters:-Cosmology#HUBBLE0]] is the dimensionless Hubble constant.
 - [UNIT_T](#UNIT_T) = <var>H</var><sub>0</sub><sup>-1</sup>, where
 <var>H</var><sub>0</sub> = <var>100 h km s</var><sup>-1</sup> <var>Mpc</var><sup>-1</sup> is the Hubble constant.
 - [UNIT_D](#UNIT_D) = <var>&rho;</var><sub>m0</sub> =
 <var>3&Omega;</var><sub>m0</sub><var>H</var><sub>0</sub><sup>2</sup> / <var>8&pi;G</var>,
 where <var>&rho;</var><sub>m0</sub> is the present matter density,
-<var>&Omega;</var><sub>m0</sub> is the present matter density parameter, and
+<var>&Omega;</var><sub>m0</sub>=[[OMEGA_M0 | Runtime Parameters:-Cosmology#OMEGA_M0]]
+is the present matter density parameter, and
 <var>G</var> is the gravitational constant.
 
 
