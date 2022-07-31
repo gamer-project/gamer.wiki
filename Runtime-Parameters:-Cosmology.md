@@ -8,34 +8,36 @@ Related options:
 
 Parameters described on this page:
 [A_INIT](#A_INIT), &nbsp;
+[OMEGA_M0](#OMEGA_M0), &nbsp;
+[HUBBLE0](#HUBBLE0) &nbsp;
 
-Other related parameters: 
-[[NEWTON_G| GRAVITY#NEWTON_G]], &nbsp;
+Other related parameters:
+none
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="A_INIT"></a>
-* #### `A_INIT` &ensp; (0=off, 1=on) &ensp; [0]
+* #### `A_INIT` &ensp; (>0.0) &ensp; [none]
     * **Description:**
-
+Initial cosmic scale factor.
     * **Restriction:**
 
+<a name="OMEGA_M0"></a>
+* #### `OMEGA_M0` &ensp; (&#8805;0.0) &ensp; [none]
+    * **Description:**
+Present matter density parameter.
+    * **Restriction:**
 
+<a name="HUBBLE0"></a>
+* #### `HUBBLE0` &ensp; (>0.0) &ensp; [none]
+    * **Description:**
+Dimensionless Hubble constant.
+    * **Restriction:**
 
 
 ## Remarks
 
-### Units in Cosmological Simulations
-When enabling [[COMOVING | Installation: Simulation-Options#COMOVING]],
-the unit system is currently fixed as follows.
-- [UNIT_L](#UNIT_L) = <var>h</var><sup>-1</sup> <var>Mpc</var>, where <var>h</var> is the dimensionless Hubble constant.
-- [UNIT_T](#UNIT_T) = <var>H</var><sub>0</sub><sup>-1</sup>, where
-<var>H</var><sub>0</sub> = <var>100 h km s</var><sup>-1</sup> <var>Mpc</var><sup>-1</sup> is the Hubble constant.
-- [UNIT_D](#UNIT_D) = <var>&rho;</var><sub>m0</sub> =
-<var>3&Omega;</var><sub>m0</sub><var>H</var><sub>0</sub><sup>2</sup> / <var>8&pi;G</var>,
-where <var>&rho;</var><sub>m0</sub> is the present matter density,
-<var>&Omega;</var><sub>m0</sub> is the present matter density parameter, and
-<var>G</var> is the gravitational constant.
+### [[Units in Cosmological Simulations | Runtime Parameters:-Units#units-in-cosmological-simulations]]
 
 
 <br>
