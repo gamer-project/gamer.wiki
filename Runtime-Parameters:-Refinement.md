@@ -261,10 +261,10 @@ An example file can be found at `example/input/Input__Flag_Lohner__FLASH2`
 (must rename it as `Input__Flag_Lohner` to actually use it).
 
         ```
-        # Level    Threshold_Refine  Threshold_Derefine              Filter              Soften        MinDensity
-              0                0.80                0.80                0.01                0.00              0.00
-              1                0.80                0.80                0.01                0.00              0.00
-              2                0.80                0.80                0.01                0.00              0.00
+        # Level  Threshold_Refine  Threshold_Derefine    Filter    Soften    MinDensity
+              0              0.80                0.80      0.01      0.00          0.00
+              1              0.80                0.80      0.01      0.00          0.00
+              2              0.80                0.80      0.01      0.00          0.00
         ```
 
         Note that this input table takes 6 columns, where the 1st column
