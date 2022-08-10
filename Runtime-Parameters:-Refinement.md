@@ -261,16 +261,16 @@ An example file can be found at `example/input/Input__Flag_Lohner__FLASH2`
 (must rename it as `Input__Flag_Lohner` to actually use it).
 
         ```
-        # Level           Threshold              Filter              Soften        MinDensity
-              0                0.80                0.01                0.00              0.00
-              1                0.80                0.01                0.00              0.00
-              2                0.80                0.01                0.00              0.00
+        # Level    Threshold_Refine  Threshold_Derefine              Filter              Soften        MinDensity
+              0                0.80                0.80                0.01                0.00              0.00
+              1                0.80                0.80                0.01                0.00              0.00
+              2                0.80                0.80                0.01                0.00              0.00
         ```
 
-        Note that this input table takes 5 columns, where the 1st column
-(Level) is useless and the 4th column (Soften) is deprecated.
+        Note that this input table takes 6 columns, where the 1st column
+(Level) is useless and the 5th column (Soften) is deprecated.
 
-        * Threshold: dimensionless refinement threshold
+        * Threshold: dimensionless refinement/derefinement thresholds
 (recommended values: 0.3 ~ 0.8).
         * Filter: dimensionless filter term in the denominator to
 ignore small fluctuations (recommended value: 0.01 ~ 0.1).
