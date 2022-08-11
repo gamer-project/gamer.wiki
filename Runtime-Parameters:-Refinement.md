@@ -39,6 +39,7 @@ Parameters described on this page:
 [OPT__FLAG_LOHNER_TEMP](#OPT__FLAG_LOHNER_TEMP), &nbsp;
 [OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM), &nbsp;
 [OPT__FLAG_USER](#OPT__FLAG_USER), &nbsp;
+[OPT__FLAG_USER_NUM](#OPT__FLAG_USER_NUM), &nbsp;
 [OPT__FLAG_REGION](#OPT__FLAG_REGION), &nbsp;
 [OPT__FLAG_NPAR_PATCH](#OPT__FLAG_NPAR_PATCH), &nbsp;
 [OPT__FLAG_NPAR_CELL](#OPT__FLAG_NPAR_CELL), &nbsp;
@@ -296,6 +297,13 @@ Specify the refinement thresholds on different levels in the input file
 `Input__Flag_User` with the
 [[specific format | Runtime Parameters#input__flag_]].
 An example file can be found at `example/input/Input__Flag_User`.
+See also [OPT__FLAG_USER_NUM](#OPT__FLAG_USER_NUM).
+    * **Restriction:**
+
+<a name="OPT__FLAG_USER_NUM"></a>
+* #### `OPT__FLAG_USER_NUM` &ensp; (&#8805;1) &ensp; [1]
+    * **Description:**
+Number of threshold values on each level in the file `Input__Flag_User` for [OPT__FLAG_USER](#OPT__FLAG_USER).
     * **Restriction:**
 
 <a name="OPT__FLAG_REGION"></a>
