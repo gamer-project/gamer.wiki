@@ -31,6 +31,7 @@ Parameters described on this page:
 [OPT__1ST_FLUX_CORR](#OPT__1ST_FLUX_CORR), &nbsp;
 [OPT__1ST_FLUX_CORR_SCHEME](#OPT__1ST_FLUX_CORR_SCHEME), &nbsp;
 [DUAL_ENERGY_SWITCH](#DUAL_ENERGY_SWITCH), &nbsp;
+[OPT__SAME_INTERFACE_B](#OPT__SAME_INTERFACE_B), &nbsp;
 [OPT__FIXUP_FLUX](#OPT__FIXUP_FLUX), &nbsp;
 [OPT__FIXUP_ELECTRIC](#OPT__FIXUP_ELECTRIC), &nbsp;
 [OPT__FIXUP_RESTRICT](#OPT__FIXUP_RESTRICT), &nbsp;
@@ -196,6 +197,14 @@ and <var>&xi;</var>=`DUAL_ENERGY_SWITCH`.
     * **Restriction:**
 Only applicable when enabling the compilation option
 [[DUAL_ENERGY | Installation: Simulation-Options#DUAL_ENERGY]].
+
+<a name="OPT__SAME_INTERFACE_B"></a>
+* #### `OPT__SAME_INTERFACE_B` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Ensure adjacent patches on the same level have exactly the same magnetic field
+on their shared interfaces (including round-off errors).
+This option is mainly for debugging purposes.
+    * **Restriction:**
 
 <a name="OPT__FIXUP_FLUX"></a>
 * #### `OPT__FIXUP_FLUX` &ensp; (0=off, 1=on) &ensp; [1]
