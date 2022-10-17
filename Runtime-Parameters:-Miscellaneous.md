@@ -23,6 +23,7 @@ Parameters described on this page:
 [OPT__CK_PARTICLE](#OPT__CK_PARTICLE), &nbsp;
 [OPT__CK_INTERFACE_B](#OPT__CK_INTERFACE_B), &nbsp;
 [OPT__CK_DIVERGENCE_B](#OPT__CK_DIVERGENCE_B), &nbsp;
+[OPT__CK_INPUT_FLUID](#OPT__CK_INPUT_FLUID) &nbsp;
 
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
@@ -208,6 +209,12 @@ Check the divergence-free constraint on the magnetic field.
 This is used mainly for debugging purposes.
     * **Restriction:**
 For [[MHD | Installation: Simulation-Options#MHD]] only.
+
+<a name="OPT__CK_INPUT_FLUID"></a>
+* #### `OPT__CK_INPUT_FLUID` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Check the input data of the fluid solver for debugging purposes.
+    * **Restriction:**
 
 
 ## Remarks
