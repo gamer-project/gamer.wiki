@@ -53,7 +53,8 @@ Other related parameters:
 [[DT__FLUID | Runtime Parameters:-Timestep#DT__FLUID]], &nbsp;
 [[DT__FLUID_INIT | Runtime Parameters:-Timestep#DT__FLUID_INIT]], &nbsp;
 [[AUTO_REDUCE_DT | Runtime Parameters:-Timestep#AUTO_REDUCE_DT]], &nbsp;
-[[FLU_GPU_NPGROUP | GPU#FLU_GPU_NPGROUP]] &nbsp;
+[[FLU_GPU_NPGROUP | GPU#FLU_GPU_NPGROUP]], &nbsp;
+[[AUTO_REDUCE_MINMOD_FACTOR | Runtime-Parameters:-Timestep#AUTO_REDUCE_MINMOD_FACTOR ]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
