@@ -21,6 +21,7 @@ Parameters described on this page:
 [OPT__GRA_INT_SCHEME](#OPT__GRA_INT_SCHEME), &nbsp;
 [OPT__REF_POT_INT_SCHEME](#OPT__REF_POT_INT_SCHEME), &nbsp;
 [INT_MONO_COEFF](#INT_MONO_COEFF), &nbsp;
+[INT_MONO_COEFF_B](#INT_MONO_COEFF_B), &nbsp;
 [MONO_MAX_ITER](#MONO_MAX_ITER), &nbsp;
 [INT_OPP_SIGN_0TH_ORDER](#INT_OPP_SIGN_0TH_ORDER) &nbsp;
 
@@ -114,6 +115,14 @@ Interpolation scheme for computing the gravitational potential on the newly refi
 * #### `INT_MONO_COEFF` &ensp; (1.0 &#8804; input &#8804; 4.0) &ensp; [2.0]
     * **Description:**
 Slope limiter coefficient for ensuring monotonicity in interpolation.
+The interpolation results become more diffusive (and presumably also more stable)
+when adopting a smaller value.
+    * **Restriction:**
+
+<a name="INT_MONO_COEFF_B"></a>
+* #### `INT_MONO_COEFF_B` &ensp; (1.0 &#8804; input &#8804; 4.0) &ensp; [2.0]
+    * **Description:**
+Slope limiter coefficient for ensuring monotonicity when interpolating magnetic field.
 The interpolation results become more diffusive (and presumably also more stable)
 when adopting a smaller value.
     * **Restriction:**
