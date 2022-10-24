@@ -25,7 +25,11 @@ Parameters described on this page:
 [OPT__RECORD_DT](#OPT__RECORD_DT), &nbsp;
 [AUTO_REDUCE_DT](#AUTO_REDUCE_DT), &nbsp;
 [AUTO_REDUCE_DT_FACTOR](#AUTO_REDUCE_DT_FACTOR), &nbsp;
-[AUTO_REDUCE_DT_FACTOR_MIN](#AUTO_REDUCE_DT_FACTOR_MIN) &nbsp;
+[AUTO_REDUCE_DT_FACTOR_MIN](#AUTO_REDUCE_DT_FACTOR_MIN), &nbsp;
+[AUTO_REDUCE_MINMOD_FACTOR](#AUTO_REDUCE_MINMOD_FACTOR), &nbsp;
+[AUTO_REDUCE_MINMOD_MIN](#AUTO_REDUCE_MINMOD_MIN), &nbsp;
+[AUTO_REDUCE_INT_MONO_FACTOR](#AUTO_REDUCE_INT_MONO_FACTOR), &nbsp;
+[AUTO_REDUCE_INT_MONO_MIN](#AUTO_REDUCE_INT_MONO_MIN) &nbsp;
 
 
 Other related parameters:
@@ -55,7 +59,7 @@ for the exact formulae.
 * #### `DT__FLUID_INIT` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [[DT__FLUID](#DT__FLUID)]
     * **Description:**
 CFL safety factor for the hydrodynamic solver _at the first step_. This could be
-useful for the cases where the first step requires a much smaller timestep.
+useful when the first step requires a much smaller timestep.
     * **Restriction:**
 Useless for restart.
 
@@ -148,9 +152,18 @@ Record the timesteps set by various constraints in the file
 * #### `AUTO_REDUCE_DT` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
 Automatically reduce timestep by a factor of
-[AUTO_REDUCE_DT_FACTOR](#AUTO_REDUCE_DT_FACTOR) if the program fails
-until the timestep reducing factor becomes smaller than
-[AUTO_REDUCE_DT_FACTOR_MIN](#AUTO_REDUCE_DT_FACTOR_MIN).
+[AUTO_REDUCE_DT_FACTOR](#AUTO_REDUCE_DT_FACTOR),
+[[MINMOD_COEFF | Hydro#MINMOD_COEFF]] by a factor of
+[AUTO_REDUCE_MINMOD_FACTOR](#AUTO_REDUCE_MINMOD_FACTOR), and
+[[INT_MONO_COEFF | Runtime Parameters:-Interpolation#INT_MONO_COEFF]]
+by a factor of
+[AUTO_REDUCE_INT_MONO_FACTOR](#AUTO_REDUCE_INT_MONO_FACTOR)
+when the program fails until the timestep reducing factor
+becomes smaller than
+[AUTO_REDUCE_DT_FACTOR_MIN](#AUTO_REDUCE_DT_FACTOR_MIN)
+or the interpolation coefficients become smaller than
+[AUTO_REDUCE_MINMOD_MIN](#AUTO_REDUCE_MINMOD_MIN) or
+[AUTO_REDUCE_INT_MONO_MIN](#AUTO_REDUCE_INT_MONO_MIN).
     * **Restriction:**
 For [OPT__DT_LEVEL](#OPT__DT_LEVEL)=3 only.
 
@@ -165,6 +178,35 @@ See [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
     * **Description:**
 See [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
     * **Restriction:**
+
+<a name="AUTO_REDUCE_MINMOD_FACTOR"></a>
+* #### `AUTO_REDUCE_MINMOD_FACTOR` &ensp; (>0.0) &ensp; [0.8]
+    * **Description:**
+See [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
+    * **Restriction:**
+Must enable [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
+
+<a name="AUTO_REDUCE_MINMOD_MIN"></a>
+* #### `AUTO_REDUCE_MINMOD_MIN` &ensp; (&#8805;0.0) &ensp; [0.01]
+    * **Description:**
+See [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
+    * **Restriction:**
+Must enable [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
+
+<a name="AUTO_REDUCE_INT_MONO_FACTOR"></a>
+* #### `AUTO_REDUCE_INT_MONO_FACTOR` &ensp; (>0.0) &ensp; [0.8]
+    * **Description:**
+See [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
+    * **Restriction:**
+Must enable [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
+
+<a name="AUTO_REDUCE_INT_MONO_MIN"></a>
+* #### `AUTO_REDUCE_INT_MONO_MIN` &ensp; (&#8805;0.0) &ensp; [0.01]
+    * **Description:**
+See [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
+    * **Restriction:**
+Must enable [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
+
 
 <br>
 
