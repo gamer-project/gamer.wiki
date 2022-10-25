@@ -59,7 +59,7 @@ Other related parameters:
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="OPT__BC_FLU_XM"></a>
-* #### `OPT__BC_FLU_XM` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+* #### `OPT__BC_FLU_XM` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user, 5=diode) &ensp; [none]
     * **Description:**
 Fluid boundary conditions on the -x face.
 For the user-specified (i.e., inflow) boundary conditions, edit
@@ -74,7 +74,7 @@ when [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]&#8800;0.
 When adopting periodic conditions, they must be applied to both the -x and +x faces.
 
 <a name="OPT__BC_FLU_XP"></a>
-* #### `OPT__BC_FLU_XP` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+* #### `OPT__BC_FLU_XP` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user, 5=diode) &ensp; [none]
     * **Description:**
 Fluid boundary conditions on the +x face.
 See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
@@ -82,7 +82,7 @@ See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 
 <a name="OPT__BC_FLU_YM"></a>
-* #### `OPT__BC_FLU_YM` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+* #### `OPT__BC_FLU_YM` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user, 5=diode) &ensp; [none]
     * **Description:**
 Fluid boundary conditions on the -y face.
 See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
@@ -90,7 +90,7 @@ See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 
 <a name="OPT__BC_FLU_YP"></a>
-* #### `OPT__BC_FLU_YP` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+* #### `OPT__BC_FLU_YP` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user, 5=diode) &ensp; [none]
     * **Description:**
 Fluid boundary conditions on the +y face.
 See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
@@ -98,7 +98,7 @@ See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 
 <a name="OPT__BC_FLU_ZM"></a>
-* #### `OPT__BC_FLU_ZM` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+* #### `OPT__BC_FLU_ZM` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user, 5=diode) &ensp; [none]
     * **Description:**
 Fluid boundary conditions on the -z face.
 See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
@@ -106,7 +106,7 @@ See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 
 <a name="OPT__BC_FLU_ZP"></a>
-* #### `OPT__BC_FLU_ZP` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user) &ensp; [none]
+* #### `OPT__BC_FLU_ZP` &ensp; (1=periodic, 2=outflow, 3=reflecting, 4=user, 5=diode) &ensp; [none]
     * **Description:**
 Fluid boundary conditions on the +z face.
 See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
