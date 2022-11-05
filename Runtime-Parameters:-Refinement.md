@@ -23,6 +23,7 @@ Related options:
 
 Parameters described on this page:
 [REGRID_COUNT](#REGRID_COUNT), &nbsp;
+[REFINE_NLEVEL](#REFINE_NLEVEL), &nbsp;
 [FLAG_BUFFER_SIZE](#FLAG_BUFFER_SIZE), &nbsp;
 [FLAG_BUFFER_SIZE_MAXM1_LV](#FLAG_BUFFER_SIZE_MAXM1_LV), &nbsp;
 [FLAG_BUFFER_SIZE_MAXM2_LV](#FLAG_BUFFER_SIZE_MAXM2_LV), &nbsp;
@@ -67,6 +68,12 @@ Adopting a larger value can improve performance but may also increase the
 risk of allowing the phenomenon of interest to leave regions with adequate
 resolution. Setting this parameter to an extremely large value is essentially
 the same as conducting a static mesh refinement (SMR) simulation.
+    * **Restriction:**
+
+<a name="REFINE_NLEVEL"></a>
+* #### `REFINE_NLEVEL` &ensp; (&#8805;1) &ensp; [1]
+    * **Description:**
+Number of new AMR levels to be created at once during refinement.
     * **Restriction:**
 
 <a name="FLAG_BUFFER_SIZE"></a>
