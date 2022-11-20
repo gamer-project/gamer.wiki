@@ -25,6 +25,8 @@ Parameters described on this page:
 [OPT__OUTPUT_RESTART](#OPT__OUTPUT_RESTART), &nbsp;
 [OUTPUT_STEP](#OUTPUT_STEP), &nbsp;
 [OUTPUT_DT](#OUTPUT_DT), &nbsp;
+[OUTPUT_WALLTIME](#OUTPUT_WALLTIME), &nbsp;
+[OUTPUT_WALLTIME_UNIT](#OUTPUT_WALLTIME_UNIT), &nbsp;
 [OUTPUT_PART_X](#OUTPUT_PART_X), &nbsp;
 [OUTPUT_PART_Y](#OUTPUT_PART_Y), &nbsp;
 [OUTPUT_PART_Z](#OUTPUT_PART_Z), &nbsp;
@@ -105,8 +107,8 @@ Output the gravitational potential data on grids.
 <a name="OPT__OUTPUT_PAR_DENS"></a>
 * #### `OPT__OUTPUT_PAR_DENS` &ensp; (0=off, 1=particle mass density, 2=total mass density) &ensp; [0]
     * **Description:**
-Store the particle or total mass density on grids into
-the simulation snapshots. Particle interpolation scheme is set by
+Store the particle or total mass density on grids in
+the simulation snapshots. The particle interpolation scheme is set by
 [[PAR_INTERP | Particles#PAR_INTERP ]].
     * **Restriction:**
 Only applicable when enabling [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL).
@@ -152,6 +154,26 @@ See [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE)=1.
 See [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE)=2.
     * **Restriction:**
 
+<a name="OUTPUT_WALLTIME"></a>
+* #### `OUTPUT_WALLTIME` &ensp; (&#8804; 0.0=off) &ensp; [-1.0]
+    * **Description:**
+Output data every `OUTPUT_WALLTIME` wall-clock time, the unit of which is set by
+[OUTPUT_WALLTIME_UNIT](#OUTPUT_WALLTIME_UNIT). Note that it is independent of
+[OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE).
+    * **Restriction:**
+Must enable at least one of the output options
+[OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL),
+[OPT__OUTPUT_PART](#OPT__OUTPUT_PART),
+[OPT__OUTPUT_USER](#OPT__OUTPUT_USER),
+[OPT__OUTPUT_PAR_TEXT](#OPT__OUTPUT_PAR_TEXT), and
+[OPT__OUTPUT_BASEPS](#OPT__OUTPUT_BASEPS).
+
+<a name="OUTPUT_WALLTIME_UNIT"></a>
+* #### `OUTPUT_WALLTIME_UNIT` &ensp; (0=second, 1=minute, 2=hour, 3=day) &ensp; [0]
+    * **Description:**
+Unit of [OUTPUT_WALLTIME](#OUTPUT_WALLTIME).
+    * **Restriction:**
+
 <a name="OUTPUT_PART_X"></a>
 * #### `OUTPUT_PART_X` &ensp; (within the simulation domain) &ensp; [-1.0]
     * **Description:**
@@ -192,8 +214,8 @@ depending on
 One can also enforce output by creating a file named
 `DUMP_GAMER_DUMP` (e.g., using `touch DUMP_GAMER_DUMP`) in the same
 directory as the executable `gamer`. The program will check the existence
-of this file after every root-level update. If it is detected, the
-program will output data (assuming at least one of the output options described
+of this file after every root-level update. If it is detected,
+the program will output data (assuming at least one of the output options described
 on this page is enabled) and delete the file `DUMP_GAMER_DUMP`.
 Note that this functionality is supported only when the runtime parameter
 [[OPT__MANUAL_CONTROL | Runtime-Parameters:-Miscellaneous#OPT__MANUAL_CONTROL]]
