@@ -56,7 +56,7 @@ test problem to the working directory.
 > cp -r ../../example/test_problem/Hydro/Riemann/* .
 > cp ../gamer .
 > ls
-Input__Flag_Lohner  Input__Parameter  Input__TestProb  README  ReferenceSolution  clean.sh  gamer  plot__hydro_dens.gpt  plot__mhd.gpt
+clean.sh  gamer  Input__Flag_Lohner  Input__Parameter  Input__TestProb  plot__hydro_dens.gpt  plot__mhd.gpt  README  ReferenceSolution
 ```
 
 6\. Run the code. It will display `~ GAMER OVER ~` if succeeds.
@@ -138,7 +138,7 @@ You can use the helper script `clean.sh`.
 ```bash
 > sh clean.sh
 > ls
-Input__Flag_Lohner  Input__Parameter  Input__TestProb  README  ReferenceSolution  clean.sh  gamer  plot.gpt
+clean.sh  gamer  Input__Flag_Lohner  Input__Parameter  Input__TestProb  plot__hydro_dens.gpt  plot__mhd.gpt  README  ReferenceSolution
 ```
 
 4\. Run the code in the same way as without OpenMP.
