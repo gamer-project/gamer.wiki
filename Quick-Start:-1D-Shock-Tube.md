@@ -56,7 +56,7 @@ test problem to the working directory.
 > cp -r ../../example/test_problem/Hydro/Riemann/* .
 > cp ../gamer .
 > ls
-Input__Flag_Lohner  Input__Parameter  Input__TestProb  README  ReferenceSolution  clean.sh  gamer  plot.gpt
+Input__Flag_Lohner  Input__Parameter  Input__TestProb  README  ReferenceSolution  clean.sh  gamer  plot__hydro_dens.gpt  plot__mhd.gpt
 ```
 
 6\. Run the code. It will display `~ GAMER OVER ~` if succeeds.
@@ -83,17 +83,18 @@ and a series of 1D text data files `Xline_y0.000_z0.000_*`.
 
 ``` bash
 > ls
-Input__Flag_Lohner  Record__MemInfo      Record__TimeStep            Xline_y0.000_z0.000_000002  Xline_y0.000_z0.000_000007  gamer
-Input__Parameter    Record__NCorrUnphy   Record__Timing              Xline_y0.000_z0.000_000003  Xline_y0.000_z0.000_000008  plot.gpt
-Input__TestProb     Record__Note         ReferenceSolution           Xline_y0.000_z0.000_000004  Xline_y0.000_z0.000_000009
-README              Record__PatchCount   Xline_y0.000_z0.000_000000  Xline_y0.000_z0.000_000005  Xline_y0.000_z0.000_000010
-Record__Dump        Record__Performance  Xline_y0.000_z0.000_000001  Xline_y0.000_z0.000_000006  clean.sh
+clean.sh              plot__mhd.gpt       Record__PatchCount          Xline_y0.000_z0.000_000001  Xline_y0.000_z0.000_000007
+gamer                 README              Record__Performance         Xline_y0.000_z0.000_000002  Xline_y0.000_z0.000_000008
+Input__Flag_Lohner    Record__Dump        Record__TimeStep            Xline_y0.000_z0.000_000003  Xline_y0.000_z0.000_000009
+Input__Parameter      Record__MemInfo     Record__Timing              Xline_y0.000_z0.000_000004  Xline_y0.000_z0.000_000010
+Input__TestProb       Record__NCorrUnphy  ReferenceSolution           Xline_y0.000_z0.000_000005
+plot__hydro_dens.gpt  Record__Note        Xline_y0.000_z0.000_000000  Xline_y0.000_z0.000_000006
 ```
 
 8\. Plot a 1D text data file. You can use the sample [gnuplot](http://www.gnuplot.info)
-script `plot.gpt` (replace `display` by other image viewers if necessary).
+script `plot__hydro_dens.gpt` (replace `display` by other image viewers if necessary).
 ``` bash
-> gnuplot plot.gpt
+> gnuplot plot__hydro_dens.gpt
 > display Fig__Riemann_Density_000010.png
 ```
 [[images/shocktube.png | alt=shocktube]]
