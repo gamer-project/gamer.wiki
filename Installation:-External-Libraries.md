@@ -10,6 +10,7 @@ MPI_PATH     :=
 HDF5_PATH    :=
 GRACKLE_PATH :=
 GSL_PATH     :=
+LIBYT_PATH   :=
 ```
 Only the paths of libraries being used need to be set. In addition,
 it is usually unnecessary to set the paths that have been embedded
@@ -19,8 +20,8 @@ in a Cray computer system).
 ## Library Configurations
 
 ### FFTW
-GAMER uses FFTW2 (not FFTW3) for the root-level Poisson solver.
-Follow the installation instructions in the [FFTW website](http://www.fftw.org/download.html).
+GAMER uses FFTW2 (not FFTW3) for various calculations (e.g., the root-level Poisson solver).
+Follow the installation instructions on the [FFTW website](http://www.fftw.org/download.html).
 Note that it must be configured with
 floating-point type prefix and MPI support using
 `./configure --enable-mpi --enable-type-prefix`. Here is an
