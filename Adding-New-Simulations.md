@@ -8,6 +8,7 @@ Mandatory steps are marked by &#x1F4CC;.
 5. [Add Problem-specific Grid Fields and Particle Attributes](#v-add-problem-specific-grid-fields-and-particle-attributes)
 6. [Add Problem-specific Functionalities](#vi-add-problem-specific-functionalities)
    *  [Output](#output)
+   *  [Work Before Output](#work-before-output)
    *  [Refinement Criteria](#refinement-criteria)
    *  [Timestep Constraints](#timestep-constraints)
    *  [Boundary Conditions](#boundary-conditions)
@@ -376,6 +377,21 @@ when running the code.
 Other user-specified functionalities such as refinement criteria and
 timestep constraints can be added in a similar way and are outlined below.
 
+### Work Before Output
+* **Description:**
+Perform user-specified work before dumping simulation data (e.g., `Data_xxxxxx`).
+One common usage is to set grid fields or particle attributes only useful
+in post-processing.
+
+* **Prototype:**
+`void Output_UserWorkBeforeOutput_NewProblem();`
+* **Function Pointer:**
+`Output_UserWorkBeforeOutput_Ptr`
+* **Runtime Option:**
+None
+* **Example:**
+`src/Output/Output_UserWorkBeforeOutput.cpp`
+
 ### Refinement Criteria
 * **Description:**
 Add user-specified refinement criteria. See
@@ -449,9 +465,9 @@ This function will be invoked at the end of the program initialization.
 * **Function Pointer:**
 `Init_User_Ptr`
 * **Runtime Option:**
-none
+None
 * **Example:**
-none
+None
 
 ### Finalize Function
 * **Description:**
@@ -462,7 +478,7 @@ One common usage is to free problem-specific memory allocation.
 * **Function Pointer:**
 `End_User_Ptr`
 * **Runtime Option:**
-none
+None
 * **Example:**
 `src/TestProblem/Hydro/ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp`
 &#8594; `End_ClusterMerger()`
