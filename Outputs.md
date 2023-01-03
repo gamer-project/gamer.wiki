@@ -88,8 +88,6 @@ particle data.
     * **Description:**
 Output the mass density power spectrum on the root level.
     * **Restriction:**
-Must enable the compilation option
-[[GRAVITY | Installation: Simulation-Options#GRAVITY]].
 
 <a name="OPT__OUTPUT_BASE"></a>
 * #### `OPT__OUTPUT_BASE` &ensp; () &ensp; []
