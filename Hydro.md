@@ -39,6 +39,7 @@ Parameters described on this page:
 [OPT__NORMALIZE_PASSIVE](#OPT__NORMALIZE_PASSIVE), &nbsp;
 [OPT__INT_FRAC_PASSIVE_LR](#OPT__INT_FRAC_PASSIVE_LR), &nbsp;
 [OPT__RESET_FLUID](#OPT__RESET_FLUID), &nbsp;
+[OPT__RESET_FLUID_INIT](#OPT__RESET_FLUID_INIT), &nbsp;
 [OPT__FREEZE_FLUID](#OPT__FREEZE_FLUID), &nbsp;
 [MIN_DENS](#MIN_DENS), &nbsp;
 [MIN_PRES](#MIN_PRES), &nbsp;
@@ -265,6 +266,12 @@ sources or sinks to a simulation. To specify how to reset fluid variables,
 edit the source file `src/Fluid/Flu_ResetByUser.cpp` directly or add a
 specific routine to your test problem files. See [[Adding New Simulations]]
 for details.
+    * **Restriction:**
+
+<a name="OPT__RESET_FLUID_INIT"></a>
+* #### `OPT__RESET_FLUID_INIT` &ensp; (<0 &#8594; set to [OPT__RESET_FLUID](#OPT__RESET_FLUID), 0=off, 1=on) &ensp; [-1]
+    * **Description:**
+Reset fluid variables during initialization. See [OPT__RESET_FLUID](#OPT__RESET_FLUID) for details.
     * **Restriction:**
 
 <a name="OPT__FREEZE_FLUID"></a>
