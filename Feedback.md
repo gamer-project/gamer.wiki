@@ -1,3 +1,6 @@
+This page describes feedback from particles to grids and vice versa.
+Please enable the compilation option [[FEEDBACK | Installation: Simulation-Options#FEEDBACK]].
+
 
 ## Compilation Options
 
@@ -25,110 +28,74 @@ AMR level to apply feedback.
     * **Restriction:**
 Must be [[MAX_LEVEL | Runtime Parameters:-Refinement#MAX_LEVEL ]] for now.
 
-<a name="PAR_NPAR"></a>
-* #### `PAR_NPAR` &ensp; (&#8805;0) &ensp; [none]
+<a name="FB_RSEED"></a>
+* #### `FB_RSEED` &ensp; (&#8805;0) &ensp; [456]
     * **Description:**
-Total number of particles.
-    * **Restriction:**
-Must be set when [PAR_INIT](#PAR_INIT)=1/3;
-must be consistent with the number of particles loaded from an initial
-condition file (e.g., for [PAR_INIT](#PAR_INIT)=3 and test problems
-with their own particle initializers);
-useless when restarting from a snapshot (i.e., [PAR_INIT](#PAR_INIT)=2);
-**must be an integer**.
-
-<a name="PAR_IC_FORMAT"></a>
-* #### `PAR_IC_FORMAT` &ensp; (1=[attribute][id], 2=[id][attribute]; row-major) &ensp; [1]
-    * **Description:**
-Data format of the particle initial condition file `PAR_IC` used by
-[PAR_INIT](#PAR_INIT)=3. See
-[[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]]
-for details.
+Random seed used by feedback. 
     * **Restriction:**
 
-<a name="PAR_IC_MASS"></a>
-* #### `PAR_IC_MASS` &ensp; (&#8805;0.0; <0.0 &#8594; off) &ensp; [-1.0]
+<a name="FB_SNE"></a>
+* #### `FB_SNE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Assigning this particle mass to all particles when adopting
-[PAR_INIT](#PAR_INIT)=3. Note that when enabling this functionality (by setting `PAR_IC_MASS`&#8805;0.0),
-the particle initial condition file `PAR_IC` should not include the particle mass data.
-See also
-[[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]].
+Supernova explosion feedback.
     * **Restriction:**
+Not supported yet.
 
-<a name="PAR_IC_TYPE"></a>
-* #### `PAR_IC_TYPE` &ensp; (&#8805;0; <0 &#8594; off) &ensp; [-1]
+<a name="FB_USER"></a>
+* #### `FB_USER` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Assigning this particle type to all particles when adopting
-[PAR_INIT](#PAR_INIT)=3. Note that when enabling this functionality (by setting `PAR_IC_TYPE`&#8805;0),
-the particle initial condition file `PAR_IC` should not include the particle type data.
-See also
-[[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]].
-    * **Restriction:**
+User-defined feedback.
 
-<a name="PAR_INTERP"></a>
-* #### `PAR_INTERP` &ensp; (1=NGP, 2=CIC, 3=TSC) &ensp; [2]
-    * **Description:**
-Massive particle interpolation schemes:
-NGP=nearest-grid-point, CIC=cloud-in-cell, TSC=triangular-shape cloud.
-Accuracy: TSC > CIC > NGP. Performance: NGP > CIC > TSC. In general,
-NGP is not recommended.
-    * **Restriction:**
+Follow the steps below to define your own EoS when
+[[adding a new simulation | Adding-New-Simulations]] named `NewProblem`.
 
-<a name="PAR_INTEG"></a>
-* #### `PAR_INTEG` &ensp; (1=Euler, 2=KDK) &ensp; [2]
-    * **Description:**
-Massive particle integration scheme. Euler integration is only first-order accurate
-and is generally not recommended.
-    * **Restriction:**
+1. Go to the new test problem folder and copy the EoS template.
+   
+    ```bash
+    cd src/TestProblem/Hydro/NewProblem
+    cp ../../../EoS/User_Template/CPU_EoS_User_Template.cpp CPU_EoS_NewProblem.cpp
+    ln -s CPU_EoS_NewProblem.cpp GPU_EoS_NewProblem.cu # CPU/GPU share the same source file
+    ```
 
-<a name="PAR_TR_INTERP"></a>
-* #### `PAR_TR_INTERP` &ensp; (1=NGP, 2=CIC, 3=TSC) &ensp; [3]
-    * **Description:**
-Tracer particle interpolation schemes. See [PAR_INTERP](#PAR_INTERP) for details.
-    * **Restriction:**
+2. Edit the EoS source file `CPU_EoS_NewProblem.cpp`.
+    1. Rename `User_Template` as `NewProblem`. For example, with the `vim` editor
+you can do `%s/User_Template/NewProblem/g` in the command line mode.
+    
+    2. [Optional] Set the auxiliary array `AuxArray[]` in `void EoS_SetAuxArray_NewProblem()`.
+This array must be constant across the simulation period and domain and will be passed to
+all EoS conversion functions (see below) automatically. The array size is set by `EOS_NAUX_MAX`
+in `include/Macro.h` (default is 10).
 
-<a name="PAR_TR_INTEG"></a>
-* #### `PAR_TR_INTEG` &ensp; (1=Euler, 2=RK2) &ensp; [2]
-    * **Description:**
-Tracer particle integration scheme. Euler integration is only first-order accurate
-and is generally not recommended.
-    * **Restriction:**
+    3. **Implement the following EoS conversion functions**.
+        * `EoS_DensEint2Pres_NewProblem()`: convert gas mass density and internal energy density to gas pressure.
+        * `EoS_DensPres2Eint_NewProblem()`: convert gas mass density and pressure to gas internal energy density.
+        * `EoS_DensPres2CSqr_NewProblem()`: convert gas mass density and pressure to sound speed squared.
+        * `EoS_DensEint2Temp_NewProblem()`: convert gas mass density and internal energy to gas temperature [OPTIONAL].
+        * `EoS_DensTemp2Pres_NewProblem()`: convert gas mass density and temperature to gas pressure [OPTIONAL].
+        * `EoS_General_NewProblem()`: general conversion between user-specified input and output variables [OPTIONAL].
 
-<a name="PAR_IMPROVE_ACC"></a>
-* #### `PAR_IMPROVE_ACC` &ensp; (0=off, 1=on) &ensp; [1]
-    * **Description:**
-Improve the force accuracy for particles close to the patch boundaries.
-    * **Restriction:**
-Only applicable when adopting [PAR_INTERP](#PAR_INTERP)=2/3 and
-enabling the compilation option [[STORE_POT_GHOST | Installation: Simulation-Options#STORE_POT_GHOST]].
+        **Caution:**
+        * All conversion functions must be thread-safe and not use any global variable.
+        * When a conversion function fails, it is recommended to return `NAN`
+in order to trigger auto-corrections such as [[OPT__1ST_FLUX_CORR | Hydro#OPT__1ST_FLUX_CORR]]
+and [[AUTO_REDUCE_DT | Runtime-Parameters:-Timestep#AUTO_REDUCE_DT]].
 
-<a name="PAR_PREDICT_POS"></a>
-* #### `PAR_PREDICT_POS` &ensp; (0=off, 1=on) &ensp; [1]
-    * **Description:**
-Predict particle position during mass assignment to
-synchronize particles and grids.
-    * **Restriction:**
+3. Edit the problem source file `Init_TestProb_Hydro_NewProblem.cpp` to enable this new EoS.
 
-<a name="PAR_REMOVE_CELL"></a>
-* #### `PAR_REMOVE_CELL` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [depend]
-    * **Description:**
-Remove particles too close to the simulation boundaries when adopting
-non-periodic boundary conditions. It is necessary because the force
-accuracy around the simulation boundaries may be deteriorated due
-to the potential extrapolation. Specifically, we remove particles
-located in the outermost `PAR_REMOVE_CELL` root cells in the simulation
-box. The default value is 1.0 ~ 2.0 depending on the adopted particle
-interpolation scheme ([PAR_INTERP](#PAR_INTERP)).
-    * **Restriction:**
-Only applicable when adopting the isolated gravity boundary condition
-(i.e., [[OPT__BC_POT | Gravity#OPT__BC_POT]]=2).
+    1.  Put the following function prototype on the top of this file.
 
-<a name="OPT__FREEZE_PAR"></a>
-* #### `OPT__FREEZE_PAR` &ensp; (0=off, 1=on) &ensp; [0]
-    * **Description:**
-Do not update particle position and velocity (except for tracer particles).
-It can be useful for evolving fluid in a static gravitational potential of particles.
+        ```C++
+        void EoS_Init_NewProblem();
+        ```
+
+    2. Set the EoS function pointer in `Init_TestProb_Hydro_NewProblem()`.
+
+    ```C++
+    EoS_Init_Ptr = EoS_Init_NewProblem;
+    ```
+
+4. Make sure to set`EOS=EOS_USER` in the `Makefile`.
+
     * **Restriction:**
 
 
