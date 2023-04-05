@@ -76,6 +76,7 @@ Test problem ID. See [[Test Problems]] for details. It currently supports
         * 7: spherical collapse [HYDRO + GRAVITY + COMOVING]
         * 8: Kelvin Helmholtz instability [HYDRO]
         * 9: Riemann problems [HYDRO]
+        * ...
     * **Restriction:**
 
 
