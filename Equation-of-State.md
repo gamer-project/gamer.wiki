@@ -65,7 +65,7 @@ and [[AUTO_REDUCE_DT | Runtime-Parameters:-Timestep#AUTO_REDUCE_DT]].
     EoS_Init_Ptr = EoS_Init_NewProblem;
     ```
 
-4. Make sure to set`EOS=EOS_USER` in the `Makefile`.
+4. Make sure to set `EOS=EOS_USER` in the `Makefile`.
 
 
 
