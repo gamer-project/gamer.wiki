@@ -517,7 +517,6 @@ for details.
    * `src/SelfGravity/CPU_Poisson/CPU_ExtPot_PointMass.cpp`
    * `src/SelfGravity/CPU_Poisson/CPU_ExtPot_Tabular.cpp`
 
-
 ### Equation of State
 * **Description:**
 Add a user-specified equation of state. See [[here | equation-of-state]] for details.
@@ -530,14 +529,15 @@ Add a user-specified equation of state. See [[here | equation-of-state]] for det
    * `src/EoS/User_Template`
    * `src/EoS/Gamma`
 
-
 ### Feedback
 * **Description:**
-Add a user-specified feedback. See [[FB_USER | feedback#fb_user]] for details.
+Add a user-specified feedback. See [[FB_USER | Feedback#FB_USER]] for details.
 * **Function Pointer:**
    * `FB_Init_User_Ptr`
 * **Compilation Option:**
 [[FEEDBACK | Installation: Simulation-Options#FEEDBACK]]
+* **Runtime Option:**
+[[FB_USER | Feedback#FB_USER]]
 * **Example:**
    * `src/TestProblem/Hydro/Plummer/FB_Plummer.cpp`
 
