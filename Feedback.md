@@ -45,7 +45,13 @@ Not supported yet.
 * #### `FB_USER` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
 User-defined feedback.
+See [Add User-defined Feedback](#add-user-defined-feedback) for details.
+    * **Restriction:**
 
+
+## Remarks
+
+### Add User-defined Feedback
 Follow the steps below to define your own EoS when
 [[adding a new simulation | Adding-New-Simulations]] named `NewProblem`.
 
@@ -95,11 +101,6 @@ and [[AUTO_REDUCE_DT | Runtime-Parameters:-Timestep#AUTO_REDUCE_DT]].
     ```
 
 4. Make sure to set`EOS=EOS_USER` in the `Makefile`.
-
-    * **Restriction:**
-
-
-## Remarks
 
 
 <br>
