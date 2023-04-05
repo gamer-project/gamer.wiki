@@ -3,52 +3,27 @@
 
 Related options:
 [[PARTICLE | Installation: Simulation-Options#PARTICLE]], &nbsp;
-[[FEEDBACK | Installation: Simulation-Options#FEEDBACK]], &nbsp
+[[FEEDBACK | Installation: Simulation-Options#FEEDBACK]] &nbsp;
 
 
 ## Runtime Parameters
 
 Parameters described on this page:
-[PAR_INIT](#PAR_INIT), &nbsp;
-[PAR_NPAR](#PAR_NPAR), &nbsp;
-[PAR_IC_FORMAT](#PAR_IC_FORMAT), &nbsp;
-[PAR_IC_MASS](#PAR_IC_MASS), &nbsp;
-[PAR_IC_TYPE](#PAR_IC_TYPE), &nbsp;
-[PAR_INTERP](#PAR_INTERP), &nbsp;
-[PAR_INTEG](#PAR_INTEG), &nbsp;
-[PAR_TR_INTERP](#PAR_TR_INTERP), &nbsp;
-[PAR_TR_INTEG](#PAR_TR_INTEG), &nbsp;
-[PAR_IMPROVE_ACC](#PAR_IMPROVE_ACC), &nbsp;
-[PAR_PREDICT_POS](#PAR_PREDICT_POS), &nbsp;
-[PAR_REMOVE_CELL](#PAR_REMOVE_CELL) &nbsp;
-[OPT__FREEZE_PAR](#OPT__FREEZE_PAR) &nbsp;
+[FB_LEVEL](#FB_LEVEL), &nbsp;
+[FB_RSEED](#FB_RSEED), &nbsp;
+[FB_SNE](#FB_SNE), &nbsp;
+[FB_USER](#FB_USER) &nbsp;
 
 Other related parameters:
-[[DT__PARVEL | Runtime Parameters:-Timestep#DT__PARVEL]], &nbsp;
-[[DT__PARVEL_MAX | Runtime Parameters:-Timestep#DT__PARVEL_MAX ]], &nbsp;
-[[DT__PARACC | Runtime Parameters:-Timestep#DT__PARACC]], &nbsp;
-[[OPT__FLAG_NPAR_PATCH | Runtime Parameters:-Refinement#OPT__FLAG_NPAR_PATCH]], &nbsp;
-[[OPT__FLAG_NPAR_CELL | Runtime Parameters:-Refinement#OPT__FLAG_NPAR_CELL]], &nbsp;
-[[OPT__FLAG_PAR_MASS_CELL | Runtime Parameters:-Refinement#OPT__FLAG_PAR_MASS_CELL]], &nbsp;
-[[OPT__PARTICLE_COUNT | Runtime Parameters:-Refinement#OPT__PARTICLE_COUNT]], &nbsp;
-[[LB_INPUT__PAR_WEIGHT | MPI and OpenMP#LB_INPUT__PAR_WEIGHT]], &nbsp;
-[[OPT__CK_PARTICLE | Runtime Parameters:-Miscellaneous#OPT__CK_PARTICLE]] &nbsp;
 
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
-<a name="PAR_INIT"></a>
-* #### `PAR_INIT` &ensp; (1=function, 2=restart, 3=`PAR_IC` file) &ensp; [none]
+<a name="FB_LEVEL"></a>
+* #### `FB_LEVEL` &ensp; (0 &#8804; input < [[NLEVEL | Installation: Simulation-Options#NLEVEL]]; <0 &#8594; set to [[MAX_LEVEL | Runtime Parameters:-Refinement#MAX_LEVEL ]]) &ensp; [-1]
     * **Description:**
-Initialization methods for particles.
-`PAR_INIT=1`: using a particle initialization function; see
-[[Setting IC from Analytical Functions &#8212; Particles | Initial Conditions#IC-Func-Particles]].
-`PAR_INIT=2`:
-[[restarting from a simulation snapshot | Running the Code#restarting-from-a-snapshot]].
-`PAR_INIT=3`: loading a binary file named `PAR_IC`; see
-[[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]].
+AMR level to apply feedback.
     * **Restriction:**
-It will be automatically reset to `PAR_INIT=2` when adopting
-[[OPT__INIT | Initial Conditions#OPT__INIT ]]=2.
+Must be [[MAX_LEVEL | Runtime Parameters:-Refinement#MAX_LEVEL ]] for now.
 
 <a name="PAR_NPAR"></a>
 * #### `PAR_NPAR` &ensp; (&#8805;0) &ensp; [none]
