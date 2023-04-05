@@ -17,7 +17,7 @@ An isothermal EoS with a constant sound speed set by
 
 
 ## EOS_USER
-Follow the steps below to define your own EoS when
+Follow the steps below to define your EoS when
 [[adding a new simulation | Adding-New-Simulations]] named `NewProblem`.
 
 1. Go to the new test problem folder and copy the EoS template.
