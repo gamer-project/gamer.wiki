@@ -533,7 +533,7 @@ Add a user-specified equation of state. See [[here | equation-of-state]] for det
 
 ### Feedback
 * **Description:**
-Add a user-specified feedback. See [[here | feedback]] for details.
+Add a user-specified feedback. See [[FB_USER | feedback#fb_user]] for details.
 * **Function Pointer:**
    * `FB_Init_User_Ptr`
 * **Compilation Option:**
