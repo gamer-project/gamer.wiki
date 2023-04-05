@@ -18,7 +18,8 @@ Mandatory steps are marked by &#x1F4CC;.
    *  [Finalize Function](#finalize-function)
    *  [External Acceleration](#external-acceleration)
    *  [External Potential](#external-potential)
-   *  [Equation of State](#equation-of-state) 
+   *  [Equation of State](#equation-of-state)
+   *  [Feedback](#feedback) 
 7. [Add Problem-specific Validators](#vii-add-problem-specific-validators)
 8. [Store Problem-specific Input Files](#viii-store-problem-specific-input-files)
 
@@ -522,11 +523,23 @@ for details.
 Add a user-specified equation of state. See [[here | equation-of-state]] for details.
 * **Function Pointer:**
    * `EoS_Init_Ptr`
+   * `Eos_End_Ptr`
 * **Compilation Option:**
 [[EOS | Installation: Simulation-Options#EOS]]
 * **Example:**
    * `src/EoS/User_Template`
    * `src/EoS/Gamma`
+
+
+### Feedback
+* **Description:**
+Add a user-specified feedback. See [[here | feedback]] for details.
+* **Function Pointer:**
+   * `FB_Init_User_Ptr`
+* **Compilation Option:**
+[[FEEDBACK | Installation: Simulation-Options#FEEDBACK]]
+* **Example:**
+   * `src/TestProblem/Hydro/Plummer/FB_Plummer.cpp`
 
 
 ## VII. Add Problem-specific Validators
