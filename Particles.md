@@ -22,7 +22,7 @@ Parameters described on this page:
 [PAR_TR_INTEG](#PAR_TR_INTEG), &nbsp;
 [PAR_IMPROVE_ACC](#PAR_IMPROVE_ACC), &nbsp;
 [PAR_PREDICT_POS](#PAR_PREDICT_POS), &nbsp;
-[PAR_REMOVE_CELL](#PAR_REMOVE_CELL) &nbsp;
+[PAR_REMOVE_CELL](#PAR_REMOVE_CELL), &nbsp;
 [OPT__FREEZE_PAR](#OPT__FREEZE_PAR) &nbsp;
 
 Other related parameters:
