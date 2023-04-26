@@ -1,7 +1,7 @@
 This page covers the following topics:
 * [Running Simulations](running-simulations)
 * [Restarting from a Snapshot](#restarting-from-a-snapshot)
-* [Terminating Simulations](#terminating-simulations)
+* [Terminating or Pausing Simulations](#terminating-or-pausing-simulations)
 * [Taking Notes](#taking-notes)
 
 It is highly recommended that you first follow the demos given in
@@ -60,7 +60,7 @@ automatically set to the ID of the restart file plus one (unless specified by
 [[INIT_DUMPID | Outputs#INIT_DUMPID]]).
 
 
-## Terminating Simulations
+## Terminating or Pausing Simulations
 
 Typically, a simulation ends when reaching either
 [[END_T | Runtime-Parameters:-General#END_T]]
@@ -76,6 +76,9 @@ and then be terminated. Note that this functionality is supported only
 when the runtime parameter
 [[OPT__MANUAL_CONTROL | Runtime-Parameters:-Miscellaneous#OPT__MANUAL_CONTROL]]
 is on.
+
+Similarly, one can create a file named `PAUSE_GAMER_PAUSE` to pause a simulation.
+To resume it, simply delete this file.
 
 
 ## Taking Notes
