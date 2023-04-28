@@ -46,7 +46,7 @@ disabled). See the "Restriction" of each option carefully.**
 | Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
 | <a name="MODEL"></a> MODEL  | HYDRO<br>ELBDM | Physical models, where ELBDM is for &psi;DM | Must be set in any cases; ELBDM is not released yet |
-| <a name="GRAVITY"></a> GRAVITY | | Enable [[gravity\|Gravity]] | Must enable `SUPPORT_FFTW`; may need to set [[FFTW_PATH\|Installation: External Libraries]] |
+| <a name="GRAVITY"></a> GRAVITY | | Enable [[gravity\|Gravity]] | Must enable `SUPPORT_FFTW`; may need to set [[FFTW2/3_PATH\|Installation: External Libraries]] |
 | <a name="PARTICLE"></a> PARTICLE | | Enable [[particles\|Particles]] | Must enable `GRAVITY` or `TRACER` |
 | <a name="SUPPORT_GRACKLE"></a> SUPPORT_GRACKLE | | Enable [[GRACKLE\|Chemistry and Radiation]] | May need to set [[GRACKLE_PATH\|Installation: External Libraries]] |
 
@@ -106,7 +106,7 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="OPENMP"></a> OPENMP | | Enable OpenMP (see [[MPI and OpenMP]]) | Must set the compilation flag [[OPENMPFLAG\|Installation: Compiler and Flags]] |
 | <a name="SUPPORT_HDF5"></a> SUPPORT_HDF5 | | Enable HDF5 output (see [[Outputs]]) | May need to set [[HDF5_PATH\|Installation: External Libraries]] |
 | <a name="SUPPORT_GSL"></a> SUPPORT_GSL | | Enable GNU scientific library | May need to set [[GSL_PATH\|Installation: External Libraries]] |
-| <a name="SUPPORT_FFTW"></a> SUPPORT_FFTW | | Enable FFTW | May need to set [[FFTW_PATH\|Installation: External Libraries]]; does not support FFTW3 for now |
+| <a name="SUPPORT_FFTW"></a> SUPPORT_FFTW | FFTW2<br>FFTW3 | Enable FFTW | May need to set [[FFTW2/3_PATH\|Installation: External Libraries]] |
 | <a name="SUPPORT_LIBYT"></a> SUPPORT_LIBYT | | Enable inline analysis with [libyt](https://bitbucket.org/data-exp-lab/libyt) | Experimental |
 | <a name="RANDOM_NUMBER"></a> RANDOM_NUMBER | RNG_GNU_EXT<br>RNG_CPP11 | Random number generators. RNG_GNU_EXT: GNU extension `drand48_r`; RNG_CPP11: c++11 `<random>` | Use RNG_GNU_EXT for compilers supporting GNU extensions (**they may not be supported on macOS**); use RNG_CPP11 for compilers supporting c++11 (**one may need to add `-std=c++11` to `CXXFLAG`** &#8594; see [[Compiler and Flags\|Installation:-Compiler-and-Flags]]) |
 
