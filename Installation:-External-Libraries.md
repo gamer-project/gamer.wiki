@@ -5,7 +5,8 @@ compiler locate them (if necessary):
 
 ``` Makefile
 CUDA_PATH    :=
-FFTW_PATH    :=
+FFTW2_PATH   :=
+FFTW3_PATH   :=
 MPI_PATH     :=
 HDF5_PATH    :=
 GRACKLE_PATH :=
@@ -20,13 +21,14 @@ in a Cray computer system).
 ## Library Configurations
 
 ### FFTW
-GAMER uses FFTW2 (not FFTW3) for various calculations (e.g., the root-level Poisson solver).
+GAMER supports both FFTW2 and FFTW3 for various calculations (e.g., the root-level Poisson solver).
 Follow the installation instructions on the [FFTW website](http://www.fftw.org/download.html).
 Note that it must be configured with
-floating-point type prefix and MPI support using
-`./configure --enable-mpi --enable-type-prefix`. Here is an
-example installation script using the GNU compiler:
+floating-point type prefix `--enable-type-prefix` for FFTW2
+and MPI support `--enable-mpi` for both FFTW2 and FFTW3.
+Here are example installation scripts using the GNU compiler for FFTW2 and FFTW3, respectively:
 
+#### FFTW2
 ``` bash
 export FFTW_PATH=PATH_TO_INSTALL_YOUR_FFTW
 export CC=gcc
@@ -43,6 +45,26 @@ make clean
 ./configure --enable-mpi --enable-type-prefix --prefix $FFTW_PATH
 make
 make install
+```
+
+#### FFTW3
+``` bash
+export FFTW_PATH=PATH_TO_INSTALL_YOUR_FFTW
+export CC=gcc
+export F77=gfortran
+export CFLAGS=-O3
+export FFLAGS=-O3
+
+make distclean
+./configure --enable-openmp --enable-mpi --enable-shared --prefix $FFTW_PATH --enable-float
+make
+make install
+
+make distclean
+./configure --enable-openmp --enable-mpi --enable-shared --prefix $FFTW_PATH
+make
+make install
+
 ```
 
 ### GRACKLE
