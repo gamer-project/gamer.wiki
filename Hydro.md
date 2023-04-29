@@ -24,6 +24,7 @@ Parameters described on this page:
 [OPT__BC_FLU_ZP](#OPT__BC_FLU_ZP), &nbsp;
 [GAMMA](#GAMMA), &nbsp;
 [MOLECULAR_WEIGHT](#MOLECULAR_WEIGHT), &nbsp;
+[MU_NORM](#MU_NORM), &nbsp;
 [ISO_TEMP](#ISO_TEMP), &nbsp;
 [OPT__LR_LIMITER](#OPT__LR_LIMITER), &nbsp;
 [MINMOD_COEFF](#MINMOD_COEFF), &nbsp;
@@ -128,6 +129,12 @@ one should adopt [[EOS | Installation: Simulation-Options#EOS]]=`EOS_ISOTHERMAL`
 * #### `MOLECULAR_WEIGHT` &ensp; (>0.0) &ensp; [0.6]
     * **Description:**
 Mean molecular weight.
+    * **Restriction:**
+
+<a name="MU_NORM"></a>
+* #### `MU_NORM` &ensp; (<0.0=m_H, 0.0=amu, >0.0=input manually) &ensp; [-1.0]
+    * **Description:**
+Normalization of [MOLECULAR_WEIGHT](#MOLECULAR_WEIGHT).
     * **Restriction:**
 
 <a name="ISO_TEMP"></a>
