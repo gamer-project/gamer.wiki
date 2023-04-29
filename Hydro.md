@@ -132,7 +132,7 @@ Mean molecular weight.
     * **Restriction:**
 
 <a name="MU_NORM"></a>
-* #### `MU_NORM` &ensp; (<0.0=m_H, 0.0=amu, >0.0=input manually) &ensp; [-1.0]
+* #### `MU_NORM` &ensp; (<0.0=m_H, 0.0=amu, >0.0=input manually in gram) &ensp; [-1.0]
     * **Description:**
 Normalization of [MOLECULAR_WEIGHT](#MOLECULAR_WEIGHT).
     * **Restriction:**
