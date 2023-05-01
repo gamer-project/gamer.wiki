@@ -112,14 +112,14 @@ Only applicable when enabling the compilation option
 [[LOAD_BALANCE | Installation: Simulation-Options#LOAD_BALANCE]].
 
 <a name="OPT__MINIMIZE_MPI_BARRIER"></a>
-* #### `OPT__MINIMIZE_MPI_BARRIER` &ensp; (0=off, 1=on) &ensp; [1]
+* #### `OPT__MINIMIZE_MPI_BARRIER` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
 Minimize the MPI synchronization between grid and particle routines
 to improve load balancing. It can improve the performance notably,
-especially for the simulations with particles.
+especially for simulations with particles.
     * **Restriction:**
-For the simulations with particles, one must enable the compilation option
-[[STORE_POT_GHOST | Installation: Simulation-Options#STORE_POT_GHOST]]. and
+For simulations with particles, one must enable the compilation option
+[[STORE_POT_GHOST | Installation: Simulation-Options#STORE_POT_GHOST]] and
 set [[PAR_IMPROVE_ACC | Particles#PAR_IMPROVE_ACC]]=1.
 [[OPT__TIMING_BALANCE | Runtime Parameters:-Miscellaneous#OPT__TIMING_BALANCE]]
 must be disabled. In addition, it is currently recommended to disable
