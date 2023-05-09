@@ -1,5 +1,5 @@
 This page covers the following topics about constructing a simulation
-initial condition (IC):
+initial condition (IC) and GAMER initialization:
 
 * [Setting IC from Analytical Functions](#setting-ic-from-analytical-functions)
     * [Grids](#IC-Func-Grids)
@@ -446,7 +446,8 @@ Parameters described on this page:
 [OPT__UM_IC_REFINE](#OPT__UM_IC_REFINE), &nbsp;
 [OPT__UM_IC_LOAD_NRANK](#OPT__UM_IC_LOAD_NRANK), &nbsp;
 [OPT__INIT_RESTRICT](#OPT__INIT_RESTRICT), &nbsp;
-[INIT_SUBSAMPLING_NCELL](#INIT_SUBSAMPLING_NCELL) &nbsp;
+[INIT_SUBSAMPLING_NCELL](#INIT_SUBSAMPLING_NCELL), &nbsp;
+[OPT__FFTW_STARTUP](#OPT__FFTW_STARTUP) &nbsp;
 
 Other related parameters:
 [[PAR_INIT | Particles#PAR_INIT]], &nbsp;
@@ -568,6 +569,13 @@ sub-cells when calling the grid IC function, where
 take the volume-weighted average of these sub-cells.
     * **Restriction:**
 Only applicable when adopting [OPT__INIT](#OPT__INIT)=1.
+
+<a name="OPT__FFTW_STARTUP"></a>
+* #### `OPT__FFTW_STARTUP` &ensp; (0=ESTIMATE, 1=MEASURE, 2=PATIENT) &ensp; [1]
+    * **Description:**
+Initialize FFTW plans.
+    * **Restriction:**
+`PATIENT` is not supported by FFTW2.
 
 
 ## Remarks
