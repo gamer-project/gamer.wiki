@@ -90,14 +90,11 @@ For details see
 (only necessary when enabling
 [[MHD | Installation:-Simulation-Options#MHD]]):
 
-    * Specify either the magnetic field or vector potential IC by
-editing the function `SetBFieldIC()` or `SetVecPotIC()` respectively
-in the problem source file. For details see
+    * Specify the magnetic field IC by editing the function `SetBFieldIC()`
+or specify the vector potential IC by editing a function linking to the function pointer
+`Init_BField_ByVecPot_User_Ptr` in the problem source file. For details see
 [[Setting IC from Analytical Functions &#8212; Magnetic Field | Initial-Conditions#IC-Func-BField]].
-
-        **Caution: vector potential is not currently supported in this method.**
-
-    * Load either the magnetic field of vector potential IC from a
+    * Load either the magnetic field or vector potential IC from a
 uniform-mesh binary file. For details see
 [[Setting IC from Files &#8212; Magnetic Field | Initial-Conditions#IC-File-BField]].
 
