@@ -87,7 +87,7 @@ interpolation, one can use the helper functions
 `Aux_LoadTable()` to load text tables from the disk and
 `Mis_InterpolateFromTable()` to conduct linear interpolation.
 See `src/TestProblem/Hydro/ClusterMerger_vs_Flash/Init_TestProb_ClusterMerger_vs_Flash.cpp`
-for an example.
+for example.
 
 See also
 [[ Add Problem-specific Grid Fields and Particle Attributes | Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes ]] for adding user-defined fluid fields.
@@ -102,7 +102,13 @@ for the grid IC function by adopting
 <a name="IC-Func-BField"></a>
 ### Magnetic Field
 
-Set [OPT__INIT](#OPT__INIT)=1 and [OPT__INIT_BFIELD_BYFILE](#OPT__INIT_BFIELD_BYFILE)=0.
+One can either set the magnetic field directly or set the vector potential;
+for the latter, the built-in routines will construct a corresponding
+divergence-free magnetic field automatically. We describe the two approaches
+separately in the following.
+
+To set the magnetic field directly,
+set [OPT__INIT](#OPT__INIT)=1 and [OPT__INIT_BFIELD_BYVECPOT](#OPT__INIT_BFIELD_BYVECPOT)=0.
 Edit the following magnetic field IC function:
 
 * [[TESTPROB_ID | Runtime Parameters:-General#TESTPROB_ID]]=0:
@@ -126,8 +132,23 @@ variable `magnetic[]` at a given location `x/y/z` and time `Time`, where
 `magnetic[]` is a 1D array to store different magnetic field components
 accessible by the keys `MAGX`, `MAGY`, `MAGZ`.
 
+To set the vector potential,
+set [OPT__INIT](#OPT__INIT)=1 and [OPT__INIT_BFIELD_BYVECPOT](#OPT__INIT_BFIELD_BYVECPOT)=2.
+Then edit a problem-specific initialization function linked to the function pointer
+`Init_BField_ByVecPot_User_Ptr`, which has the following prototype:
+
+```C++
+double Init_BField_ByVecPot_User_Template( const double x, const double y, const double z, const double Time,
+                                           const int lv, const char Component, double AuxArray[] )
+```
+
+It should return the vector potential at a given location `x/y/z` and time `Time`, where
+`Component` specifies the vector potential component (`'x'`, `'y'`, or `'z'`) to be returned.
+
+**Example: `Init_BField_ByVecPot_User_Template()` in `src/Model_Hydro/MHD_Init_BField_ByVecPot_Function.cpp`.**
+
 **Caution: when enabling [[OPENMP | Installation:-Simulation Options#OPENMP]],
-the magnetic field IC function must be thread-safe** since it will be invoked by
+the magnetic field or the vector potential IC function must be thread-safe** since it will be invoked by
 multiple threads in parallel. One can disable OpenMP parallelization
 for the magnetic field IC function by adopting
 [[OPT__INIT_GRID_WITH_OMP| MPI-and-OpenMP#OPT__INIT_GRID_WITH_OMP]]=0.
@@ -349,7 +370,7 @@ user-defined passively advected scalars (i.e.,
 
 <a name="IC-File-BField"></a>
 ### Magnetic Field
-Set [OPT__INIT](#OPT__INIT)=1 and [OPT__INIT_BFIELD_BYFILE](#OPT__INIT_BFIELD_BYFILE)=1
+Set [OPT__INIT](#OPT__INIT)=1 and [OPT__INIT_BFIELD_BYVECPOT](#OPT__INIT_BFIELD_BYVECPOT)=1
 to load the vector potential IC from a uniform-mesh HDF5 file
 named **`B_IC`**. The built-in routines will construct a corresponding
 divergence-free magnetic field automatically.
@@ -435,7 +456,7 @@ Related options:
 
 Parameters described on this page:
 [OPT__INIT](#OPT__INIT), &nbsp;
-[OPT__INIT_BFIELD_BYFILE](#OPT__INIT_BFIELD_BYFILE), &nbsp;
+[OPT__INIT_BFIELD_BYVECPOT](#OPT__INIT_BFIELD_BYVECPOT), &nbsp;
 [RESTART_LOAD_NRANK](#RESTART_LOAD_NRANK), &nbsp;
 [OPT__RESTART_RESET](#OPT__RESTART_RESET), &nbsp;
 [OPT__UM_IC_LEVEL](#OPT__UM_IC_LEVEL), &nbsp;
@@ -469,11 +490,13 @@ Grid initialization method.
 [Setting IC from Files &#8212; Grids](#IC-File-Grids).
     * **Restriction:**
 
-<a name="OPT__INIT_BFIELD_BYFILE"></a>
-* #### `OPT__INIT_BFIELD_BYFILE` &ensp; (0=off, 1=on) &ensp; [0]
+<a name="OPT__INIT_BFIELD_BYVECPOT"></a>
+* #### `OPT__INIT_BFIELD_BYVECPOT` &ensp; (0=off, 1=file, 2=function) &ensp; [0]
     * **Description:**
-Set the magnetic field from a vector potential file named `B_IC`; see
-[Setting IC from Files &#8212; Magnetic Field](#IC-File-BField).
+Set the magnetic field from either a vector potential file named `B_IC` (see
+[Setting IC from Files &#8212; Magnetic Field](#IC-File-BField)) or an
+analytical vector potential function (see
+[Setting IC from Functions &#8212; Magnetic Field](#IC-Func-BField)).
     * **Restriction:**
 For [[MHD | Installation: Simulation-Options#MHD]] only.
 
