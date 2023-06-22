@@ -49,6 +49,15 @@ HDF5_PATH   := /usr/local/hdf5
 ```
 Replace these paths with your local installation.
 
+**Update**: If you are using
+[configure.py](https://github.com/gamer-project/gamer/wiki/Installation%3A-Configure.py),
+you can first set `CUDA_PATH`, `MPI_PATH`, `HDF5_PATH`, and `CXX_MPI`
+in your machine configuration file in `gamer/config/YOUR_MACHINE.config`
+and then generate a `Makefile` by
+``` bash
+python configure.py --machine=YOUR_MACHINE --openmp=true --gpu=true --gpu_arch=TURING --mpi=true --hdf5=true
+```
+
 3\. Compile the code.
 ``` bash
 > make clean
