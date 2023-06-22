@@ -20,8 +20,8 @@ python configure.py -lh   # show a detailed help message
 ```
 
 ### Library paths and compilation flags
-Edit the configuration file in `gamer/configs` to specify the library paths and compilation flags.
-To set up your own configuration file, make a copy of `template.config` and modify it.
+Edit the machine configuration file in `gamer/configs` to specify the library paths and compilation flags.
+To set up your own machine configuration file, make a copy of `template.config` and modify it.
 
 ### Running the script
 Run the following command to generate a new `Makefile`.
@@ -30,7 +30,7 @@ python configure.py --machine=your_configuration_file [--your_arguments]
 ```
 
 For example, the following command will set the compiler, flags, and library paths
-based on `../configs/pleiades.config`, use `FFTW2`, and enable both gravity and GPU.
+based on `gamer/configs/pleiades.config`, use `FFTW2`, and enable both gravity and GPU.
 
 ``` bash
 python configure.py --machine=pleiades --fftw=FFTW2 --gravity=true --gpu=true
