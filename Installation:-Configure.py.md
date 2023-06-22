@@ -36,6 +36,9 @@ based on `../configs/pleiades.config`, use `FFTW2`, and enable both gravity and 
 python configure.py --machine=pleiades --fftw=FFTW2 --gravity=true --gpu=true
 ```
 
+An example script `generate_make.sh` can be found in each test problem folder
+(e.g., `example/test_problem/Hydro/AcousticWave/generate_make.sh`).
+
 ***
 
 ## Developer Guide
