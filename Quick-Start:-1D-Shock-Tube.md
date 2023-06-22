@@ -31,8 +31,13 @@ SIMU_OPTION += -DMODEL=HYDRO
 SIMU_OPTION += -DSERIAL
 #SIMU_OPTION += -DLOAD_BALANCE=HILBERT
 #SIMU_OPTION += -DOPENMP
-
 ```
+
+**Update**: You can use the Python script
+[configure.py](https://github.com/gamer-project/gamer/wiki/Installation%3A-Configure.py)
+to tailor `Makefile` rather than editing it manually. An example can be found at
+`../example/test_problem/Hydro/Riemann/generate_make.sh`, for which you can disable
+OpenMP by adding `--openmp=false`.
 
 3\. Compile the code.
 ``` bash
@@ -119,6 +124,10 @@ in the `Makefile` and recompile the code.
 ``` makefile
 SIMU_OPTION += -DOPENMP
 ```
+**Update**: If you are using
+[configure.py](https://github.com/gamer-project/gamer/wiki/Installation%3A-Configure.py),
+you can enable OpenMP by adding `--openmp=true`.
+
 **Caution: remember to clean the previous configurations by `make clean`
 before `make` and copy the new executable to the working directory.**
 
@@ -204,6 +213,11 @@ SIMU_OPTION += -DGPU_ARCH=TURING
 
 CUDA_PATH   := /usr/local/cuda
 ```
+
+**Update**: If you are using
+[configure.py](https://github.com/gamer-project/gamer/wiki/Installation%3A-Configure.py),
+you can first set `CUDA_PATH` in your machine configuration file in `gamer/config/YOUR_MACHINE.config`
+and then add `--gpu=true --gpu_arch=TURING` when running `configure.py`. 
 
 2\. Remove all old log and data files, if necessary.
 Run the code with the new executable.
