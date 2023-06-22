@@ -2,14 +2,13 @@ To compile GAMER, go to the source directory:
 
     > cd src
 
-Edit the `Makefile` and set the following configurations properly:
+We recommend using the Python script
+[[configure.py|Installation: Configure.py]]
+to tailor the `Makefile` for your simulation and machine. Alternatively, you can
+edit `Makefile` and set the following configurations directly:
 1. [[Simulation Options|Installation: Simulation Options]]
 2. [[Compiler and Flags|Installation: Compiler and Flags]]
 3. [[External Libraries|Installation: External Libraries]]
-
-**Update**: We recommend using the new Python script
-[[configure.py|Installation: Configure.py]]
-to tailor the `Makefile` for your simulation and machine.
 
 **Caution**: on macOS, we recommend using the GNU compiler and set
 [[RANDOM_NUMBER | Installation:-Simulation-Options#RANDOM_NUMBER]] to `RNG_CPP11`
