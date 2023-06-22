@@ -34,12 +34,12 @@ python configure.py --machine=pleiades --fftw=FFTW2 --gravity=true --gpu=true
 ***
 
 # Developer Guide
-This code consists of five parts: Packages, Global variables, Classes, Functions, and Main execution.
+This script consists of five parts: `Packages`, `Global variables`, `Classes`, `Functions`, and `Main execution`.
 
-## I. Adding a new source file
+## Adding a new source file
 Edit `Makefile_base` to add new source files.
 
-## II. Adding a new simulation option of GAMER
+## Adding a new simulation option
 Here is a simple example of the argument reader:
 ```python
 parser.add_argument( "--new_argument", type=int, metavar="INTEGER", gamer_name="NAME_IN_GAMER",
@@ -47,8 +47,9 @@ parser.add_argument( "--new_argument", type=int, metavar="INTEGER", gamer_name="
                      help="Your help message.\n"
                    )
 ```
-1. Add a python argument reader for the new simulation option under `load_arguments()`.
-2. For arguments whose default value depends on other arguments, please set the default value to None, and assign the value under `set_conditional_defaults()`.
+1. Add a Python argument reader for the new simulation option under `load_arguments()`.
+2. If the argument default depends on other arguments, set `default=None`
+and assign the default value under `set_conditional_defaults()`.
 ```python
 def set_conditional_defaults( args ):
     ...
@@ -58,7 +59,8 @@ def set_conditional_defaults( args ):
     return args
 ```
 
-3. [Optional] If the argument depends on other options, please add `depend={"depend_arg1":depend_value1, "depend_arg2":depend_value2}` in `parser.add_argument()` so the argument will be loaded (or checked) only if `depend_arg1==depend_value1` and `depend_arg2==depend_value2`.
+3. [Optional] If the argument depends on other arguments, add `depend={"depend_arg1":depend_value1, "depend_arg2":depend_value2}` so the argument will be loaded only if
+`depend_arg1==depend_value1` and `depend_arg2==depend_value2`.
 ```python
 parser.add_argument( "--new_argument", type=int, metavar="INTEGER", gamer_name="NEW_SIMUALTION_OPTION",
                      default=0,
@@ -67,7 +69,8 @@ parser.add_argument( "--new_argument", type=int, metavar="INTEGER", gamer_name="
                    )
 ```
 
-4. [Optional] If the argument must work with other arguments, please add `constrain={con1:[con_val1, con_val2], con2:con_val3}` in the `parser.add_argument()`, which will check if the `con1` is `con_val1` or `con_val2` and if `con2` is `con_val3`. If any of the constrains is not satisified, an error will be raised.
+4. [Optional] To validate the input values, add `constrain={ val1:{"arg1":["a", "b"], val2:{"arg2":"c"} }`,
+which will check if the `con1` is `con_val1` or `con_val2` and if `con2` is `con_val3`. If any of the constrains is not satisified, an error will be raised.
 ```python
 parser.add_argument( "--new_argument", type=int, metavar="INTEGER", gamer_name="NEW_SIMUALTION_OPTION",
                      default=0,
@@ -102,7 +105,7 @@ def warning( paths, **kwargs ):
 ```
 
 
-## III. Adding a new path
+## Adding a new path
 1. Add a new line `NEW_PATH := @@@NEW_PATH@@@` in the `Makefile_base` under "# library paths".
 * `Makefile_base`
 ```makefile
@@ -122,7 +125,7 @@ NEW_PATH        /path/of/new
 ...
 ```
 
-## IV. Adding a new compiler flag type
+## Adding a new compiler flag type
 1. Add a new line `NEW_FLAG := @@@NEW_FLAG@@@` in the `Makefile_base` under "# compilers and flags".
 * `Makefile_base`
 ```makefile
@@ -152,11 +155,11 @@ NEW_FLAG    -new_flag
 ...
 ```
 
-## V. Rules of Makefile_base
-* The strings to be replaced by this script need to be sandwitched by `@@@`.
+## Rules of Makefile_base
+* The strings to be replaced by this script need to be sandwiched by `@@@`.
 
-## VI. Modifying the help message
-We have overwritten the original `print_help()` since GAMER has too many options. Please follw these guideline:
+## Modifying the help message
+We have overwritten the original `print_help()` since GAMER has too many options. Please follow these guidelines:
 
 1. `print_help()`: Show only the essential message. The default option should be marked with '*'.
 
