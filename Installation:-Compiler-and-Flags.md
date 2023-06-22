@@ -35,10 +35,6 @@ CXX        = CC
 NVCC       = nvcc -ccbin CC
 ```
 
-**Caution: currently the code cannot be compiled using the LLVM `Clang`
-compiler due to the usage of variable-length arrays. This issue will
-be solved shortly.**
-
 The prefixes `$(MPI_PATH)/bin/` and `$(CUDA_PATH)/bin/` in the
 above examples are optional to force the Makefile to use the
 correct compiler, where `MPI_PATH` and `CUDA_PATH` are the library
