@@ -70,16 +70,20 @@ parser.add_argument( "--new_argument", type=int, metavar="INTEGER", gamer_name="
 ```
 
 4. [Optional] To validate the input values, add `constrain={ val1:{"arg1":["a", "b"], val2:{"arg2":"c"} }`,
-which will check if the `con1` is `con_val1` or `con_val2` and if `con2` is `con_val3`. If any of the constrains is not satisified, an error will be raised.
+which will check whether the argument `arg1` is either `a` or `b` when the input value is `val1`
+and whether the argument `arg2` is `c` when the input value is `val2`.
+An error will be raised if any constraints are violated. For example, the following code
+asserts `--eos=GAMMA` when adopting either `--flux=ROE` or `--flux=EXACT`.
 ```python
-parser.add_argument( "--new_argument", type=int, metavar="INTEGER", gamer_name="NEW_SIMUALTION_OPTION",
-                     default=0,
-                     constrain={con1:[con_val1, con_val2], con2:con_val3},
-                     help="Your help message.\n"
+parser.add_argument( "--flux", type=str, metavar="TYPE", gamer_name="RSOLVER",
+                     choices=["EXACT", "ROE", "HLLE", "HLLC", "HLLD"],
+                     constrain={ "ROE":{"eos":"GAMMA"},
+                                 "EXACT":{"eos":"GAMMA"} },
+                     ...
                    )
 ```
 
-5. [Optional] Add error and warning messages in `validation()` and `warning()`, respectively, under Functions.
+5. [Optional] Add error and warning messages in `validation()` and `warning()`, respectively, under `Functions`.
 * Validation
 ```python
 def validation( paths, depends, constrains, **kwargs ):
@@ -99,7 +103,7 @@ def validation( paths, depends, constrains, **kwargs ):
 def warning( paths, **kwargs ):
     ...
     if kwargs["new_argument"] == 0:
-        color_print("Warning: Your warning message.", BCOLOR.WARNING
+        color_print("Warning: Your warning message.", BCOLOR.WARNING)
     ...
     return
 ```
