@@ -7,16 +7,9 @@ Edit the `Makefile` and set the following configurations properly:
 2. [[Compiler and Flags|Installation: Compiler and Flags]]
 3. [[External Libraries|Installation: External Libraries]]
 
-**Update**: We recommend using the new Python configuration script `configure.py`
-to tailor the `Makefile` for your simulation and machine. For example, the following
-command will set the compiler, flags, and library paths based on `../configs/pleiades.config`,
-enable gravity, use `FFTW2`, and enable GPU. See `python configure.py -lh` and the header
-of `configure.py` for more information.
-
-``` bash
-python configure.py --machine=pleiades --gravity=true --fftw=FFTW2 --gpu=true
-```
- 
+**Update**: We recommend using the new Python script
+[[configure.py|Installation: Configure.py]]
+to tailor the `Makefile` for your simulation and machine.
 
 **Caution**: on macOS, we recommend using the GNU compiler and set
 [[RANDOM_NUMBER | Installation:-Simulation-Options#RANDOM_NUMBER]] to `RNG_CPP11`
