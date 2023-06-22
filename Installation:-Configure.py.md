@@ -1,24 +1,29 @@
 This page shows how to use the Python script `configure.py` to tailor the `Makefile`
 for your simulation and machine. The script supports both Python2 and Python3.
 - [User Guide](#user-guide)
+  - [Simulation options](#simulation-options)
+  - [Library paths and compilation flags](#library-paths-and-compilation-flags)
+  - [Running the script](#running-the-script)
 - [Developer Guide](#developer-guide)
+  - [Adding new source files](#adding-new-source-files)
+  - [Adding new library paths](#adding-new-library-paths)
+  - [Adding new compiler flag types](#adding-new-compiler-flag-types)
+  - [Rules of Makefile_base](#rules-of-makefile_base)
 
-# User Guide
-## Help
-Short help message:
+## User Guide
+### Simulation options
+The following commands list all available options.
 ```bash
-python configure.py -h
-```
-Detailed help message:
-```bash
-python configure.py -lh
+python configure.py -h    # show a short help message
+python configure.py -lh   # show a detailed help message
+
 ```
 
-## Library paths and compilation flags
+### Library paths and compilation flags
 Edit the configuration file in `gamer/configs` to specify the library paths and compilation flags.
 To set up your own configuration file, make a copy of `template.config` and modify it.
 
-## Running the script
+### Running the script
 Run the following command to generate a new `Makefile`.
 ```bash
 python configure.py --machine=your_configuration_file [--your_arguments]
@@ -33,13 +38,13 @@ python configure.py --machine=pleiades --fftw=FFTW2 --gravity=true --gpu=true
 
 ***
 
-# Developer Guide
+## Developer Guide
 This script consists of five parts: `Packages`, `Global variables`, `Classes`, `Functions`, and `Main execution`.
 
-## Adding a new source file
+### Adding new source files
 Edit `Makefile_base` to add new source files.
 
-## Adding a new simulation option
+### Adding new simulation options
 Here is a simple example of the argument reader:
 ```python
 parser.add_argument( "--new_argument", type=int, metavar="INTEGER", gamer_name="NAME_IN_GAMER",
@@ -69,7 +74,7 @@ parser.add_argument( "--new_argument", type=int, metavar="INTEGER", gamer_name="
                    )
 ```
 
-4. [Optional] To validate the input values, add `constrain={ val1:{"arg1":["a", "b"], val2:{"arg2":"c"} }`,
+4. [Optional] To validate the input values, add `constraint={ val1:{"arg1":["a", "b"], val2:{"arg2":"c"} }`,
 which will check whether the argument `arg1` is either `a` or `b` when the input value is `val1`
 and whether the argument `arg2` is `c` when the input value is `val2`.
 An error will be raised if any constraints are violated. For example, the following code
@@ -77,16 +82,16 @@ asserts `--eos=GAMMA` when adopting either `--flux=ROE` or `--flux=EXACT`.
 ```python
 parser.add_argument( "--flux", type=str, metavar="TYPE", gamer_name="RSOLVER",
                      choices=["EXACT", "ROE", "HLLE", "HLLC", "HLLD"],
-                     constrain={ "ROE":{"eos":"GAMMA"},
+                     constraint={ "ROE":{"eos":"GAMMA"},
                                  "EXACT":{"eos":"GAMMA"} },
                      ...
                    )
 ```
 
-5. [Optional] Add error and warning messages in `validation()` and `warning()`, respectively, under `Functions`.
-* Validation
+5. [Optional] Add additional checks in `validation()` and warning messages in `warning()` under `Functions`.
+* `validation()`
 ```python
-def validation( paths, depends, constrains, **kwargs ):
+def validation( paths, depends, constraints, **kwargs ):
     success = True
     ...
 
@@ -98,7 +103,7 @@ def validation( paths, depends, constrains, **kwargs ):
     if not success: raise BaseException(BCOLOR.FAIL+"The above validation failed."+BCOLOR.ENDC)
     return
 ```
-* Warning
+* `warning()`
 ```python
 def warning( paths, **kwargs ):
     ...
@@ -109,19 +114,16 @@ def warning( paths, **kwargs ):
 ```
 
 
-## Adding a new path
-1. Add a new line `NEW_PATH := @@@NEW_PATH@@@` in the `Makefile_base` under "# library paths".
-* `Makefile_base`
+### Adding new library paths
+1. Add `NEW_PATH := @@@NEW_PATH@@@` in `Makefile_base` under `# library paths`.
 ```makefile
-...
 # library paths
 #######################################################################################################
 ... other paths ...
 NEW_PATH     := @@@NEW_PATH@@@
 ...
 ```
-2. Add a new line `NEW_PATH /path/of/new` in the config file.
-* `../configs/your.config`
+2. Add `NEW_PATH /path/of/new` in your machine configuration file `configs/YOUR.config`.
 ```
 # 1. Paths
 ... other paths ...
@@ -129,9 +131,8 @@ NEW_PATH        /path/of/new
 ...
 ```
 
-## Adding a new compiler flag type
-1. Add a new line `NEW_FLAG := @@@NEW_FLAG@@@` in the `Makefile_base` under "# compilers and flags".
-* `Makefile_base`
+### Adding new compiler flag types
+1. Add `NEW_FLAG := @@@NEW_FLAG@@@` in `Makefile_base` under `# compilers and flags`.
 ```makefile
 # compilers and flags
 #######################################################################################################
@@ -140,8 +141,7 @@ NEW_FLAG := @@@NEW_FLAG@@@
 ...
 ```
 
-2. Add a new flag key `["NEW_FLAG":""]` in `flags` of `load_config()`.
-* `configure.py`
+2. Add `["NEW_FLAG":""]` in the dictionary variable `flags` of `load_config()` in `configure.py`.
 ```python
 def load_config( config ):
     print("Using %s as the config."%(config))
@@ -150,8 +150,7 @@ def load_config( config ):
     return paths, compilers, flags
 ```
 
-3. Add a new line `NEW_FLAG -new_flag` in the config file.
-* `../configs/your.config`
+3. Add `NEW_FLAG -new_flag` in your machine configuration file `configs/YOUR.config`.
 ```
 # 2. Compiler flags
 ... other flags ...
@@ -159,12 +158,5 @@ NEW_FLAG    -new_flag
 ...
 ```
 
-## Rules of Makefile_base
-* The strings to be replaced by this script need to be sandwiched by `@@@`.
-
-## Modifying the help message
-We have overwritten the original `print_help()` since GAMER has too many options. Please follow these guidelines:
-
-1. `print_help()`: Show only the essential message. The default option should be marked with '*'.
-
-2. `print_help_detail()`: Make it as clear as possible.
+### Rules of `Makefile_base`
+The strings to be replaced by `configure.py` must be sandwiched by `@@@`.
