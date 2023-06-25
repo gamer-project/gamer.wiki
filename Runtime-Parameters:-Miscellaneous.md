@@ -10,6 +10,7 @@ Parameters described on this page:
 [OPT__MANUAL_CONTROL](#OPT__MANUAL_CONTROL), &nbsp;
 [OPT__RECORD_USER](#OPT__RECORD_USER), &nbsp;
 [OPT__OPTIMIZE_AGGRESSIVE](#OPT__OPTIMIZE_AGGRESSIVE), &nbsp;
+[OPT__SORT_PATCH_BY_LBIDX](#OPT__SORT_PATCH_BY_LBIDX), &nbsp;
 [OPT__CK_REFINE](#OPT__CK_REFINE), &nbsp;
 [OPT__CK_PROPER_NESTING](#OPT__CK_PROPER_NESTING), &nbsp;
 [OPT__CK_CONSERVATION](#OPT__CK_CONSERVATION), &nbsp;
@@ -117,6 +118,14 @@ for details.
     * **Description:**
 Apply aggressive performance optimizations. This option is experimental.
     * **Restriction:**
+
+<a name="OPT__SORT_PATCH_BY_LBIDX"></a>
+* #### `OPT__SORT_PATCH_BY_LBIDX` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Sort patches by their load-balance indices before dumping data and during restart
+to improve bitwise reproducibility.
+    * **Restriction:**
+Not supported by [[SERIAL | Installation: Simulation-Options#SERIAL]].
 
 <a name="OPT__CK_REFINE"></a>
 * #### `OPT__CK_REFINE` &ensp; (0=off, 1=on) &ensp; [0]
