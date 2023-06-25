@@ -594,11 +594,14 @@ take the volume-weighted average of these sub-cells.
 Only applicable when adopting [OPT__INIT](#OPT__INIT)=1.
 
 <a name="OPT__FFTW_STARTUP"></a>
-* #### `OPT__FFTW_STARTUP` &ensp; (0=ESTIMATE, 1=MEASURE, 2=PATIENT) &ensp; [1]
+* #### `OPT__FFTW_STARTUP` &ensp; (-1 &#8594; set to default, 0=ESTIMATE, 1=MEASURE, 2=PATIENT) &ensp; [-1]
     * **Description:**
-Initialize FFTW plans.
+Initialize FFTW plans. `MEASURE` is recommended for the balance
+between FFTW plan initialization time and FFT performance.
     * **Restriction:**
 `PATIENT` is not supported by FFTW2.
+Must use `ESTIMATE` when enabling
+[[BITWISE_REPRODUCIBILITY | Installation: Simulation-Options#BITWISE_REPRODUCIBILITY]].
 
 
 ## Remarks
