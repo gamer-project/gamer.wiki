@@ -598,6 +598,8 @@ Only applicable when adopting [OPT__INIT](#OPT__INIT)=1.
     * **Description:**
 Initialize FFTW plans. `MEASURE` is recommended for the balance
 between FFTW plan initialization time and FFT performance.
+Note that simulation results can vary in each run on the level of
+machine precision for `OPT__FFTW_STARTUP != ESTIMATE`.
     * **Restriction:**
 `PATIENT` is not supported by FFTW2.
 Must use `ESTIMATE` when enabling
