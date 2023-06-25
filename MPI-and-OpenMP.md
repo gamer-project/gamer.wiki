@@ -56,7 +56,7 @@ Other related parameters: none
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="OMP_NTHREAD"></a>
-* #### `OMP_NTHREAD` &ensp; (&#8805;1; <1 &#8594; set to default ) &ensp; [max]
+* #### `OMP_NTHREAD` &ensp; (&#8805;1; <1 &#8594; set to default) &ensp; [max]
     * **Description:**
 Number of OpenMP threads associated with each MPI process. The default
 is set to the maximum number of threads available, which can be controlled
