@@ -123,7 +123,8 @@ Apply aggressive performance optimizations. This option is experimental.
 * #### `OPT__SORT_PATCH_BY_LBIDX` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
 Sort patches by their load-balance indices before dumping data and during restart
-to improve bitwise reproducibility.
+to improve bitwise reproducibility, especially when restarting with the same number
+of MPI processes.
     * **Restriction:**
 Not supported by [[SERIAL | Installation: Simulation-Options#SERIAL]].
 
