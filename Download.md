@@ -17,7 +17,7 @@ If you would like to switch to the stable version, type
 
 If you have downloaded the code previously and want to update
 to the latest development or stable version, move to the code directory and type
-one of the following commands
+one of the following commands.
 
 ```bash
 # for the development version
