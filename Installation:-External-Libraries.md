@@ -100,6 +100,16 @@ make
 make install
 ```
 
+### LIBYT
+GAMER uses [libyt](https://github.com/yt-project/libyt) for in situ Python analysis. 
+See [[In Situ Python Analysis | In-Situ-Python-Analysis]] for details.
+
+libyt has two modes, normal mode and interactive mode. 
+Please refer to [libyt -- How to Install](https://yt-project.github.io/libyt/HowToInstall.html#libyt).
+
+Set `LIBYT_PATH` to the folder that contains subfolders `include` and `lib`.
+
+
 <br>
 
 ## Links
