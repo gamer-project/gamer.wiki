@@ -34,6 +34,7 @@ classified into the following categories:
 * [Hydro](#hydro-options)
 * [Gravity](#gravity-options)
 * [Particles](#particle-options)
+* [In Situ Python Analysis](#in-situ-python-analysis-options)
 * [Miscellaneous](#miscellaneous-options)
 
 **Caution:
@@ -85,6 +86,15 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="FEEDBACK"></a> FEEDBACK | | Enable feedback from particles to grids (and vice versa) | see [[here\|Feedback]] for details |
 | <a name="PAR_NATT_USER"></a> PAR_NATT_USER | &#8805; 0 | Number of user-defined particle attributes | See [[here\|Adding-New-Simulations#particle-attributes]] for details |
 
+### In Situ Python Analysis Options
+-- see [[In Situ Python Analysis | In-Situ-Python-Analysis]] for the related runtime parameters and other settings
+
+| Option | Value | Description | Restriction |
+|:---:|:---:|---|---|
+| <a name="SUPPORT_LIBYT"></a> SUPPORT_LIBYT | | Enable libyt for in situ Python analysis | May need to set [[LIBYT_PATH\|Installation: External Libraries#libyt]] |
+| <a name="LIBYT_USE_PATCH_GROUP"></a> LIBYT_USE_PATCH_GROUP | | Use patch group as a unit grid, will be faster | Must enable SUPPORT_LIBYT |
+| <a name="LIBYT_INTERACTIVE"></a> LIBYT_INTERACTIVE | | Activate interactive Python prompt in in situ analysis | Must enable SUPPORT_LIBYT and compile libyt in interactive mode |
+
 ### Miscellaneous Options
 -- AMR, GPU, parallelization, optimizations, ...
 
@@ -107,7 +117,6 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="SUPPORT_HDF5"></a> SUPPORT_HDF5 | | Enable HDF5 output (see [[Outputs]]) | May need to set [[HDF5_PATH\|Installation: External Libraries]] |
 | <a name="SUPPORT_GSL"></a> SUPPORT_GSL | | Enable GNU scientific library | May need to set [[GSL_PATH\|Installation: External Libraries]] |
 | <a name="SUPPORT_FFTW"></a> SUPPORT_FFTW | FFTW2<br>FFTW3 | Enable FFTW | May need to set [[FFTW2/3_PATH\|Installation: External Libraries]] |
-| <a name="SUPPORT_LIBYT"></a> SUPPORT_LIBYT | | Enable inline analysis with [libyt](https://bitbucket.org/data-exp-lab/libyt) | Experimental |
 | <a name="RANDOM_NUMBER"></a> RANDOM_NUMBER | RNG_GNU_EXT<br>RNG_CPP11 | Random number generators. RNG_GNU_EXT: GNU extension `drand48_r`; RNG_CPP11: c++11 `<random>` | Use RNG_GNU_EXT for compilers supporting GNU extensions (**they may not be supported on macOS**); use RNG_CPP11 for compilers supporting c++11 (**one may need to add `-std=c++11` to `CXXFLAG`** &#8594; see [[Compiler and Flags\|Installation:-Compiler-and-Flags]]) |
 
 <br>
