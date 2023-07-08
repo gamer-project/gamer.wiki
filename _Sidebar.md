@@ -15,6 +15,7 @@
 * [[ Outputs | Outputs ]]
 * [[ Simulation Logs | Simulation-Logs ]]
 * [[ Data Analysis | Data-Analysis ]]
+* [[ In Situ Python Analysis | In-Situ-Python-Analysis ]]
 * [[ Test Problems | Test-Problems ]]
 * [[ Troubleshooting | Troubleshooting ]]
 
