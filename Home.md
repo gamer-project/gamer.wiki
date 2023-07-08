@@ -22,6 +22,7 @@ parallel scalability and supports a rich set of physics modules.
 * Bitwise reproducibility
 * [HDF5](https://support.hdfgroup.org/HDF5) output
 * Data analysis with [yt](http://yt-project.org)
+* In situ Python analysis with [libyt](https://github.com/yt-project/libyt)
 
 ### Upcoming Physics and Features
 * [Wave dark matter (&psi;DM)](http://www.nature.com/nphys/journal/v10/n7/covers/index.html)
