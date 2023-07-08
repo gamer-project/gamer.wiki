@@ -1,4 +1,4 @@
-This test problem Plummer demonstrates in situ Python analysis feature in GAMER.
+This test problem Plummer demonstrates the in situ Python analysis feature in GAMER.
 
 ***
 
@@ -6,11 +6,13 @@ This test problem Plummer demonstrates in situ Python analysis feature in GAMER.
   * [libyt and yt_libyt](https://yt-project.github.io/libyt/HowToInstall.html#how-to-install): the in situ analysis library and its yt frontend.
     * This example assumes it is using libyt interactive mode. Please compile libyt in interactive mode.
   * [yt](https://yt-project.org/): the core analysis tool.
-  * [[FFTW | Installation: External Libraries]]: needed in this test problem.
+  * [[FFTW | Installation: External Libraries#fftw]]: needed in this test problem.
   * [[HDF5 | Installation: External Libraries#hdf5]]: this is optional, since we are not going to output any data.
 
-2. Edit the `Makefile` to validate the following settings and commenting out some of them.
- Then set the path `FFTW_PATH`, `MPI_PATH`, and `LIBYT_PATH`.
+2. Edit the `Makefile` to validate the following settings and
+set the paths `FFTW_PATH`, `MPI_PATH`, and `LIBYT_PATH`.
+You can also use the Python script [[configure.py|Installation: Configure.py]] to tailor the `Makefile`
+(an example can be found at `example/test_problem/Hydro/Plummer/generate_make.sh`).
 ```Makefile
 SIMU_OPTION += -DGRAVITY
 
@@ -55,7 +57,8 @@ GSL_PATH     :=
 LIBYT_PATH   := ${YOUR_LIBYT_PATH}
 ```
 
-3. Compile the code, go to `src` folder:
+3. Compile the code in the `src` folder.
+
 ```bash
 > make clean
 > make -j 4
@@ -63,24 +66,25 @@ LIBYT_PATH   := ${YOUR_LIBYT_PATH}
    ...
 Compiling GAMER --> Successful!
 ```
- 4. Create a working directory and copy the GAMER executable and Plummer test problem files. Go to `bin` folder:
+
+4. Create a working directory in the `bin` foloder and copy the GAMER executable and Plummer test problem files.
 
 ```bash
-mkdir Plummer                                       # create folder for test problem
+mkdir Plummer                                       # create a folder for this test
 cd Plummer
-cp -r ../../example/test_problem/Hydro/Plummer/* .  # copy test problem settings to this folder
-cp ../../src/gamer .                                # copy GAMER executable to this folder
+cp -r ../../example/test_problem/Hydro/Plummer/* .  # copy test problem settings
+cp ../../src/gamer .                                # copy GAMER executable
 ```
 
-5. In `Input__Parameter` set `OPT__OUTPUT_TOTAL` to `0`, since we don't need to dump data to disk in this demo.
-  * If you want to make GAMER dump data snapshot, compile GAMER with `SIMU_OPTION += -DSUPPORT_HDF5` and set `HDF5_PATH` in `Makefile`. And ignore this step.
+5. In `Input__Parameter`, set `OPT__OUTPUT_TOTAL` to `0` since we don't need to dump data to disk in this demo.
+(If you want to make GAMER dump data snapshots, enable `SUPPORT_HDF5` and set `HDF5_PATH` in `Makefile`. Keep `OPT__OUTPUT_TOTAL` to `1`.)
 
 ```
 # data dump
 OPT__OUTPUT_TOTAL       0     # output the simulation snapshot: (0=off, 1=HDF5, 2=C-binary) [1]
 ```
 
-6. In `Input__TestProb` set `Plummer_Collision` to `1`. We are running two colliding Plummer clouds simulation.
+6. In `Input__TestProb`, set `Plummer_Collision` to `1` for colliding Plummer clouds.
 
 ```
 Plummer_Collision       1     # (0/1)--> single Plummer cloud/two colliding Plummer clouds
@@ -88,7 +92,9 @@ Plummer_AddColor        1     # assign different colors to different clouds (mus
                               # and set NCOMP_PASSIVE_USER to 2 in the Makefile) [0]
 ```
 
-7. Create `LIBYT_STOP` file. This demo assumes libyt is in interactive mode. It will only enter interactive Python prompt if errors occur while running Python codes or it detects file named `LIBYT_STOP`.
+7. Create a `LIBYT_STOP` file. This demo assumes libyt is in interactive mode.
+It will only enter interactive Python prompt if errors occur while running Python codes
+or it detects the file `LIBYT_STOP`.
 
 ```bash
 touch LIBYT_STOP
@@ -127,12 +133,12 @@ def yt_inline_inputArg( fields ):
     pass
 ```
 
-Projection of field Cloud0 along z-axis:
+Projection of field `Cloud01 along z-axis:
 
 [[images/InSitu_Projection_z_Cloud0.png | alt=insitu_projection]]
 
 
-Particle plot using position x and y as axis with its mass mapped to a colorbar:
+Particle plot using particle position x and y as axes with particle mass mapped to a colorbar:
 
 [[images/InSitu_Particle_z_particle_mass.png | alt=insitu_particle]]
 
@@ -145,7 +151,8 @@ Particle plot using position x and y as axis with its mass mapped to a colorbar:
   * yt_inline                                  success         V
   * yt_inline_inputArg                         success         V
 =====================================================================
->>> 
+>>>
 ```
 
-11. You can explore [interactive prompt](https://yt-project.github.io/libyt/InSituPythonAnalysis/InteractivePythonPrompt.html) or simply press Crtl + C to shut down the process.
+11. You can explore [interactive prompt](https://yt-project.github.io/libyt/InSituPythonAnalysis/InteractivePythonPrompt.html)
+or simply press `Crtl + C` to shut down the process.

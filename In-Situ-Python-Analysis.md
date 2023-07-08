@@ -1,6 +1,6 @@
 ### What is in situ analysis?
 
-In situ analysis is to analyze ongoing simulation data without outputting data to disk before conducting analysis. 
+In situ analysis is to analyze ongoing simulation data without outputting data to disk before conducting analysis.
 It enables us to explore these ongoing simulation data through accessing memory directly using Python.
 
 ### Dependencies
@@ -10,26 +10,26 @@ It enables us to explore these ongoing simulation data through accessing memory 
 
 ### Compilation Options
 
-libyt has compilation options in `Makefile`:
-- **SUPPORT_LIBYT**: Use libyt for in situ analysis
-- **LIBYT_USE_PATCH_GROUP**: Use patch group as a unit grid. It will be a lot faster when doing analysis, but consumes more memory. Must enable SUPPORT_LIBYT.
-- **LIBYT_INTERACTIVE**: Activate interactive Python prompt in in situ analysis. Must enable SUPPORT_LIBYT and compile libyt in interactive mode.
+libyt has the following compilation options in `Makefile`:
+- [[SUPPORT_LIBYT | Installation: Simulation-Options#SUPPORT_LIBYT]] (or `--libyt` using `configure.py`)
+- [[LIBYT_USE_PATCH_GROUP | Installation: Simulation-Options#LIBYT_USE_PATCH_GROUP]] (or `--libyt_patchgroup` using `configure.py`)
+- [[LIBYT_INTERACTIVE | Installation: Simulation-Options#LIBYT_INTERACTIVE]] (or `--libyt_interactive` using `configure.py`)
 
-Must set `LIBYT_PATH` in `Makefile`, the path should contain folder `include` and `lib`.
+Must set `LIBYT_PATH` in `Makefile` or the machine configuration file to the path containing the folders `include` and `lib` of libyt.
 
 ### Runtime Parameters
 
 libyt has input parameters:
-- **YT_SCRIPT**: The Python script name to be loaded. Do not include file extension `.py`.
-- **YT_VERBOSE**: Log level of libyt.
-- **YT_FIG_BASENAME**: Figure base name of the output from yt.
+- `YT_SCRIPT`: The Python script name to be loaded. Do not include the file extension `.py`.
+- `YT_VERBOSE`: Log level of libyt (0=off, 1=info, 2=warning, 3=debug).
+- `YT_FIG_BASENAME`: Figure basename of the outputs from yt.
 
-For example, `Input__Parameter` with these lines will read Python script `inline_script.py`, set log level to information only, and set the figure basename to MHD.
+For example, `Input__Parameter` with the following lines will read the Python script `inline_script.py`,
+set log level to information only, and set the figure basename to MHD.
 ```
-# YT inline analysis  
-YT_SCRIPT                     inline_script # inline python script name, exclude ".py" extension  
-YT_VERBOSE                    1             # log level (0=off, 1=info, 2=warning, 3=debug)
-YT_FIG_BASENAME               MHD           # figure basename, this is optional.
+YT_SCRIPT         inline_script
+YT_VERBOSE        1
+YT_FIG_BASENAME   MHD
 ```
 
 ### Quick Demos
@@ -38,14 +38,14 @@ YT_FIG_BASENAME               MHD           # figure basename, this is optional.
 
 ### FAQs
 
-If you happen to have error messages related to MPI remote memory access operation, something look like: 
+If you encounter OpenMPI error messages related to MPI remote memory access operation as follows:
 ```
 ompi_osc_ucx_win_attach: Assertion ......
 ```
-Please add `OMPI_MCA_osc=sm,pt2pt` before `mpirun`, for example:
+try adding `OMPI_MCA_osc=sm,pt2pt` before `mpirun`:
 ```bash
-OMPI_MCA_osc=sm,pt2pt mpirun -np 4
+OMPI_MCA_osc=sm,pt2pt mpirun ...
 ```
 
-This is something libyt will fixed in the future.
+This is something libyt will fix in the near future.
 
