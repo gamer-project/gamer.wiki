@@ -11,9 +11,9 @@ It enables us to explore these ongoing simulation data through accessing memory 
 ### Compilation Options
 
 libyt has the following compilation options in `Makefile`:
-- [[SUPPORT_LIBYT | Installation: Simulation-Options#SUPPORT_LIBYT]] (or `--libyt` using `configure.py`)
-- [[LIBYT_USE_PATCH_GROUP | Installation: Simulation-Options#LIBYT_USE_PATCH_GROUP]] (or `--libyt_patchgroup` using `configure.py`)
-- [[LIBYT_INTERACTIVE | Installation: Simulation-Options#LIBYT_INTERACTIVE]] (or `--libyt_interactive` using `configure.py`)
+- [[SUPPORT_LIBYT | Installation: Simulation-Options#SUPPORT_LIBYT]] (or `--libyt` when using `configure.py`)
+- [[LIBYT_USE_PATCH_GROUP | Installation: Simulation-Options#LIBYT_USE_PATCH_GROUP]] (or `--libyt_patchgroup` when using `configure.py`)
+- [[LIBYT_INTERACTIVE | Installation: Simulation-Options#LIBYT_INTERACTIVE]] (or `--libyt_interactive` when using `configure.py`)
 
 Must set `LIBYT_PATH` in `Makefile` or the machine configuration file to the path containing the folders `include` and `lib` of libyt.
 
