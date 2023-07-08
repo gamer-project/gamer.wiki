@@ -7,7 +7,7 @@ This test problem Plummer demonstrates the in situ Python analysis feature in GA
     * This example assumes it is using libyt interactive mode. Please compile libyt in interactive mode.
   * [yt](https://yt-project.org/): the core analysis tool.
   * [[FFTW | Installation: External Libraries#fftw]]: needed in this test problem.
-  * [[HDF5 | Installation: External Libraries#hdf5]]: this is optional, since we are not going to output any data.
+  * [[HDF5 | Installation: External Libraries#hdf5]]: this is optional since we are not going to output any data.
 
 2. Edit the `Makefile` to validate the following settings and
 set the paths `FFTW_PATH`, `MPI_PATH`, and `LIBYT_PATH`.
@@ -67,7 +67,7 @@ LIBYT_PATH   := ${YOUR_LIBYT_PATH}
 Compiling GAMER --> Successful!
 ```
 
-4. Create a working directory in the `bin` foloder and copy the GAMER executable and Plummer test problem files.
+4. Create a working directory in the `bin` folder and copy the GAMER executable and Plummer test problem files.
 
 ```bash
 mkdir Plummer                                       # create a folder for this test
@@ -84,7 +84,7 @@ cp ../../src/gamer .                                # copy GAMER executable
 OPT__OUTPUT_TOTAL       0     # output the simulation snapshot: (0=off, 1=HDF5, 2=C-binary) [1]
 ```
 
-6. In `Input__TestProb`, set `Plummer_Collision` to `1` for colliding Plummer clouds.
+6. In `Input__TestProb`, set `Plummer_Collision` to `1` for simulating colliding Plummer clouds.
 
 ```
 Plummer_Collision       1     # (0/1)--> single Plummer cloud/two colliding Plummer clouds
@@ -133,7 +133,7 @@ def yt_inline_inputArg( fields ):
     pass
 ```
 
-Projection of field `Cloud01 along z-axis:
+Projection of field `Cloud01` along the z-axis:
 
 [[images/InSitu_Projection_z_Cloud0.png | alt=insitu_projection]]
 
