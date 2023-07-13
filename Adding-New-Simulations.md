@@ -432,16 +432,35 @@ Add user-specified (i.e., inflow) boundary conditions.
 
 ### Fields Resetting
 * **Description:**
-Reset fluid fields in specified regions after every sub-step.
-This can be used to implement sinks and sources of fluid fields.
+  Reset fluid and magnetic fields in specified regions after every sub-step.
+This can be used to implement sinks and sources of fluid and magnetic fields.
+ 
+  To reset the magnetic field, one can specify either the magnetic field directly
+(via `MHD_ResetByUser_BField_Ptr`) or the vector potential
+(via both `MHD_ResetByUser_BField_Ptr` and `MHD_ResetByNewProblem_VecPot`).
+Using the vector potential is recommended since it reduces the divergence-free errors
+(see the related restriction below).
+Note that one still needs to define `MHD_ResetByUser_BField_Ptr` when using the vector potential
+(see the example below).
+* **Restriction:**
+  * [[INIT_SUBSAMPLING_NCELL | Initial-Conditions#INIT_SUBSAMPLING_NCELL]] has no effect on resetting the initial magnetic field.
+  * To ensure that the reset magnetic field satisfies the divergence-free condition to the machine precision,
+one must (i) use the vector potential and (ii) ensure that the reset fields do not touch any coarse-fine
+AMR interfaces. Supporting resetting a divergence-free magnetic field across coarse-fine AMR interfaces
+will be implemented in the future.
 * **Prototype:**
-`bool Flu_ResetByNewProblem( real [], const double, const double, const double, const double, const int, double [] );`
+`int Flu_ResetByNewProblem( real[], const double, const double, const double, const double, const double,
+                            const double, const int, double[] );`,
+`double MHD_ResetByNewProblem_BField( const double, const double, const double, const double,
+                                      const double, const int, const char, double[] );`,
+`double MHD_ResetByNewProblem_VecPot( const double, const double, const double, const double,
+                                      const double, const int, const char, double[] );`
 * **Function Pointer:**
-`Flu_ResetByUser_Func_Ptr`
+`Flu_ResetByUser_Func_Ptr`, `MHD_ResetByUser_BField_Ptr`, `MHD_ResetByUser_VecPot_Ptr`
 * **Runtime Option:**
-[[OPT__RESET_FLUID | Hydro#OPT__RESET_FLUID]]
+[[OPT__RESET_FLUID | Hydro#OPT__RESET_FLUID]], [[OPT__RESET_FLUID_INIT | Hydro#OPT__RESET_FLUID_INIT]]
 * **Example:**
-`src/Fluid/Flu_ResetByUser.cpp`
+`src/Fluid/Flu_ResetByUser.cpp`, `src/Model_Hydro/MHD_ResetByUser.cpp`
 
 ### Diagnostics
 * **Description:**
