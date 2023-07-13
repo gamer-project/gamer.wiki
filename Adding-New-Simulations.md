@@ -460,7 +460,7 @@ will be implemented in the future.
 * **Runtime Option:**
 [[OPT__RESET_FLUID | Hydro#OPT__RESET_FLUID]], [[OPT__RESET_FLUID_INIT | Hydro#OPT__RESET_FLUID_INIT]]
 * **Example:**
-`src/Fluid/Flu_ResetByUser.cpp`, `src/Model_Hydro/MHD_ResetByUser.cpp`
+`src/Fluid/Flu_ResetByUser.cpp`, `src/Model_Hydro/MHD_ResetByUser.cpp`, `src/TestProblem/Hydro/BlastWave/MHD_ResetByUser_BlastWave.cpp`
 
 ### Diagnostics
 * **Description:**
