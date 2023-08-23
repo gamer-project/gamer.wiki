@@ -56,7 +56,7 @@ disabled). See the "Restriction" of each option carefully.**
 
 | Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
-| <a name="FLU_SCHEME"></a> FLU_SCHEME | RTVD<br>MHM<br>MHM_RP<br>CTU | Hydro schemes. RTVD: relaxing TVD; MHM: MUSCL-Hancock; MHM_RP: VL scheme; CTU: corner transport upwind | MHD only supports MHM_RP and CTU |
+| <a name="FLU_SCHEME"></a> FLU_SCHEME | RTVD<br>MHM<br>MHM_RP<br>CTU | Hydro schemes. RTVD: relaxing TVD; MHM: MUSCL-Hancock; MHM_RP: VL scheme; CTU: corner transport upwind | MHD only supports MHM, MHM_RP, and CTU |
 | <a name="LR_SCHEME"></a> LR_SCHEME | PLM<br>PPM | Spatial reconstruction. PLM: piecewise linear; PPM: piecewise parabolic | Useless for FLU_SCHEME=RTVD |
 | <a name="RSOLVER"></a> RSOLVER | EXACT<br>ROE<br>HLLE<br>HLLC<br>HLLD | Riemann solvers | Useless for FLU_SCHEME=RTVD; EXACT is experimental; pure hydrodynamics supports EXACT/ROE/HLLE/HLLC while MHD supports ROE/HLLE/HLLD |
 | <a name="DUAL_ENERGY"></a> DUAL_ENERGY | DE_ENPY | Enable dual energy formalism | Not supported for FLU_SCHEME=RTVD |
