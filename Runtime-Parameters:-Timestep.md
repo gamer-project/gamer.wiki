@@ -168,7 +168,7 @@ or the interpolation coefficients become smaller than
 For [OPT__DT_LEVEL](#OPT__DT_LEVEL)=3 only.
 
 <a name="AUTO_REDUCE_DT_FACTOR"></a>
-* #### `AUTO_REDUCE_DT_FACTOR` &ensp; (>0.0) &ensp; [0.8]
+* #### `AUTO_REDUCE_DT_FACTOR` &ensp; (>0.0) &ensp; [1.0]
     * **Description:**
 See [AUTO_REDUCE_DT](#AUTO_REDUCE_DT).
     * **Restriction:**
