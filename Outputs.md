@@ -75,7 +75,7 @@ or a problem-specific function (for the latter, see
     * **Restriction:**
 
 <a name="OPT__OUTPUT_PAR_MODE"></a>
-* #### `OPT__OUTPUT_PAR_MODE` &ensp; (0=off, 1=output text files, 2=output binary file) &ensp; [0]
+* #### `OPT__OUTPUT_PAR_MODE` &ensp; (0=off, 1=text files, 2=C-binary files) &ensp; [0]
     * **Description:**
 Output particle data in either the text or binary format.
 This option is mainly for debugging purposes since the simulation snapshots
