@@ -15,7 +15,7 @@ Parameters described on this page:
 [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL), &nbsp;
 [OPT__OUTPUT_PART](#OPT__OUTPUT_PART), &nbsp;
 [OPT__OUTPUT_USER](#OPT__OUTPUT_USER), &nbsp;
-[OPT__OUTPUT_PAR_TEXT](#OPT__OUTPUT_PAR_TEXT), &nbsp;
+[OPT__OUTPUT_PAR_MODE](#OPT__OUTPUT_PAR_MODE), &nbsp;
 [OPT__OUTPUT_BASEPS](#OPT__OUTPUT_BASEPS), &nbsp;
 [OPT__OUTPUT_BASE](#OPT__OUTPUT_BASE), &nbsp;
 [OPT__OUTPUT_POT](#OPT__OUTPUT_POT), &nbsp;
@@ -74,10 +74,10 @@ or a problem-specific function (for the latter, see
 [[Add Problem Specific Functionalities | Adding-New-Simulations#vi-add-problem-specific-functionalities]]).
     * **Restriction:**
 
-<a name="OPT__OUTPUT_PAR_TEXT"></a>
-* #### `OPT__OUTPUT_PAR_TEXT` &ensp; (0=off, 1=on) &ensp; [0]
+<a name="OPT__OUTPUT_PAR_MODE"></a>
+* #### `OPT__OUTPUT_PAR_MODE` &ensp; (0=off, 1=output text files, 2=output binary file) &ensp; [0]
     * **Description:**
-Output particle data in the text format.
+Output particle data in either the text or binary format.
 This option is mainly for debugging purposes since the simulation snapshots
 (with the option [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL)) already store
 particle data.
@@ -130,7 +130,7 @@ Must enable at least one of the output options
 [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL),
 [OPT__OUTPUT_PART](#OPT__OUTPUT_PART),
 [OPT__OUTPUT_USER](#OPT__OUTPUT_USER),
-[OPT__OUTPUT_PAR_TEXT](#OPT__OUTPUT_PAR_TEXT), and
+[OPT__OUTPUT_PAR_MODE](#OPT__OUTPUT_PAR_MODE), and
 [OPT__OUTPUT_BASEPS](#OPT__OUTPUT_BASEPS).
 
 <a name="OPT__OUTPUT_RESTART"></a>
@@ -163,7 +163,7 @@ Must enable at least one of the output options
 [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL),
 [OPT__OUTPUT_PART](#OPT__OUTPUT_PART),
 [OPT__OUTPUT_USER](#OPT__OUTPUT_USER),
-[OPT__OUTPUT_PAR_TEXT](#OPT__OUTPUT_PAR_TEXT), and
+[OPT__OUTPUT_PAR_MODE](#OPT__OUTPUT_PAR_MODE), and
 [OPT__OUTPUT_BASEPS](#OPT__OUTPUT_BASEPS).
 
 <a name="OUTPUT_WALLTIME_UNIT"></a>
