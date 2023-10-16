@@ -90,7 +90,7 @@ Output the mass density power spectrum on the root level.
     * **Restriction:**
 
 <a name="OPT__OUTPUT_BASE"></a>
-* #### `OPT__OUTPUT_BASE` &ensp; () &ensp; []
+* #### `OPT__OUTPUT_BASE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
 Only output the base-level (i.e., root level) data for
 [OPT__OUTPUT_PART](#OPT__OUTPUT_PART).
