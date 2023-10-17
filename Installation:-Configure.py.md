@@ -56,8 +56,9 @@ parser.add_argument( "--new_argument", type=int, metavar="INTEGER", gamer_name="
                    )
 ```
 1. Add a Python argument reader for the new simulation option under `load_arguments()`.
-2. If the argument default depends on other arguments, set `default=None`
-and assign the default value under `set_conditional_defaults()`.
+2. If the argument default depends on other arguments
+(e.g., the default of `bitwise_reproducibility` is `True` when enabling `--debug` but otherwise is `False`),
+set `default=None` and assign the default value under `set_conditional_defaults()`.
 ```python
 def set_conditional_defaults( args ):
     ...
