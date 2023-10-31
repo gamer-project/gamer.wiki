@@ -146,13 +146,16 @@ Only applicable when adopting the compilation option
 [[EOS | Installation: Simulation-Options#EOS]]=`EOS_ISOTHERMAL`.
 
 <a name="OPT__LR_LIMITER"></a>
-* #### `OPT__LR_LIMITER` &ensp; (-1&#8594; set to default, 0=none, 1=van Leer, 2=generalized minmod, 3=van Albada, 4=van Leer+generalized minmod, 6=central) &ensp; [-1]
+* #### `OPT__LR_LIMITER` &ensp; (-1&#8594; set to default, 0=none, 1=van Leer, 2=generalized minmod, 3=van Albada, 4=van Leer+generalized minmod, 6=central, 7=Athena) &ensp; [-1]
     * **Description:**
 Slope limiter for data reconstruction. The coefficient of the
 generalized minmod limiter can be set by [MINMOD_COEFF](#MINMOD_COEFF).
+`7=Athena` mimics the extrema-preserving limiter implemented in Athena++.
     * **Restriction:**
 Only applicable when adopting the compilation option
 [[FLU_SCHEME | Installation: Simulation-Options#FLU_SCHEME]]=`MHM/MHM_RP/CTU`.
+`7=Athena` must work with
+[[LR_SCHEME | Installation: Simulation-Options#LR_SCHEME]]=`PPM`.
 
 <a name="MINMOD_COEFF"></a>
 * #### `MINMOD_COEFF` &ensp; (1.0 &#8804; input &#8804; 2.0) &ensp; [1.5]
