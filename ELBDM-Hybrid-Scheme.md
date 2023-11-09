@@ -2,21 +2,12 @@ The hybrid scheme in GAMER is designed to simulate the behavior of Extremely Lig
 
 # Algorithmic Foundation
 
-To accurately capture the dual behavior of ELBDM, the hybrid scheme in GAMER employs a two-pronged computational approach:
+The wave-based solver in GAMER uses a finite-difference or spectral method to discretise the Schrödinger equation.  The drawback of solving the wave formulation is the need to resolve the de Broglie wavelength of the matter wave even in regions where the density is low and smooth. The reason is that the velocity is related to the gradient of the phase of the wave function, i.e. a given velocity translates into a phase that varies on the scale of the de Broglie wavelength $\lambda_{dB} = \frac{2\pi}{m v}$.  If the latter is not resolved, the velocity field is not represented correctly. This is in contrast to conventional CDM simulations with AMR that only require higher spatial resolution in regions with higher density. In an FDM simulation with $m = 10^{-22}$ eV and a velocity of $v = 100$ km/s, the de Broglie wavelength $\lambda_{dB} \sim 1.2$ kpc is much smaller than the box size required for a large cosmological simulation. Because of their high computational demands, existing wave simulations are therefore usually limited to small box sizes \footnote{Recently, a number of simulations. 
 
-## Wavefunction Dynamics
+In contrast to wave simulations, simulations of the fluid formulation do not need to resolve the de Broglie wavelength to correctly capture large-scale dynamics. In fact, they even allow the adoption of a Lagrangian picture via smoothed-particle hydrodynamics methods incorporating the quantum pressure. The possible simulation volumes are much closer to those attainable in traditional $N$-body and smoothed-particle hydrodynamics approaches for CDM. Their biggest drawback, however, is that they fail to correctly resolve regions of interference because the quantum pressure is ill-defined in regions of vanishing density. Therefore, fluid simulations of the SPS are generally not trustworthy.
 
-For small-scale simulations where quantum mechanical effects like interference are prominent, the hybrid scheme uses a wave-based solver to solve the Schrödinger-Poisson equation set. This approach is essential for modeling phenomena like wave interference and the formation of solitonic cores in dark matter halos.
+The ELBDM hybrid scheme solves the fluid formulation of the SPS on a coarse grid on large-scales and the wave formulation on a refined grid on small scales thereby combining the advantages of both approaches: The coarse grid on large scales need not resolve the de Broglie wavelength while the wave formulation on small scales correctly describes interference effects. The goal of a such a hybrid approach is to enable zoom-in simulations on dwarf galaxies with the correct FDM dynamics on all scales. 
 
-## Madelung Fluid Dynamics
-
-On larger scales where quantum effects are smaller or negligible, the scheme switches to a fluid solver that treats dark matter as a collisionless fluid, governed by the Euler equations with an additional quantum pressure term.
-
-## Adaptive Mesh Refinement (AMR)
-
-Central to the efficiency of the hybrid scheme is the use of AMR, which adapts the resolution of the simulation grid based on physical criteria. In areas where fine details like wave interference patterns are detected, the grid is refined, and the spectral solver is employed. Conversely, in regions without such features, the grid is coarsened, and the fluid solver is utilized.
-
-A seamless transition between the wave and fluid solvers is crucial for maintaining the physical accuracy of the simulation. The hybrid scheme carefully manages this transition to avoid artificial reflections or loss of information at the interface between regions handled by different solvers. It also ensures that the the wave-based solver is always used in regions with destructive interference where the Madelung fluid equations fail. 
 
 # Computational Advantages
 
