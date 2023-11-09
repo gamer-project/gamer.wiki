@@ -54,14 +54,10 @@ For zoom-in simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regi
 
 # The algorithm
 The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the SPS.
-Remember the Madelung transform
-\begin{equation}
-    \psi(x, t) \equiv \sqrt{\frac{\rho(x, t)}{m}} e^{i S(x, t)}.
-\end{equation}
-The wave function is split up into its norm and its phase. We then take the gradient of the phase to derive the velocity:
-\begin{equation}
-    v = \frac{\hbar}{m a}\nabla S.
-\end{equation}
+The Madelung transform
+$$\psi(x, t) \equiv \sqrt{\frac{\rho(x, t)}{m}} e^{i S(x, t)}.$$
+splits the wave function up into its norm and its phase. We then take the gradient of the phase to derive the velocity:
+$$v = \frac{\hbar}{m a}\nabla S.$$
 
 It is clear that the wave function can be locally reconstructed from the density and phase fields $\rho(x, t)$ and $S(x, t)$. Reconstructing it from the velocity would either require solving a Poisson equation $\Delta v = S$ or integrating the velocity field via a suitably chosen line integral. The ELBDM Hybrid Scheme instead treats the density and phase fields as fundamental and evolves them using the Hamilton-Jacobi-Madelung equations
 $$\partial_t  \rho + 3 H \rho + \frac{1}{a} \nabla \cdot \left(\rho \frac{\hbar}{ma} \nabla S\right)  = 0$$
@@ -74,7 +70,7 @@ We must therefore determine the correct phase by requiring continuity at the mat
 
 ## Implementation
 We evolve the continuity equation using a first-order upwind scheme (`HYBRID_UPWIND`), the second-order Fromm scheme without limiter (`HYBRID_FROMM`) or a MUSCL scheme with linear subgrid model together with the van Albada limiter (`HYBRID_MUSCL`). As for the HJ scheme, we use a finite difference scheme. The convection term is discretised via the Sethian-Osher flux:
-$$\hat{H}^{OS}(v_{1, i-\frac{1}{2}}, v_{1, i+\frac{1}{2}}, \ldots, v_{n, i-\frac{1}{2}}, v_{n, i+\frac{1}{2}}) = F(\bar{v}_{1,i}^2, \ldots, \bar{v}_{n,i}^2)$$
+$$\hat{H}^{OS}(v_{1, i-\frac{1}{2}}, v_{1, i+\frac{1}{2}}, ..., v_{n, i-\frac{1}{2}}, v_{n, i+\frac{1}{2}}) = F(\bar{v}_{1,i}^2, ..., \bar{v}_{n,i}^2)$$
 where $\bar{v_i}^2$ are implemented as
 $$\bar{v_i}^2 = \begin{cases} (\min(v_{i-\frac{1}{2}}, 0))^2 + (\max(v_{i+\frac{1}{2}}, 0)^2), \qquad \text{if   f non-increasing in } \bar{v_i}^2\\
 (\min(v_{i+\frac{1}{2}}, 0))^2 + (\max(v_{i-\frac{1}{2}}, 0)^2), \qquad \text{if   f non-decreasing in } \bar{v_i}^2.
@@ -84,5 +80,5 @@ $$\frac{\Delta \sqrt{\rho}}{\sqrt{\rho}} = \left(\frac{1}{2} \Delta \log(\rho) +
 with second-order central finite differences for both the gradient operator and the Laplacian.
 The resulting semi-discrete scheme is discretised with a third-order RK method described. A second-order discretisation also works well, but requires a more stringent CFL condition.
 The combined scheme requires the CFL conditions
-$$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x \frac{m}{2 \hbar \sum_{i=1}^3 |\partial_i S|}\right]$$
+$$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x \frac{m}{2 \hbar \sum_{i=1}^3{|\partial_i S|}}\right]$$
 where the constants $C_D$ (`DT_HYBRID_CFL`) and $C_K$ (`DT_HYBRID_VELOCITY`) were determined empirically.
