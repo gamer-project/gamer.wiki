@@ -51,6 +51,29 @@ For zoom-in simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regi
 
 ## Configuring the `Input_Flag_Interference` file
 
+The `Input_Flag_Interference` file is used in GAMER to control when to refine regions with interference within the ELBDM hybrid scheme. This file allows users to specify parameters that determine when and where to apply interference conditions throughout different levels of the simulation.
+
+The Input_Flag_Interference file consists of rows of parameters, each corresponding to a specific level in the simulation. The columns represent different conditions that must be met for interference to be flagged. The parameters are as follows:
+
+    Level: The refinement level in the adaptive mesh at which the parameters will apply.
+    QP: The quantum potential threshold for flagging interference.
+    Density: The matter density condition. In the given file, this is set to 0, implying that density is not used as a criterion.
+    PhaseLap: The minimum phase laplacian to consider for interference effects.
+    OnlyAtExtrema: A flag to indicate whether to consider interference only at extrema of the wave function (0 = No, 1 = Yes).
+
+Example Configuration
+
+
+***
+Level    QP    Density  PhaseLap  OnlyAtExtrema
+***
+    0     0.03     0       1.0          0
+    1     0.03     0       1.0          0
+    2     0.03     0       1.0          0
+    ...
+   10     0.03     0       1.0          0
+
+In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03, and the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also observed to be unstable in cosmological simulations. 
 
 # The algorithm
 The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the SPS.
