@@ -9,7 +9,7 @@ Switch to `psidm` branch, copy test problem `examples/test_problem/LSS_Hybrid` t
 ![Data_000069_Lv_10_Slice_z_density_x10](https://github.com/gamer-project/gamer/assets/6187378/a891a4b8-3814-4131-a42c-14ba297392af)
 ![Data_000069_PS](https://github.com/gamer-project/gamer/assets/6187378/260649c1-69e7-4a44-8dc9-06ccf6fe798d)
 
-The wave scheme (`GRAMFE_MATMUL`) is used for the grey and black grids. 
+The wave scheme (`GRAMFE_MATMUL`) is used for the dark grey and black grids. 
 The relative mass conservation error at $z=0$ with spectral interpolation on is $6.72e-04$. 
 
 
