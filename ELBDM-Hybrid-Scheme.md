@@ -105,3 +105,9 @@ The resulting semi-discrete scheme is discretised with a third-order RK method d
 The combined scheme requires the CFL conditions
 $$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x \frac{m}{2 \hbar \sum_{i=1}^3{|\partial_i S|}}\right]$$
 where the constants $C_D$ (`DT_HYBRID_CFL`) and $C_K$ (`DT_HYBRID_VELOCITY`) were determined empirically.
+
+## Stability
+While the fluid scheme has been observed to be stable in fluid-only runs, hybrid runs pose additional challenges. When vortices form on wave levels, the phase field develops discontinuities and the quantum pressure becomes ill-defined. To handle this case, the fluid scheme implements to additional check 
+- switch to a first-order scheme in time and space in fully refined patches
+- switch to a second-order centered-in-space finite difference scheme wherever the fluid equation produces unphysical data
+This modification to the fluid scheme is work in progress and must be modified if it proves to be unstable in production runs. 
