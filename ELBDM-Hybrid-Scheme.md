@@ -78,7 +78,7 @@ The ELBDM hybrid scheme is shipped with a series of dedicated test problems high
 
 ## VortexPairLinear_Hybrid
 
-This test case simulates a pair of vortices moving linearly in a two-dimensional space. It evolves the wave function of the vortices over a fixed period under periodic boundary conditions. The initial setup involves a background wave function with an added periodic component along the x and y axes. If needed, a wave in the z-direction can be added as an option. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices. This test demonstrates refinement using `Input_Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices. 
+This test case simulates a pair of vortices moving linearly in a two-dimensional space. It evolves the wave function of the vortices over a fixed period under periodic boundary conditions. The initial setup involves a background wave function with an added periodic component along the x and y axes. If needed, a wave in the z-direction can be added as an option. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices. This test demonstrates refinement using `Input_Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices. By enabling a wave in the z-direction, this test can also be used to verify the properties of the hybrid scheme in a true 3D simulation. 
 
 Compilation flags:
 
@@ -91,26 +91,32 @@ Characteristics:
     Vortices move linearly with a specific wave function described by given parameters (A, kx, ky, Omega, Phase0).
     If mass conservation is important, it can be ensured by enabling CONSERVE_MASS due to the periodic boundaries.
 
-Plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`. 
-The result should look as follows: 
+Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`. The L1 errors are as follows: error of density = $3.89e-02$ and error of phase $1.71e-03$.The result should look as follows: 
     
 ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b52a00b3-944d-498b-b288-510aa1996cc6)
 
 ## VortexPairRotating_Hybrid
-Compilation
 
-Use the same compilation flags as for the VortexPairLinear_Hybrid.
-Configuration
+This test problem is aimed at simulating a rotating pair of vortices in two dimensions. The boundary conditions for this simulation are based on the analytical solution, and it involves a wave function that is a function of the radial distance and azimuthal angle. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices.  Like the linear vortex pair test, this test demonstrates refinement using `Input_Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices. 
 
-In the Input__Parameter file:
+Compilation flags:
 
-    Specify Eta, Omega, and A_INIT values to set up the rotating vortex pair.
-    Determine the radial and azimuthal resolutions to capture the vortex dynamics accurately.
+    Enable: MODEL=ELBDM, ELBDM_SCHEME=HYBRID
+    Disable: GRAVITY, PARTICLE
 
-Boundary Conditions
+Characteristics:
 
-Use analytical solutions as boundary conditions to capture the rotating pair dynamics.
-Perturbation
+    2D simulation of a rotating vortex pair.
+    The wave function is described in polar coordinates and evolves over time.
+    This simulation references the work of Tzihong Chiueh and others, which discusses vortex turbulence in the context of linear Schrödinger wave mechanics.
+
+Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 9 -e 9 -i ./`. The L1 errors are as follows: error of density = $9.57e-02$ and error of phase $8.42e-02$.  The result should look as follows: 
+
+![Data_000009_z_axis](https://github.com/gamer-project/gamer/assets/6187378/2b54547b-215c-4b0c-ac1b-6884d801f7ca)
+
+
+
+# Perturbation
 Compilation
 
 Enable the following flags:
