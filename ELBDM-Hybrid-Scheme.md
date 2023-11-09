@@ -141,11 +141,13 @@ Simulation parameters include:
 
 Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`.
 The result should look as follows: 
-![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/aba4b31e-9df3-4fff-af05-9f64b4082955)
+![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/53d87857-fdce-46ec-b86d-32f36cff5945)
+
 Note that the initial resolution is lower and adaptive mesh refinement is used in this test problem. 
 
-A reference solution obtained with a $1024^2$ cells simulation using the base-level spectral solver produces the following plots: 
-![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/44cf7351-a290-45e0-b0ba-5e7196e7cc8e)
+A reference solution obtained with a $1024^2$ cells simulation using the base-level spectral solver produces the following plot: 
+![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b3bac9c5-b9e9-4952-95fe-c49c9af1fe97)
+
 
 ## LSS_Hybrid
 This simulation is aimed at modeling cosmological large-scale structures using the hybrid scheme. The test problem is comprehensive, including scripts for setting up initial conditions (IC), converting wave IC to hybrid IC, and providing information on resolution and computational details relevant to the cosmological context.
