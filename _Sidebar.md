@@ -27,5 +27,6 @@
 **Developer Guide**
    * [[ Adding Parameters | Adding-Parameters ]]
    * [[ AMR Structure | AMR-Structure ]]
+   * [[ ELBDM Hybrid Scheme | ELBDM Hybrid Scheme ]]
    * [[ Style Guide | Style-Guide ]]
    * [[ How to Contribute | How-to-Contribute ]]
