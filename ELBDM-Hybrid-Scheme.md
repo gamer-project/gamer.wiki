@@ -45,7 +45,7 @@ For zoom-in simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regi
 
 - `ELBDM_FIRST_WAVE_LEVEL` determines on which level the hybrid scheme switches to the wave solver. This level requires careful consideration as it directly impacts the accuracy and performance of your simulation. It must be set based on trial and error. If it is set too low, the hybrid scheme becomes inefficient because a large part of simulation domain will use the wave solver. If it is set too high, simulation regions with destructive interference tend to be overrefined. See the `LSS_Hybrid` test problem for a rough estimate of how to set this parameter.
 - `OPT__FLAG_INTERFERENCE` must be set in conjunction with the `Input__Flag_Interference` file. It refines fluid levels based on the quantum pressure and should generally be used in all hybrid simulations to ensure that regions where the fluid scheme fails are refined.
-- The `DT__HYBRID_*` parameters control the time-step size based on different aspects of the hybrid solver. Set these to negative for automatic determination, which is recommended unless you have specific requirements. The constants were determined empirically. `DT_HYBRID_VELOCITY` with a value of up to `3.5 has never shown any instability in tests, but is set to `1.0` by default.
+- The `DT__HYBRID_*` parameters control the time-step size based on different aspects of the hybrid solver. Set these to negative for automatic determination, which is recommended unless you have specific requirements. The constants were determined empirically. `DT_HYBRID_VELOCITY` with a value of up to `3.5` has never shown any instability in tests, but is set to `1.0` by default.
 - `OPT__LB_EXCHANGE_FATHER` is crucial for proper load balancing in MPI runs with `ELBDM_MATCH_PHASE` and should always be set to 1 for the hybrid scheme. Its purpose is to ensure that all MPI ranks exchange information about the father patches of physical patches. This is required for backward phase matching in the restriction operation.
 - `ELBDM_MATCH_PHASE` ensures that the phase at the fluid-wave-level transitions is unwrapped during the restriction operation. Alternatively, one could unwrap the phase in directly in the fluid solver. The latter approach has the advantage that one could turn off `ELBDM_MATCH_PHASE`  (and `OPT__LB_EXCHANGE_FATHER` in MPI runs), but has the disadvantage that one needs to ensure that the resolution on the fluid solver levels is high enough to resolve 2PI phase jumps.
 
@@ -70,11 +70,11 @@ We must therefore determine the correct phase by requiring continuity at the mat
 
 ## Implementation
 We evolve the continuity equation using a first-order upwind scheme (`HYBRID_UPWIND`), the second-order Fromm scheme without limiter (`HYBRID_FROMM`) or a MUSCL scheme with linear subgrid model together with the van Albada limiter (`HYBRID_MUSCL`). As for the HJ scheme, we use a finite difference scheme. The convection term is discretised via the Sethian-Osher flux:
-$$\hat{H}^{OS}(v_{1, i-\frac{1}{2}}, v_{1, i+\frac{1}{2}}, ..., v_{n, i-\frac{1}{2}}, v_{n, i+\frac{1}{2}}) = F(\bar{v}_{1,i}^2, ..., \bar{v}_{n,i}^2)$$
+$$H^{OS}(v_{1, i-\frac{1}{2}}, v_{1, i+\frac{1}{2}}, ..., v_{n, i-\frac{1}{2}}, v_{n, i+\frac{1}{2}}) = F(\bar{v}_{1,i}^2, ..., \bar{v}_{n,i}^2)$$
 where $\bar{v_i}^2$ are implemented as
-$$\bar{v_i}^2 = \begin{cases} (\min(v_{i-\frac{1}{2}}, 0))^2 + (\max(v_{i+\frac{1}{2}}, 0)^2), \qquad \text{if   f non-increasing in } \bar{v_i}^2\\
-(\min(v_{i+\frac{1}{2}}, 0))^2 + (\max(v_{i-\frac{1}{2}}, 0)^2), \qquad \text{if   f non-decreasing in } \bar{v_i}^2.
-\end{cases}$$
+$$\bar{v_i}^2 = (\min(v_{i-\frac{1}{2}}, 0))^2 + (\max(v_{i+\frac{1}{2}}, 0)^2)  \qquad \text{if   f non-increasing in } \bar{v_i}^2$$
+and
+$$\bar{v_i}^2 = (\min(v_{i+\frac{1}{2}}, 0))^2 + (\max(v_{i-\frac{1}{2}}, 0)^2), \qquad \text{if   f non-decreasing in } \bar{v_i}^2.$$
 The velocities at the cell faces are then computed as regular finite differences. We treat the cell averages $\bar{\rho}$ in the finite volume scheme as point values $\rho$ in the discretisation of the quantum pressure term. Technically, we use the MUSCL scheme as conservative finite difference method and not as finite volume scheme. This has the consequence that the maximum order of accuracy we can reach with the linear subgrid MUSCL scheme is second order. The quantum pressure term is discretised as
 $$\frac{\Delta \sqrt{\rho}}{\sqrt{\rho}} = \left(\frac{1}{2} \Delta \log(\rho) + \frac{1}{4} \left(\nabla \log(\rho)\right)^2\right)$$
 with second-order central finite differences for both the gradient operator and the Laplacian.
