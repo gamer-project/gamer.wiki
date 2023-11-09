@@ -4,9 +4,12 @@ The hybrid scheme in GAMER is designed to simulate the behavior of Extremely Lig
 
 To accurately capture the dual behavior of ELBDM, the hybrid scheme in GAMER employs a two-pronged computational approach:
 
-## Wavefunction Dynamics: For small-scale simulations where quantum mechanical effects like interference are prominent, the hybrid scheme uses a wave-based solver to solve the Schrödinger-Poisson equation set. This approach is essential for modeling phenomena like wave interference and the formation of solitonic cores in dark matter halos.
+## Wavefunction Dynamics
+For small-scale simulations where quantum mechanical effects like interference are prominent, the hybrid scheme uses a wave-based solver to solve the Schrödinger-Poisson equation set. This approach is essential for modeling phenomena like wave interference and the formation of solitonic cores in dark matter halos.
 
-## Madelung Fluid Dynamics: On larger scales where quantum effects are smaller or negligible, the scheme switches to a fluid solver that treats dark matter as a collisionless fluid, governed by the Euler equations with an additional quantum pressure term.
+## Madelung Fluid Dynamics
+
+On larger scales where quantum effects are smaller or negligible, the scheme switches to a fluid solver that treats dark matter as a collisionless fluid, governed by the Euler equations with an additional quantum pressure term.
 
 ## Adaptive Mesh Refinement (AMR)
 
@@ -51,3 +54,12 @@ This option is specific to the ELBDM_HYBRID scheme, defining the fluid dynamics 
 
 For zoom-in simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regions may become unstable otherwise. For fully refined simulations use `--hybrid_scheme HYBRID_FROMM` since it is slightly faster and more accurate than `HYBRID_MUSCL`. In case you encounter instabilities, test the more diffusive, first-order scheme `--hybrid_scheme HYBRID_UPWIND`. 
 
+## Configuring the `Input_Parameter` file
+
+- `ELBDM_FIRST_WAVE_LEVEL` determines on which level the hybrid scheme switches to the wave solver. This level requires careful consideration as it directly impacts the accuracy and performance of your simulation. It must be set based on trial and error. If it is set too low, the hybrid scheme becomes inefficient because a large part of simulation domain will use the wave solver. If it is set too high, simulation regions with destructive interference tend to be overrefined. See the `LSS_Hybrid` test problem for a rough estimate of how to set this parameter. 
+- `OPT__FLAG_INTERFERENCE` must be set in conjunction with the `Input__Flag_Interference` file. It refines fluid levels based on the quantum pressure and should generally be used in all hybrid simulations to ensure that regions where the fluid scheme fails are refined. 
+- The `DT__HYBRID_*` parameters control the time-step size based on different aspects of the hybrid solver. Set these to negative for automatic determination, which is recommended unless you have specific requirements. The constants were determined empirically. `DT_HYBRID_VELOCITY` with a value of up to `3.5 has never shown any instability in tests, but is set to `1.0` by default. 
+- `OPT__LB_EXCHANGE_FATHER` is crucial for proper load balancing in MPI runs with `ELBDM_MATCH_PHASE` and should always be set to 1 for the hybrid scheme. Its purpose is to ensure that all MPI ranks exchange information about the father patches of physical patches. This is required for backward phase matching in the restriction operation. 
+- `ELBDM_MATCH_PHASE` ensures that the phase at the fluid-wave-level transitions is unwrapped during the restriction operation. Alternatively, one could unwrap the phase in directly in the fluid solver. The latter approach has the advantage that one could turn off `ELBDM_MATCH_PHASE`  (and `OPT__LB_EXCHANGE_FATHER` in MPI runs), but has the disadvantage that one needs to ensure that the resolution on the fluid solver levels is high enough to resolve 2PI phase jumps.  
+
+## Configuring the `Input_Flag_Interference` file
