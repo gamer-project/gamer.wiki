@@ -63,10 +63,8 @@ The Input_Flag_Interference file consists of rows of parameters, each correspond
 
 Example Configuration
 
+#   Level    QP    Density  PhaseLap  OnlyAtExtrema
 
-***
-Level    QP    Density  PhaseLap  OnlyAtExtrema
-***
     0     0.03     0       1.0          0
     1     0.03     0       1.0          0
     2     0.03     0       1.0          0
