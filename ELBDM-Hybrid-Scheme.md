@@ -91,11 +91,10 @@ Characteristics:
     Vortices move linearly with a specific wave function described by given parameters (A, kx, ky, Omega, Phase0).
     If mass conservation is important, it can be ensured by enabling CONSERVE_MASS due to the periodic boundaries.
 
-Visualisation: 
-
-    Plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`. The result should look as follows: 
+Plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`. 
+The result should look as follows: 
     
-    ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b52a00b3-944d-498b-b288-510aa1996cc6)
+![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b52a00b3-944d-498b-b288-510aa1996cc6)
 
 ## VortexPairRotating_Hybrid
 Compilation
