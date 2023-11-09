@@ -73,6 +73,86 @@ An example configuration might look as follows
 
 In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03, and the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also observed to be unstable in cosmological simulations. 
 
+# Test problems
+The ELBDM hybrid scheme is shipped with a series of dedicated test problems highlighting different features of the hybrid scheme. 
+
+## VortexPairLinear_Hybrid
+
+This test case simulates a pair of vortices moving linearly in a two-dimensional space. It evolves the wave function of the vortices over a fixed period under periodic boundary conditions. The initial setup involves a background wave function with an added periodic component along the x and y axes. If needed, a wave in the z-direction can be added as an option. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices. This test demonstrates refinement using `Input_Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices. 
+
+Compilation flags:
+
+    Enable: MODEL=ELBDM, ELBDM_SCHEME=ELBDM_HYBRID
+    Disable: GRAVITY, PARTICLE
+
+Characteristics:
+
+    2D simulation with a possible addition in the z-direction.
+    Vortices move linearly with a specific wave function described by given parameters (A, kx, ky, Omega, Phase0).
+    If mass conservation is important, it can be ensured by enabling CONSERVE_MASS due to the periodic boundaries.
+
+Visualisation: 
+
+    Plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`. The result should look as follows: 
+    
+    ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b52a00b3-944d-498b-b288-510aa1996cc6)
+
+## VortexPairRotating_Hybrid
+Compilation
+
+Use the same compilation flags as for the VortexPairLinear_Hybrid.
+Configuration
+
+In the Input__Parameter file:
+
+    Specify Eta, Omega, and A_INIT values to set up the rotating vortex pair.
+    Determine the radial and azimuthal resolutions to capture the vortex dynamics accurately.
+
+Boundary Conditions
+
+Use analytical solutions as boundary conditions to capture the rotating pair dynamics.
+Perturbation
+Compilation
+
+Enable the following flags:
+
+makefile
+
+MODEL=ELBDM
+HYBRID
+GRAVITY
+
+Disable PARTICLE and COMOVING.
+Configuration
+
+    Set up the perturbation parameters like Perturbation_Amplitude, Perturbation_BgAmplitude, and Perturbation_N.
+    Adjust Perturbation_NDim to define the problem's dimensionality.
+
+Running
+
+Execute the simulation to study the gravitational collapse. Use periodic boundary conditions and ensure the Input__Flag_Interference is configured to enable refinement.
+LSS_Hybrid
+Compilation
+
+Enable the hybrid scheme with:
+
+makefile
+
+MODEL=ELBDM
+ELBDM_SCHEME=ELBDM_HYBRID
+GRAVITY
+COMOVING
+
+Initial Conditions
+
+Download or generate initial condition files. Convert and rescale using provided Python scripts.
+Configuration
+
+Set cosmological parameters such as ELBDM_MASS, A_INIT, OMEGA_M0, and HUBBLE0. Adjust BOX_SIZE as necessary.
+Running
+
+Compile GAMER with the appropriate settings and run the simulation. Utilize the spectral interpolation tables and adjust OPT__FLU_INT_SCHEME as required.
+
 # The algorithm
 The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the SPS.
 The Madelung transform
