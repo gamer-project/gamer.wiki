@@ -5,6 +5,7 @@ The hybrid scheme in GAMER is designed to simulate the behavior of Extremely Lig
 To accurately capture the dual behavior of ELBDM, the hybrid scheme in GAMER employs a two-pronged computational approach:
 
 ## Wavefunction Dynamics
+
 For small-scale simulations where quantum mechanical effects like interference are prominent, the hybrid scheme uses a wave-based solver to solve the Schrödinger-Poisson equation set. This approach is essential for modeling phenomena like wave interference and the formation of solitonic cores in dark matter halos.
 
 ## Madelung Fluid Dynamics
