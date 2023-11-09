@@ -61,15 +61,15 @@ The Input_Flag_Interference file consists of rows of parameters, each correspond
     PhaseLap: The minimum phase laplacian to consider for interference effects.
     OnlyAtExtrema: A flag to indicate whether to consider interference only at extrema of the wave function (0 = No, 1 = Yes).
 
-Example Configuration
+An example configuration might look as follows 
 
-#   Level    QP    Density  PhaseLap  OnlyAtExtrema
+    Level    QP    Density  PhaseLap  OnlyAtExtrema
 
-    0     0.03     0       1.0          0
-    1     0.03     0       1.0          0
-    2     0.03     0       1.0          0
+    0      0.03     0       1.0          0
+    1      0.03     0       1.0          0
+    2      0.03     0       1.0          0
     ...
-   10     0.03     0       1.0          0
+    10     0.03     0       1.0          0
 
 In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03, and the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also observed to be unstable in cosmological simulations. 
 
