@@ -50,3 +50,28 @@ For zoom-in simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regi
 - `ELBDM_MATCH_PHASE` ensures that the phase at the fluid-wave-level transitions is unwrapped during the restriction operation. Alternatively, one could unwrap the phase in directly in the fluid solver. The latter approach has the advantage that one could turn off `ELBDM_MATCH_PHASE`  (and `OPT__LB_EXCHANGE_FATHER` in MPI runs), but has the disadvantage that one needs to ensure that the resolution on the fluid solver levels is high enough to resolve 2PI phase jumps.  
 
 ## Configuring the `Input_Flag_Interference` file
+
+
+# The algorithm 
+The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the SPS.
+Remember the Madelung transform
+\begin{equation}
+    \psi(\bm{x}, t) \equiv \sqrt{\frac{\rho(\bm{x}, t)}{m}} e^{i S(\bm{x}, t)}.
+\end{equation}
+The wave function is split up into its norm and its phase. We then take the gradient of the phase to derive the velocity:
+\begin{equation}
+    \bm{v} = \frac{\hbar}{m a}\nabla S.
+\end{equation}
+
+It is clear that the wave function can be locally reconstructed from the density and phase fields $\rho(\bm{x}, t)$ and $S(\bm{x}, t)$. Reconstructing it from the velocity would either require solving a Poisson equation $\Delta v = S$ or integrating the velocity field via a suitably chosen line integral. The ELBDM Hybrid Scheme instead treats the density and phase fields as fundamental and evolves them using the Hamilton-Jacobi-Madelung equations 
+\begin{align}
+    \partial_t  \rho + 3 H \rho + \frac{1}{a} \nabla \cdot \left(\rho \frac{\hbar}{ma} \nabla S\right)  &= 0, \label{eq:BohmContinuity}\\
+    \partial_t S + H S + \frac{\hbar}{2m a^2}  \left(\nabla S\right)^2 + \frac{m}{\hbar} \phi + \frac{m}{\hbar a^2} Q_P &= 0 \label{eq:BohmPhase},\\
+    \Delta \phi(\bm{x}, t) - 4\pi G a^2 \rho_b(t) \delta(\bm{x}, t)  &= 0,
+\end{align}. This allows the unique reconstruction of the wave function $\psi(\bm{x}, t)$ without additional computational overhead. At the same time, it leads to what we call the \textit{reverse boundary matching problem} in the following.
+The velocity $\bm{v}$ can be easily obtained from the wave function via differentiation. Yet, the phase is only determined by the wave function up to a multiple of $2\pi$:
+\begin{equation}
+\label{eq:PhaseFromWave}
+    S(\bm{x}, t) = \arctan\left(\frac{\Im(\psi(\bm{x}, t))}{\Re(\psi(\bm{x}, t)}\right).
+\end{equation}
+We must therefore determine the correct phase by requiring continuity at the matching boundary. On a discrete grid, this translates into the requirement that the phase field $S(\bm{x}, t)$ must not change by more than $2 \pi$ between neighbouring grid points at the matching boundary. In other words, we must resolve the de Broglie wavelength at the matching boundary in order for the reverse boundary matching problem to admit a unique solution. This immediately shows that a useful hybrid scheme based on this approach necessarily requires an AMR-algorithm with at least two refinement levels for the phase equation: An outer refinement level where the grid need not resolve the de Broglie wavelength and an second refinement level where the de Broglie wavelength is resolved and the reverse boundary matching problem has a unique solution. 
