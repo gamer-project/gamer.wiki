@@ -2,14 +2,14 @@ The hybrid scheme in GAMER is designed to simulate the behavior of Extremely Lig
 
 # Motivation
 
-The wave-based solver in GAMER uses a finite-difference or spectral method to discretise the Schrödinger equation.  The drawback of solving the wave formulation is the need to resolve the de Broglie wavelength of the matter wave even in regions where the density is low and smooth. The reason is that the velocity is related to the gradient of the phase of the wave function, i.e. a given velocity translates into a phase that varies on the scale of the de Broglie wavelength $\lambda_{dB} = \frac{2\pi}{m v}$.  If the latter is not resolved, the velocity field is not represented correctly. This is in contrast to conventional CDM simulations with AMR that only require higher spatial resolution in regions with higher density. In an FDM simulation with $m = 10^{-22}$ eV and a velocity of $v = 100$ km/s, the de Broglie wavelength $\lambda_{dB} \sim 1.2$ kpc is much smaller than the box size required for a large cosmological simulation. Because of their high computational demands, existing wave simulations are therefore usually limited to small box sizes \footnote{Recently, a number of simulations. 
+The wave-based solver in GAMER uses a finite-difference or spectral method to discretise the Schrödinger equation.  The drawback of solving the wave formulation is the need to resolve the de Broglie wavelength of the matter wave even in regions where the density is low and smooth. The reason is that the velocity is related to the gradient of the phase of the wave function, i.e. a given velocity translates into a phase that varies on the scale of the de Broglie wavelength $\lambda_{dB} = \frac{2\pi}{m v}$.  If the latter is not resolved, the velocity field is not represented correctly. This is in contrast to conventional CDM simulations with AMR that only require higher spatial resolution in regions with higher density. In an FDM simulation with $m = 10^{-22}$ eV and a velocity of $v = 100$ km/s, the de Broglie wavelength $\lambda_{dB} \sim 1.2$ kpc is much smaller than the box size required for a large cosmological simulation. Because of their high computational demands, existing wave simulations are therefore usually limited to small box sizes \footnote{Recently, a number of simulations.
 
 In contrast to wave simulations, simulations of the fluid formulation do not need to resolve the de Broglie wavelength to correctly capture large-scale dynamics. In fact, they even allow the adoption of a Lagrangian picture via smoothed-particle hydrodynamics methods incorporating the quantum pressure. The possible simulation volumes are much closer to those attainable in traditional $N$-body and smoothed-particle hydrodynamics approaches for CDM. Their biggest drawback, however, is that they fail to correctly resolve regions of interference because the quantum pressure is ill-defined in regions of vanishing density. Therefore, fluid simulations of the SPS are generally not trustworthy.
 
-The ELBDM hybrid scheme solves the fluid formulation of the SPS on a coarse grid on large-scales and the wave formulation on a refined grid on small scales thereby combining the advantages of both approaches: The coarse grid on large scales need not resolve the de Broglie wavelength while the wave formulation on small scales correctly describes interference effects. 
+The ELBDM hybrid scheme solves the fluid formulation of the SPS on a coarse grid on large-scales and the wave formulation on a refined grid on small scales thereby combining the advantages of both approaches: The coarse grid on large scales need not resolve the de Broglie wavelength while the wave formulation on small scales correctly describes interference effects.
 
-## Use cases 
-The hybrid scheme is particularly suited for cosmological simulations where a significant part of the simulation domain features a smooth density field and high infall velocities. 
+## Use cases
+The hybrid scheme is particularly suited for cosmological simulations where a significant part of the simulation domain features a smooth density field and high infall velocities.
 
 - Simulating the formation and evolution of cosmic structures under the influence of ELBDM physics.
 - Investigating the core-halo structure of dark matter-dominated galaxies.
@@ -39,20 +39,20 @@ This option is specific to the ELBDM_HYBRID scheme, defining the fluid dynamics 
     HYBRID_FROMM: Second-order Fromm scheme. It has no limiter but can be unstable.
     HYBRID_MUSCL: Second-order MUSCL scheme. It includes a limiter, balancing accuracy and stability.
 
-For zoom-in simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regions may become unstable otherwise. For fully refined simulations use `--hybrid_scheme HYBRID_FROMM` since it is slightly faster and more accurate than `HYBRID_MUSCL`. In case you encounter instabilities, test the more diffusive, first-order scheme `--hybrid_scheme HYBRID_UPWIND`. 
+For zoom-in simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regions may become unstable otherwise. For fully refined simulations use `--hybrid_scheme HYBRID_FROMM` since it is slightly faster and more accurate than `HYBRID_MUSCL`. In case you encounter instabilities, test the more diffusive, first-order scheme `--hybrid_scheme HYBRID_UPWIND`.
 
 ## Configuring the `Input_Parameter` file
 
-- `ELBDM_FIRST_WAVE_LEVEL` determines on which level the hybrid scheme switches to the wave solver. This level requires careful consideration as it directly impacts the accuracy and performance of your simulation. It must be set based on trial and error. If it is set too low, the hybrid scheme becomes inefficient because a large part of simulation domain will use the wave solver. If it is set too high, simulation regions with destructive interference tend to be overrefined. See the `LSS_Hybrid` test problem for a rough estimate of how to set this parameter. 
-- `OPT__FLAG_INTERFERENCE` must be set in conjunction with the `Input__Flag_Interference` file. It refines fluid levels based on the quantum pressure and should generally be used in all hybrid simulations to ensure that regions where the fluid scheme fails are refined. 
-- The `DT__HYBRID_*` parameters control the time-step size based on different aspects of the hybrid solver. Set these to negative for automatic determination, which is recommended unless you have specific requirements. The constants were determined empirically. `DT_HYBRID_VELOCITY` with a value of up to `3.5 has never shown any instability in tests, but is set to `1.0` by default. 
-- `OPT__LB_EXCHANGE_FATHER` is crucial for proper load balancing in MPI runs with `ELBDM_MATCH_PHASE` and should always be set to 1 for the hybrid scheme. Its purpose is to ensure that all MPI ranks exchange information about the father patches of physical patches. This is required for backward phase matching in the restriction operation. 
-- `ELBDM_MATCH_PHASE` ensures that the phase at the fluid-wave-level transitions is unwrapped during the restriction operation. Alternatively, one could unwrap the phase in directly in the fluid solver. The latter approach has the advantage that one could turn off `ELBDM_MATCH_PHASE`  (and `OPT__LB_EXCHANGE_FATHER` in MPI runs), but has the disadvantage that one needs to ensure that the resolution on the fluid solver levels is high enough to resolve 2PI phase jumps.  
+- `ELBDM_FIRST_WAVE_LEVEL` determines on which level the hybrid scheme switches to the wave solver. This level requires careful consideration as it directly impacts the accuracy and performance of your simulation. It must be set based on trial and error. If it is set too low, the hybrid scheme becomes inefficient because a large part of simulation domain will use the wave solver. If it is set too high, simulation regions with destructive interference tend to be overrefined. See the `LSS_Hybrid` test problem for a rough estimate of how to set this parameter.
+- `OPT__FLAG_INTERFERENCE` must be set in conjunction with the `Input__Flag_Interference` file. It refines fluid levels based on the quantum pressure and should generally be used in all hybrid simulations to ensure that regions where the fluid scheme fails are refined.
+- The `DT__HYBRID_*` parameters control the time-step size based on different aspects of the hybrid solver. Set these to negative for automatic determination, which is recommended unless you have specific requirements. The constants were determined empirically. `DT_HYBRID_VELOCITY` with a value of up to `3.5 has never shown any instability in tests, but is set to `1.0` by default.
+- `OPT__LB_EXCHANGE_FATHER` is crucial for proper load balancing in MPI runs with `ELBDM_MATCH_PHASE` and should always be set to 1 for the hybrid scheme. Its purpose is to ensure that all MPI ranks exchange information about the father patches of physical patches. This is required for backward phase matching in the restriction operation.
+- `ELBDM_MATCH_PHASE` ensures that the phase at the fluid-wave-level transitions is unwrapped during the restriction operation. Alternatively, one could unwrap the phase in directly in the fluid solver. The latter approach has the advantage that one could turn off `ELBDM_MATCH_PHASE`  (and `OPT__LB_EXCHANGE_FATHER` in MPI runs), but has the disadvantage that one needs to ensure that the resolution on the fluid solver levels is high enough to resolve 2PI phase jumps.
 
 ## Configuring the `Input_Flag_Interference` file
 
 
-# The algorithm 
+# The algorithm
 The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the SPS.
 Remember the Madelung transform
 \begin{equation}
@@ -63,15 +63,27 @@ The wave function is split up into its norm and its phase. We then take the grad
     \bm{v} = \frac{\hbar}{m a}\nabla S.
 \end{equation}
 
-It is clear that the wave function can be locally reconstructed from the density and phase fields $\rho(\bm{x}, t)$ and $S(\bm{x}, t)$. Reconstructing it from the velocity would either require solving a Poisson equation $\Delta v = S$ or integrating the velocity field via a suitably chosen line integral. The ELBDM Hybrid Scheme instead treats the density and phase fields as fundamental and evolves them using the Hamilton-Jacobi-Madelung equations 
-\begin{align}
-    \partial_t  \rho + 3 H \rho + \frac{1}{a} \nabla \cdot \left(\rho \frac{\hbar}{ma} \nabla S\right)  &= 0, \label{eq:BohmContinuity}\\
-    \partial_t S + H S + \frac{\hbar}{2m a^2}  \left(\nabla S\right)^2 + \frac{m}{\hbar} \phi + \frac{m}{\hbar a^2} Q_P &= 0 \label{eq:BohmPhase},\\
-    \Delta \phi(\bm{x}, t) - 4\pi G a^2 \rho_b(t) \delta(\bm{x}, t)  &= 0,
-\end{align}. This allows the unique reconstruction of the wave function $\psi(\bm{x}, t)$ without additional computational overhead. At the same time, it leads to what we call the \textit{reverse boundary matching problem} in the following.
+It is clear that the wave function can be locally reconstructed from the density and phase fields $\rho(\bm{x}, t)$ and $S(\bm{x}, t)$. Reconstructing it from the velocity would either require solving a Poisson equation $\Delta v = S$ or integrating the velocity field via a suitably chosen line integral. The ELBDM Hybrid Scheme instead treats the density and phase fields as fundamental and evolves them using the Hamilton-Jacobi-Madelung equations
+$$\partial_t  \rho + 3 H \rho + \frac{1}{a} \nabla \cdot \left(\rho \frac{\hbar}{ma} \nabla S\right)  = 0$$
+$$\partial_t S + H S + \frac{\hbar}{2m a^2}  \left(\nabla S\right)^2 + \frac{m}{\hbar} \phi + \frac{m}{\hbar a^2} Q_P = 0 $$
+$$\Delta \phi(\bm{x}, t) - 4\pi G a^2 \rho_b(t) \delta(\bm{x}, t)  &= 0$$
+This allows the unique reconstruction of the wave function $\psi(\bm{x}, t)$ without additional computational overhead. At the same time, it leads to what we call the \textit{reverse boundary matching problem} in the following.
 The velocity $\bm{v}$ can be easily obtained from the wave function via differentiation. Yet, the phase is only determined by the wave function up to a multiple of $2\pi$:
-\begin{equation}
-\label{eq:PhaseFromWave}
-    S(\bm{x}, t) = \arctan\left(\frac{\Im(\psi(\bm{x}, t))}{\Re(\psi(\bm{x}, t)}\right).
+$$S(\bm{x}, t) = \arctan\left(\frac{\Im(\psi(\bm{x}, t))}{\Re(\psi(\bm{x}, t)}\right).$$
+We must therefore determine the correct phase by requiring continuity at the matching boundary. On a discrete grid, this translates into the requirement that the phase field $S(\bm{x}, t)$ must not change by more than $2 \pi$ between neighbouring grid points at the matching boundary. In other words, we must resolve the de Broglie wavelength at the matching boundary in order for the reverse boundary matching problem to admit a unique solution. This immediately shows that a useful hybrid scheme based on this approach necessarily requires an AMR-algorithm with at least two refinement levels for the phase equation: An outer refinement level where the grid need not resolve the de Broglie wavelength and an second refinement level where the de Broglie wavelength is resolved and the reverse boundary matching problem has a unique solution.
+
+## Implementation
+We evolve the continuity equation using a first-order upwind scheme (`HYBRID_UPWIND`), the second-order Fromm scheme without limiter (`HYBRID_FROMM`) or a MUSCL scheme with linear subgrid model together with the van Albada limiter (`HYBRID_MUSCL`). As for the HJ scheme, we use a finite difference scheme. The convection term is discretised via the Sethian-Osher flux:
+$$\hat{H}^{OS}(v_{1, i-\frac{1}{2}}, v_{1, i+\frac{1}{2}}, \ldots, v_{n, i-\frac{1}{2}}, v_{n, i+\frac{1}{2}}) = F(\bar{v}_{1,i}^2, \ldots, \bar{v}_{n,i}^2)$$
+where $\bar{v_i}^2$ are implemented as
+$$\bar{v_i}^2 = \begin{cases} (\min(v_{i-\frac{1}{2}}, 0))^2 + (\max(v_{i+\frac{1}{2}}, 0)^2), \qquad \text{if   f non-increasing in } \bar{v_i}^2\\
+(\min(v_{i+\frac{1}{2}}, 0))^2 + (\max(v_{i-\frac{1}{2}}, 0)^2), \qquad \text{if   f non-decreasing in } \bar{v_i}^2.
+\end{cases}$$
+The velocities at the cell faces are then computed as regular finite differences. We treat the cell averages $\bar{\rho}$ in the finite volume scheme as point values $\rho$ in the discretisation of the quantum pressure term. Technically, we use the MUSCL scheme as conservative finite difference method and not as finite volume scheme. This has the consequence that the maximum order of accuracy we can reach with the linear subgrid MUSCL scheme is second order. The quantum pressure term is discretised as
+$$\frac{\Delta \sqrt{\rho}}{\sqrt{\rho}} = \left(\frac{1}{2} \Delta \log(\rho) + \frac{1}{4} \left(\nabla \log(\rho)\right)^2\right)$$
+with second-order central finite differences for both the gradient operator and the Laplacian.
+The resulting semi-discrete scheme is discretised with a third-order RK method described. A second-order discretisation also works well, but requires a more stringent CFL condition.
+The combined scheme requires the CFL conditions
+$$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x \frac{m}{2 \hbar \sum_{i=1}^3 |\partial_i S|}\right],
 \end{equation}
-We must therefore determine the correct phase by requiring continuity at the matching boundary. On a discrete grid, this translates into the requirement that the phase field $S(\bm{x}, t)$ must not change by more than $2 \pi$ between neighbouring grid points at the matching boundary. In other words, we must resolve the de Broglie wavelength at the matching boundary in order for the reverse boundary matching problem to admit a unique solution. This immediately shows that a useful hybrid scheme based on this approach necessarily requires an AMR-algorithm with at least two refinement levels for the phase equation: An outer refinement level where the grid need not resolve the de Broglie wavelength and an second refinement level where the de Broglie wavelength is resolved and the reverse boundary matching problem has a unique solution. 
+where the constants $C_D$ (`DT_HYBRID_CFL`) and $C_K$ (`DT_HYBRID_VELOCITY`) were determined empirically.
