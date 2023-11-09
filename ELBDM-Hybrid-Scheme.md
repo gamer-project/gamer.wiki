@@ -117,46 +117,51 @@ Run the test case in the default configuration (purely 2D) and plot the density 
 
 
 # Perturbation
-Compilation
 
-Enable the following flags:
+This simulation investigates the gravitational collapse that can occur in one, two, or three dimensions. The focus is on the evolution of small-amplitude plane waves superimposed on a homogeneous background density, a setup that can help understand the early stages of structure formation in the universe.
 
-makefile
+Compilation flags:
 
-MODEL=ELBDM
-HYBRID
-GRAVITY
+    Enable: MODEL=ELBDM, HYBRID, GRAVITY
+    Disable: PARTICLE, COMOVING
 
-Disable PARTICLE and COMOVING.
-Configuration
+Default setup and characteristics:
 
-    Set up the perturbation parameters like Perturbation_Amplitude, Perturbation_BgAmplitude, and Perturbation_N.
-    Adjust Perturbation_NDim to define the problem's dimensionality.
+    Designed to study gravitational collapse in multiple dimensions.
+    Periodic boundary conditions are used.
+    The hybrid scheme's refinement capabilities are showcased using the Input__Flag_Interference.
+    Compared to a comoving reference simulation, it supports multi-dimensional collapse without assuming a comoving frame.
 
-Running
+Simulation parameters include:
 
-Execute the simulation to study the gravitational collapse. Use periodic boundary conditions and ensure the Input__Flag_Interference is configured to enable refinement.
-LSS_Hybrid
-Compilation
+    Perturbation_Amplitude: Maximum amplitude of the perturbations.
+    Perturbation_BgAmplitude: Amplitude of the background density.
+    Perturbation_N: Number of Fourier modes in the perturbation, with a maximum of 4.
+    Perturbation_NDim: Dimensionality of the problem, with unused dimensions set to zero amplitude.
 
-Enable the hybrid scheme with:
+Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`.
+The result should look as follows: 
+![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/aba4b31e-9df3-4fff-af05-9f64b4082955)
+Note that the initial resolution is lower and adaptive mesh refinement is used in this test problem. 
 
-makefile
+A reference solution obtained with a $1024^2$ cells simulation using the base-level spectral solver produces the following plots: 
+![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/44cf7351-a290-45e0-b0ba-5e7196e7cc8e)
 
-MODEL=ELBDM
-ELBDM_SCHEME=ELBDM_HYBRID
-GRAVITY
-COMOVING
+## LSS_Hybrid
+This simulation is aimed at modeling cosmological large-scale structures using the hybrid scheme. The test problem is comprehensive, including scripts for setting up initial conditions (IC), converting wave IC to hybrid IC, and providing information on resolution and computational details relevant to the cosmological context.
+Compilation flags:
 
-Initial Conditions
+    Enable: MODEL=ELBDM, ELBDM_SCHEME=ELBDM_HYBRID, GRAVITY, COMOVING
+    Disable: PARTICLE
 
-Download or generate initial condition files. Convert and rescale using provided Python scripts.
-Configuration
+Default setup and characteristics:
 
-Set cosmological parameters such as ELBDM_MASS, A_INIT, OMEGA_M0, and HUBBLE0. Adjust BOX_SIZE as necessary.
-Running
+    Initial conditions can be obtained through provided scripts, which also facilitate the conversion to the hybrid IC format.
+    The simulation uses a base-level resolution and transitions between a fluid solver at lower levels to a wave solver at higher refinement levels.
+    The resolution is set to strike a balance between performance and accuracy.
+    Parameters such as ELBDM_MASS, A_INIT, OMEGA_M0, HUBBLE0, and BOX_SIZE are specified to define the cosmological framework of the simulation.
 
-Compile GAMER with the appropriate settings and run the simulation. Utilize the spectral interpolation tables and adjust OPT__FLU_INT_SCHEME as required.
+For more detailed information see the `README` file of the test problem. 
 
 # The algorithm
 The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the SPS.
