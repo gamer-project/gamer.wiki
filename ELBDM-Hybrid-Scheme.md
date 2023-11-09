@@ -1,5 +1,17 @@
 The hybrid scheme in GAMER is designed to simulate the behavior of Extremely Light Bosonic Dark Matter (ELBDM).  ELBDM is characterized by its wave-like properties at small scales due to its extremely light mass, which could potentially solve or alleviate issues such as the cusp-core problem and the missing satellite problem in the Cold Dark Matter (CDM) paradigm. At larger scales, ELBDM exhibits behavior akin to a classical fluid, blending into the standard cosmological model.
 
+# Quick Start
+Switch to `psidm` branch, copy test problem `examples/test_problem/LSS_Hybrid` to `bin` folder, compile GAMER using Makefile created by executing `bin/LSS_Hybrid/generate_make.sh`. Switch to `bin/LSS_Hybrid/`, execute `download_light_halo.sh` and `download_spectral_interpolation_tables.sh`. To use spectral interpolation, set `OPT__FLU_INT_SCHEME` and `OPT__REF_FLU_INT_SCHEME` to `8`. Run GAMER and plot results at $z=0$ with `python plot_script/plot_slice.py -s 69 -e 69`, `python plot_script/plot_projection.py -s 69 -e 69` and `python plot_script/plot_power_spectrum.py -s 0 -e 69`. The slice (z-axis), projection (x-axis) and power spectrum plots should look as follows: 
+![Data_000069_Proj_x_density](https://github.com/gamer-project/gamer/assets/6187378/b412cf7e-8de5-4817-a039-58fecec72d13)
+![Data_000069_Proj_x_density_grid](https://github.com/gamer-project/gamer/assets/6187378/4f416be0-0be2-4468-9182-9a77879545be)
+![Data_000069_Lv_10_Slice_z_density_x1](https://github.com/gamer-project/gamer/assets/6187378/d51ed4b8-af8f-4df2-a89a-f4aef66793e9)
+![Data_000069_Lv_10_Slice_z_density_x3](https://github.com/gamer-project/gamer/assets/6187378/14ad6aff-c4f1-4f55-88c5-d623e6265dac)
+![Data_000069_Lv_10_Slice_z_density_x10](https://github.com/gamer-project/gamer/assets/6187378/a891a4b8-3814-4131-a42c-14ba297392af)
+![Data_000069_PS](https://github.com/gamer-project/gamer/assets/6187378/260649c1-69e7-4a44-8dc9-06ccf6fe798d)
+
+The relative mass conservation error at $z=0$ with spectral interpolation on is $6.72e-04$. 
+
+
 # Motivation
 
 The wave-based solver in GAMER uses a finite-difference or spectral method to discretise the Schrödinger equation.  The drawback of solving the wave formulation is the need to resolve the de Broglie wavelength of the matter wave even in regions where the density is low and smooth. The reason is that the velocity is related to the gradient of the phase of the wave function, i.e. a given velocity translates into a phase that varies on the scale of the de Broglie wavelength $\lambda_{dB} = \frac{2\pi}{m v}$.  If the latter is not resolved, the velocity field is not represented correctly. This is in contrast to conventional CDM simulations with AMR that only require higher spatial resolution in regions with higher density. In an FDM simulation with $m = 10^{-22}$ eV and a velocity of $v = 100$ km/s, the de Broglie wavelength $\lambda_{dB} \sim 1.2$ kpc is much smaller than the box size required for a large cosmological simulation. Because of their high computational demands, existing wave simulations are therefore usually limited to small box sizes \footnote{Recently, a number of simulations.
@@ -148,7 +160,6 @@ Note that the initial resolution is lower and adaptive mesh refinement is used i
 A reference solution obtained with a $1024^2$ cells simulation using the base-level spectral solver produces the following plot: 
 ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b3bac9c5-b9e9-4952-95fe-c49c9af1fe97)
 
-
 ## LSS_Hybrid
 This simulation is aimed at modeling cosmological large-scale structures using the hybrid scheme. The test problem is comprehensive, including scripts for setting up initial conditions (IC), converting wave IC to hybrid IC, and providing information on resolution and computational details relevant to the cosmological context.
 Compilation flags:
@@ -163,7 +174,7 @@ Default setup and characteristics:
     The resolution is set to strike a balance between performance and accuracy.
     Parameters such as ELBDM_MASS, A_INIT, OMEGA_M0, HUBBLE0, and BOX_SIZE are specified to define the cosmological framework of the simulation.
 
-For more detailed information see the `README` file of the test problem. 
+For more detailed information see the `README` file of the test problem and for reference plots, see the quick start section. 
 
 # The algorithm
 The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the SPS.
