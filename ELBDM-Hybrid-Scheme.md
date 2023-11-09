@@ -103,3 +103,35 @@ While the fluid scheme has been observed to be stable in fluid-only runs, hybrid
 - switch to a first-order scheme in time and space in fully refined patches
 - switch to a second-order centered-in-space finite difference scheme wherever the fluid equation produces unphysical data
 This modification to the fluid scheme is work in progress and must be modified if it proves to be unstable in production runs. 
+
+# Known Issues in the Hybrid Scheme
+
+## Bitwise Reproducibility
+
+- **Issue**: Bitwise reproducibility currently fails in the hybrid scheme due to the conversion from RE/IM to DENS/PHAS when storing fields in HDF5.
+- **Potential Solution**: Implement conversion from RE/IM <-> DENS/PHAS using high-precision routines to ensure bitwise identity for significant digits.
+
+## Sudden Overrefinement
+
+- **Issue**: Non-reproducible overrefinement, similar to what occurs in the heavy halo case, still occurs without clear cause.
+
+## Spurious Halos
+
+### Causes
+- Insufficient resolution in the wave region.
+- Too large a value for `QP` in the QP refinement criterion.
+- Use of monotonic interpolation which may not capture the complexity of wave functions.
+- Interpolation in low-resolution regions leading to incorrect density estimations.
+- Phase interpolation errors, particularly in regions with complex interference patterns.
+
+### Potential Optimizations
+- Global memory accesses in the ELBDM solver are uncoalesced, suggesting potential for optimization by implementing an effective 3D transpose on the GPU.
+
+## Detecting Fluid Scheme Failures
+
+- **Issue**: The fluid scheme may fail in low-density regions, especially around vortices where the wave scheme is used. These failures can propagate through levels via restriction operations.
+- **Handling**: If the fluid solver fails (indicated by negative densities or NaN values), and a refined wave counterpart exists, overwrite the values using second-order finite-difference discretization. But some users still report instabilities, especially together with spectral interpolation
+
+## Zoom-In Simulation
+
+- Ensure that transitions at the zoom-in boundary are handled correctly. Currently mismatch between fluid and wave scheme requires using wave scheme outside of zoom-in region
