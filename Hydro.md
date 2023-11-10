@@ -51,7 +51,11 @@ Parameters described on this page:
 [OPT__LAST_RESORT_FLOOR](#OPT__LAST_RESORT_FLOOR), &nbsp;
 [JEANS_MIN_PRES](#JEANS_MIN_PRES), &nbsp;
 [JEANS_MIN_PRES_LEVEL](#JEANS_MIN_PRES_LEVEL), &nbsp;
-[JEANS_MIN_PRES_NCELL](#JEANS_MIN_PRES_NCELL) &nbsp;
+[JEANS_MIN_PRES_NCELL](#JEANS_MIN_PRES_NCELL), &nbsp;
+[GAMMA_CR](#GAMMA_CR), &nbsp;
+[CR_DIFF_PARA](#CR_DIFF_PARA), &nbsp;
+[CR_DIFF_PERP](#CR_DIFF_PERP), &nbsp;
+[CR_DIFF_MIN_B](#CR_DIFF_MIN_B) &nbsp;
 
 Other related parameters:
 [[DT__FLUID | Runtime Parameters:-Timestep#DT__FLUID]], &nbsp;
@@ -119,7 +123,7 @@ See the description of [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 See the restriction on [OPT__BC_FLU_XM](#OPT__BC_FLU_XM).
 
 <a name="GAMMA"></a>
-* #### `GAMMA` &ensp; (>1.0) &ensp; [none]
+* #### `GAMMA` &ensp; (>1.0) &ensp; [5.0/3.0]
     * **Description:**
 Ratio of specific heats (i.e., adiabatic index) in the ideal gas EoS.
     * **Restriction:**
@@ -353,6 +357,39 @@ See [JEANS_MIN_PRES](#JEANS_MIN_PRES).
 See [JEANS_MIN_PRES](#JEANS_MIN_PRES).
     * **Restriction:**
 Must be an integer.
+
+<a name="GAMMA_CR"></a>
+* #### `GAMMA_CR` &ensp; (>1.0) &ensp; [4.0/3.0]
+    * **Description:**
+Effective adiabatic index of cosmic rays.
+    * **Restriction:**
+Only applicable when enabling the compilation option
+[[COSMIC_RAY | Installation: Simulation-Options#COSMIC_RAY]].
+
+<a name="CR_DIFF_PARA"></a>
+* #### `CR_DIFF_PARA` &ensp; (&#8805;0.0) &ensp; [0.0]
+    * **Description:**
+Cosmic-ray diffusion coefficient parallel to the magnetic field.
+    * **Restriction:**
+Only applicable when enabling the compilation option
+[[CR_DIFFUSION | Installation: Simulation-Options#CR_DIFFUSION]].
+
+<a name="CR_DIFF_PERP"></a>
+* #### `CR_DIFF_PERP` &ensp; (&#8805;0.0) &ensp; [0.0]
+    * **Description:**
+Cosmic-ray diffusion coefficient perpendicular to the magnetic field.
+    * **Restriction:**
+Only applicable when enabling the compilation option
+[[CR_DIFFUSION | Installation: Simulation-Options#CR_DIFFUSION]].
+
+<a name="CR_DIFF_MIN_B"></a>
+* #### `CR_DIFF_MIN_B` &ensp; (none) &ensp; [0.0]
+    * **Description:**
+Disable cosmic-ray diffusion locally when the magnetic field amplitude is smaller
+than this threshold.
+    * **Restriction:**
+Only applicable when enabling the compilation option
+[[CR_DIFFUSION | Installation: Simulation-Options#CR_DIFFUSION]].
 
 
 ## Remarks
