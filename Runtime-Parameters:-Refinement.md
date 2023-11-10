@@ -34,10 +34,13 @@ Parameters described on this page:
 [OPT__FLAG_VORTICITY](#OPT__FLAG_VORTICITY), &nbsp;
 [OPT__FLAG_JEANS](#OPT__FLAG_JEANS), &nbsp;
 [OPT__FLAG_CURRENT](#OPT__FLAG_CURRENT), &nbsp;
+[OPT__FLAG_CRAY](#OPT__FLAG_CRAY), &nbsp;
 [OPT__FLAG_LOHNER_DENS](#OPT__FLAG_LOHNER_DENS), &nbsp;
 [OPT__FLAG_LOHNER_ENGY](#OPT__FLAG_LOHNER_ENGY), &nbsp;
 [OPT__FLAG_LOHNER_PRES](#OPT__FLAG_LOHNER_PRES), &nbsp;
 [OPT__FLAG_LOHNER_TEMP](#OPT__FLAG_LOHNER_TEMP), &nbsp;
+[OPT__FLAG_LOHNER_ENTR](#OPT__FLAG_LOHNER_ENTR), &nbsp;
+[OPT__FLAG_LOHNER_CRAY](#OPT__FLAG_LOHNER_CRAY), &nbsp;
 [OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM), &nbsp;
 [OPT__FLAG_USER](#OPT__FLAG_USER), &nbsp;
 [OPT__FLAG_USER_NUM](#OPT__FLAG_USER_NUM), &nbsp;
@@ -217,6 +220,16 @@ An example file can be found at `example/input/Input__Flag_Current`.
     * **Restriction:**
 Must compile with [[MHD | Installation: Simulation-Options#MHD]].
 
+<a name="OPT__FLAG_CRAY"></a>
+* #### `OPT__FLAG_CRAY` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Refinement criterion: cosmic-ray energy density. Specify the refinement
+thresholds on different levels in the input file `Input__Flag_CRay`
+with the [[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_CRay`.
+    * **Restriction:**
+Must compile with [[COSMIC_RAY | Installation: Simulation-Options#COSMIC_RAY]].
+
 <a name="OPT__FLAG_LOHNER_DENS"></a>
 * #### `OPT__FLAG_LOHNER_DENS` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
@@ -245,6 +258,21 @@ See [OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM) for details.
 Refinement criterion: Loehner's error estimator on gas temperature.
 See [OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM) for details.
     * **Restriction:**
+
+<a name="OPT__FLAG_LOHNER_ENTR"></a>
+* #### `OPT__FLAG_LOHNER_ENTR` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Refinement criterion: Loehner's error estimator on gas entropy.
+See [OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM) for details.
+    * **Restriction:**
+
+<a name="OPT__FLAG_LOHNER_CRAY"></a>
+* #### `OPT__FLAG_LOHNER_CRAY` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Refinement criterion: Loehner's error estimator on cosmic-ray energy density.
+See [OPT__FLAG_LOHNER_FORM](#OPT__FLAG_LOHNER_FORM) for details.
+    * **Restriction:**
+Must compile with [[COSMIC_RAY | Installation: Simulation-Options#COSMIC_RAY]].
 
 <a name="OPT__FLAG_LOHNER_FORM"></a>
 * #### `OPT__FLAG_LOHNER_FORM` &ensp; (1=FLASH-ghost1, 2=FLASH-ghost2, 3=form-invariant-ghost1, 4=form-invariant-ghost2) &ensp; [2]
