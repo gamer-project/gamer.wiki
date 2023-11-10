@@ -17,6 +17,7 @@ Parameters described on this page:
 [DT__PARVEL](#DT__PARVEL), &nbsp;
 [DT__PARVEL_MAX](#DT__PARVEL_MAX), &nbsp;
 [DT__PARACC](#DT__PARACC), &nbsp;
+[DT__CR_DIFFUSION](#DT__CR_DIFFUSION), &nbsp;
 [DT__MAX_DELTA_A](#DT__MAX_DELTA_A), &nbsp;
 [DT__SYNC_PARENT_LV](#DT__SYNC_PARENT_LV), &nbsp;
 [DT__SYNC_CHILDREN_LV](#DT__SYNC_CHILDREN_LV), &nbsp;
@@ -96,6 +97,14 @@ for the exact formula.
     * **Restriction:**
 Only applicable when adopting the compilation option
 [[STORE_PAR_ACC | Installation: Simulation-Options#STORE_PAR_ACC]].
+
+<a name="DT__CR_DIFFUSION"></a>
+* #### `DT__CR_DIFFUSION` &ensp; (&#8805;0.0) &ensp; [0.3]
+    * **Description:**
+CFL safety factor for cosmic-ray diffusion.
+    * **Restriction:**
+Only applicable when adopting the compilation option
+[[CR_DIFFUSION | Installation: Simulation-Options#CR_DIFFUSION]].
 
 <a name="DT__MAX_DELTA_A"></a>
 * #### `DT__MAX_DELTA_A` &ensp; (&#8805;0.0) &ensp; [0.01]
