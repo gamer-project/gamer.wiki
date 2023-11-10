@@ -54,6 +54,9 @@ Input file templates are put in `example/input/`.
 * [[Star Formation | Star Formation#runtime-parameters]]
 -- Star formation parameters
 
+* [[Feedback | Feedback#runtime-parameters]]
+-- Feedback parameters
+
 * [[Timestep | Runtime Parameters:-Timestep]]
 -- Timestep criteria
 
