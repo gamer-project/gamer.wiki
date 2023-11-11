@@ -49,7 +49,7 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="MODEL"></a> MODEL  | HYDRO<br>ELBDM | Physical models, where ELBDM is for &psi;DM | Must be set in any cases; ELBDM is not released yet |
 | <a name="GRAVITY"></a> GRAVITY | | Enable [[gravity\|Gravity]] | Must enable `SUPPORT_FFTW`; may need to set [[FFTW2/3_PATH\|Installation: External Libraries]] |
 | <a name="PARTICLE"></a> PARTICLE | | Enable [[particles\|Particles]] | Must enable `GRAVITY` or `TRACER` |
-| <a name="SUPPORT_GRACKLE"></a> SUPPORT_GRACKLE | | Enable [[GRACKLE\|Chemistry and Radiation]] | May need to set [[GRACKLE_PATH\|Installation: External Libraries]] |
+| <a name="SUPPORT_GRACKLE"></a> SUPPORT_GRACKLE | | Enable [[GRACKLE\|Chemistry and Radiation]] | May need to set [[GRACKLE_PATH\|Installation: External Libraries]]; only support `EOS=EOS_GAMMA/EOS_COSMIC_RAY`; doesn't support `COMOVING` |
 
 ### Hydro Options
 -- see [[Hydro]] for the related runtime parameters and other settings
