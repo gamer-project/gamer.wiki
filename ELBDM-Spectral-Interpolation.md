@@ -27,7 +27,7 @@ This section provides an overview of the spectral interpolation method in GAMER 
 
 ### Disadvantages
 - **Non-conservative and Non-monotonic**: Interpolation results may not always preserve these properties.
-- **Computationally Intensive**: Spectral interpolation is slower than polynomial interpolation with a local stencil (i.e. interpolation options `1=MinMod-3D, 2=MinMod-1D, 3=vanLeer, 4=CQuad, 5=Quad, 6=CQuar, 7=Quar`
+- **Computationally Intensive**: Spectral interpolation is slower than polynomial interpolation with a local stencil (i.e. interpolation options `1=MinMod-3D, 2=MinMod-1D, 3=vanLeer, 4=CQuad, 5=Quad, 6=CQuar, 7=Quar`)
 
 ## Known issues
 
@@ -45,29 +45,25 @@ This section provides an overview of the spectral interpolation method in GAMER 
 - **Gram-Schmidt Orthogonalization**: Implements this algorithm for basis computation.
 - **SVD Algorithm**: Used for high-precision continuations of Gram polynomials.
 - **FFT Computations**: Involves forward and backward FFTs in high precision.
-
 ### Algorithm
-The Python code generates two types of tables stored in the folders `interpolation_tables` and `boundary2extension_tables` respectively. 
 
-### Interpolation for small input sizes
-   - The complete interpolation operation is precomputed as a single matrix, representing the complete interpolation operation
-     `GramFE extension * DFT * shift in k space * IDFT`    
-   - They resulting matrices are stored in double-precision in the files `N.bin` where N is the input interpolation size.
-   - It is an efficient way to implement the Gram FE interpolation for small $N$                    
-   with a cost of $N^2$ operations for a single matrix multiplication at runtime.                            
-   - **Note**: For $m = N$, this interpolation is equivalent to interpolating with a polynomial of            
-   order $N$ (as observed in numerical tests).          
+The Python code generates two types of tables essential for the spectral interpolation algorithm, stored in `interpolation_tables` and `boundary2extension_tables`.
 
-    
-### Interpolation for large input sizes
-   - The extension as well as the DFTs are computed at runtime using the FFT algorithm. The extensions themselves are computed using the    `%ld_%ld_%d_%d.bin` with the arguments `nd`, `m`, `Gamma`, `g`. By multiplying these tables with the boundary data of size $2\cdot m$ for the left and right boundary of the interpolant, one obtains an extension of size `nd`. This size is adaptively chosen at runtime in order for the extended interpolant to have a size with a prime factorisation with small prime numbers. This speeds up the FFT algorithm.                     
-   They contain double-precision 2D matrices that represent GramFE extension as a matrix.       
-   - The interpolation itself is carried out using the FFTW library.
-   - This interpolation strategy has an asymptotic cost of `2 * mxm` operation for the matrix multiplications + $\mathcal{O}(N \log N)$ operations for the FFT.     
-    
-### Accuracy
-The accuracy of the algorithm is determined by the quality of the periodic extension.                            
-$Gamma = 150$, $g = 63$, $nd = 32$ and $m = 8$ have been found to be a good compromise between stability
-and accuracy for interpolation. Higher values of m led to interpolation artifacts in some tests.
-Lower values of m should in general be less accurate, but lead to better-behaved interpolation. 
+#### Interpolation for Small Input Sizes
+- **Precomputed Operation**: The entire interpolation process (`GramFE extension * DFT * shift in k space * IDFT`) is precomputed as a single matrix.
+- **Storage**: The resulting matrices are stored in double-precision binary files named `N.bin`, where `N` is the input interpolation size.
+- **Efficiency**: This approach is efficient for small values of `N`, requiring `N^2` operations for each matrix multiplication at runtime.
+- **Equivalent to Polynomial Interpolation**: Notably, for `m = N`, this method is equivalent to polynomial interpolation of order `N`, as confirmed by numerical tests.
+
+#### Interpolation for Large Input Sizes
+- **Runtime Computation**: For large inputs, the extension and DFTs are computed at runtime using the FFT algorithm.
+- **Table Utilization**: The tables `%ld_%ld_%d_%d.bin` are used, where `nd`, `m`, `Gamma`, `g` represent the table parameters. By applying these tables to the boundary data (size `2 * m`), an extension of size `nd` is produced.
+- **Adaptive Size Selection**: The size `nd` is adaptively chosen during runtime to optimize the FFT algorithm's performance, favoring sizes with small prime factorizations.
+- **Matrix and FFT Operations**: The interpolation involves `2 * m * m` matrix operations and an additional `O(N log N)` operations for the FFT, managed by the FFTW library.
+
+#### Accuracy Considerations
+- **Determining Factors**: The interpolation's accuracy heavily depends on the quality of the periodic extension.
+- **Optimal Parameters**: Parameters `Gamma = 150`, `g = 63`, `nd = 32`, and `m = 8` strike a balance between stability and accuracy. 
+- **Artifacts and Behavior**: Higher values of `m` can lead to interpolation artifacts, while lower values might reduce accuracy but result in smoother interpolation.
+
                                        
