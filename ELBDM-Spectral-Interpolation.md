@@ -31,6 +31,16 @@ This section provides an overview of the spectral interpolation method in GAMER 
 
 ## Known issues
 
+#### Negative Density in Spectral Interpolation
+- **Problem Description**: The spectral interpolation method may introduce negative density values. This issue arises because the interpolation is non-monotonic.
+- **Consequences**: Negative density can lead to NaN (Not a Number) values in both density and flux calculations within the fluid scheme. This problem has been observed to potentially cause `MaxPot == 0.0` errors in certain simulations.
+- **Current Investigation**: The issue is under active investigation, with more details and ongoing discussions available on GitHub and Slack. Specific instances of this problem have been shared [here](https://calab-ntu.slack.com/archives/C02JV33GF5Y/p1693032184198239).
+- **Proposed Solution**: A preliminary solution involves applying a density floor when preparing density ghost zones in `Flu_Prepare()`. This adjustment could prevent the generation of negative density values during spectral interpolation. Further details and implementation suggestions can be found in the related GitHub comment thread.
+
+#### Recommendations for Users
+- Users encountering similar issues or observing unexpected results in density and flux calculations should use GAMER's other more reliable interpolation algorithms (i.e. `6=CQuar` (conservative quartic interpolation)) .
+
+
 ## Implementation Details of the Spectral Interpolation Algorithm
 
 ### Overview
