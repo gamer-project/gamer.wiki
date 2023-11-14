@@ -81,7 +81,7 @@ Understanding the differences between the `GRAMFE_MATMUL` and `GRAMFE_FFT` schem
 
 #### Advantages
 - **Reduced Runtime Computation**: By precomputing the entire operation sequence, the `GRAMFE_MATMUL` scheme minimizes runtime computational overhead.
-- **Efficiency for Small Data Sizes**: This scheme is particularly efficient for smaller data sizes where the cost of matrix multiplication is lower.
+- **Efficiency for Small Patch Sizes**: This scheme is particularly efficient for smaller data sizes where the cost of matrix multiplication is lower.
 
 #### Disadvantages
 - **Memory Usage**: The precomputed matrix, especially for large patch sizes, can consume significant memory resources.
