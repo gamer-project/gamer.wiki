@@ -47,11 +47,10 @@
 ### Gram-Fourier extension algorithm 
 - Given a non-periodic function on $[0, L]$, how to find a periodic extension on $[0, L + d]$?
 - Optimise linear, under-determined least squares problem via SVD $A = U \Sigma V^T$
-$$\text{min}_{a_k \forall k \in t(m)} \sum^{n-1}_{j=0} \left| \sum_{k\in t(m)} a_k e^{\frac{2 \pi i}{b} k x_j} - f(x_j)\right|^2 = \text{min}_{\hat{x}} \sum^{n-1}_{j=0} \left|A\hat{x} - b\right|^2$$
+![OptimisationProblem](https://github.com/gamer-project/gamer/assets/6187378/bf8ecfc5-174c-43f6-8684-2fbcfb462dc1)
+- This approach gives excellent periodic extension up to arbitrary decision with the right choice of hyperparameters
 ![FourierExtension](https://github.com/gamer-project/gamer/assets/6187378/4c55a306-a573-4966-aa11-14311f64f20e)
-
 - **Drawback**: Cost for SVD of $n\times m$ matrix $\mathcal{O}(\min(m, n)^2 \cdot \max(m, n))$
-
 - How to make SVD extensions efficient?
 - Key idea: Use **linearity** of optimisation problem
 - Expand non-periodic function in terms of suitable basis at left and right boundary
