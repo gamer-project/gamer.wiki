@@ -21,11 +21,47 @@
 - **Computational Cost**: Slightly larger computational cost compared to the finite difference scheme.
 - **GPU Solver Limitations**: GPU solver is slower for required double-precision operations.
 - **No mass conservation**: Scheme inherently not conservative. (Mass can move from physical into extended domain.) 
+- **Stability only empirical**: Requires filter because of spectral blocking
+![SpectralBlocking](https://github.com/gamer-project/gamer/assets/6187378/28fd76c9-823b-4982-8185-ba0838745e40)
+
+## Test problem 
+- Observe difference in accuracy for all inbuilt test problems that output L1 error
+- Check test problem `Restriction mismatch` to see how spectral solver can reduce artifacts
+     - It features a traveling Gaussian wave refined around the center
+     - The following plots generated with the default visualisation scripts of the test problems highlight the mismatch between the wave function on level 0 and level 1 before and after time evolution. 
+     - Using the finite-difference scheme on all levels, there is a large mismatch between the evolution of the wave function on different levels
+![FD1_1](https://github.com/gamer-project/gamer/assets/6187378/22fdc630-3caf-4134-beec-0fa9f8efcc
+![FD1_2](https://github.com/gamer-project/gamer/assets/6187378/3385ddaf-0c19-4525-9674-c27049958c1a)
+78)
+     - Using the base-level spectral method together with the finite-difference scheme on level 1 reduces the mismatch slightly
+![FD2_1](https://github.com/gamer-project/gamer/assets/6187378/40652423-025f-4376-b227-736134a71dff)
+![FD2_2](https://github.com/gamer-project/gamer/assets/6187378/c55eda48-ddc0-46b5-847a-006099d4033a)
+     - Using the base-level spectral method together with the local spectral scheme on level 1 significantly reduces artifacts
+![FD3_1](https://github.com/gamer-project/gamer/assets/6187378/833975c8-54eb-40b7-9d4b-7cddbf994ed9)
+![FD3_2](https://github.com/gamer-project/gamer/assets/6187378/65fc7c65-84ed-4859-baf0-9c3ad95f8d22)
 
 ## Implementation Details
 
 ### Overview
 - The spectral solver is based on the Gram-Fourier extension algorithm, offering a local spectral approach to the Schrödinger equation.
+
+### Gram-Fourier extension algorithm 
+- Given a non-periodic function on $[0, L]$, how to find a periodic extension on $[0, L + d]$?
+- Optimise linear, under-determined least squares problem via SVD $A = U \Sigma V^T$
+$$\min_{a_k \forall k \in t(m)} \sum^{n-1}_{j=0} \left| \sum_{k\in t(m)} a_k e^{\frac{2 \pi i}{b} k x_j} - f(x_j)\right|^2 = \min_{\hat{x}} \sum^{n-1}_{j=0} \left|A\hat{x} - b\right|^2$$
+![FourierExtension](https://github.com/gamer-project/gamer/assets/6187378/4c55a306-a573-4966-aa11-14311f64f20e)
+
+- **Drawback**: Cost for SVD of $n\times m$ matrix $\mathcal{O}(\min(m, n)^2 \cdot \max(m, n))$
+\end{itemize}
+- How to make SVD extensions efficient?
+- Key idea: Use **linearity** of optimisation problem
+- Expand non-periodic function in terms of suitable basis at left and right boundary
+- Compute SVD extensions (orange) of basis functions (blue) (left: constant polynomials, center: linear polynomial, right: quadratic polynomial) 
+![Extensions](https://github.com/gamer-project/gamer/assets/6187378/2662f3ef-dd0b-4d84-8a06-d8cf41d4b2a0)
+
+- Express periodic extension as suitable linear combination of SVD basis functions at left and right boundary
+![Boundary](https://github.com/gamer-project/gamer/assets/6187378/2f4faa42-0aa0-4057-aba8-67d0ef1a5e24)
+![ApplyExtension](https://github.com/gamer-project/gamer/assets/6187378/5c0acbb1-b77d-40ba-ad07-f8b9f052cf12)
 
 ### Steps of the Algorithm
 1. **Boundary Polynomial Expansion**: Expand real and imaginary parts at boundaries (not the same as GAMER's ghost boundaries).
