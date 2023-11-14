@@ -160,7 +160,7 @@ A reference solution obtained with a $1024^2$ cells simulation using the base-le
 ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b3bac9c5-b9e9-4952-95fe-c49c9af1fe97)
 
 It is obvious that the two disagree. This is confirmed by plotting the respective 2D power spectra with the script `example/yt/extract_power_spectrum.py`. Therefore, it is clear that the default refinement settings still need modifications to obtain reliable results. 
-![power_spectrum_comparison](https://github.com/gamer-project/gamer/assets/6187378/8dc41ff1-63e8-40de-9f8f-19c6b63e7b13)
+![i=20](https://github.com/gamer-project/gamer/assets/6187378/a3a59d29-1aa1-401e-a7c4-2954ec573c4f)
 
 
 ## LSS_Hybrid
