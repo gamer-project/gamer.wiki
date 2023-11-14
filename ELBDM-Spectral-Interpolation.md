@@ -86,4 +86,7 @@ Potentially, the large error of the GramFE method in this case can be remedied b
 
 
 
+## Performance
+The following plots shows a performance comparison between quartic interpolation and the spectral interpolation using matrix multiplication and FFT. It demonstrates that for $N < 30$, the matrix multiplication interpolation is faster. 
+![timing](https://github.com/hyschive/gamer-fork/assets/6187378/1e2f5ecc-8003-45ac-9886-47bb1811ea31)
                                        
