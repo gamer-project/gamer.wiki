@@ -1,4 +1,4 @@
-The hybrid scheme in GAMER is designed to simulate the behavior of Extremely Light Bosonic Dark Matter (ELBDM).  ELBDM is characterized by its wave-like properties at small scales due to its extremely light mass, which could potentially solve or alleviate issues such as the cusp-core problem and the missing satellite problem in the Cold Dark Matter (CDM) paradigm. At larger scales, ELBDM exhibits behavior akin to a classical fluid, blending into the standard cosmological model.
+The hybrid scheme in GAMER is designed to efficiently simulate the behavior of Extremely Light Bosonic Dark Matter (ELBDM) in cosmological simulations. 
 
 # Quick Start
 Switch to `psidm` branch, copy test problem `examples/test_problem/LSS_Hybrid` to `bin` folder, compile GAMER using Makefile created by executing `bin/LSS_Hybrid/generate_make.sh`. Switch to `bin/LSS_Hybrid/`, execute `download_light_halo.sh` and `download_spectral_interpolation_tables.sh`. To use spectral interpolation, set `OPT__FLU_INT_SCHEME` and `OPT__REF_FLU_INT_SCHEME` to `8`. Run GAMER and plot results at $z=0$ with `python plot_script/plot_slice.py -s 69 -e 69`, `python plot_script/plot_projection.py -s 69 -e 69` and `python plot_script/plot_power_spectrum.py -s 0 -e 69`. The slice (z-axis), projection (x-axis) and power spectrum plots should look as follows: 
@@ -15,9 +15,9 @@ The relative mass conservation error at $z=0$ with spectral interpolation on is 
 
 # Motivation
 
-The wave-based solver in GAMER uses a finite-difference or spectral method to discretise the Schrödinger equation.  The drawback of solving the wave formulation is the need to resolve the de Broglie wavelength of the matter wave even in regions where the density is low and smooth. The reason is that the velocity is related to the gradient of the phase of the wave function, i.e. a given velocity translates into a phase that varies on the scale of the de Broglie wavelength $\lambda_{dB} = \frac{2\pi}{m v}$.  If the latter is not resolved, the velocity field is not represented correctly. This is in contrast to conventional CDM simulations with AMR that only require higher spatial resolution in regions with higher density. In an FDM simulation with $m = 10^{-22}$ eV and a velocity of $v = 100$ km/s, the de Broglie wavelength $\lambda_{dB} \sim 1.2$ kpc is much smaller than the box size required for a large cosmological simulation. Because of their high computational demands, existing wave simulations are therefore usually limited to small box sizes \footnote{Recently, a number of simulations.
+The wave-based solver in GAMER uses a finite-difference or spectral method to discretise the Schrödinger equation.  The drawback of solving the wave formulation is the need to resolve the de Broglie wavelength of the matter wave even in regions where the density is low and smooth. The reason is that the velocity is related to the gradient of the phase of the wave function, i.e. a given velocity translates into a phase that varies on the scale of the de Broglie wavelength $\lambda_{dB} = \frac{2\pi}{m v}$.  If the latter is not resolved, the velocity field is not represented correctly. This is in contrast to conventional CDM simulations with AMR that only require higher spatial resolution in regions with higher density. In an FDM simulation with $m = 10^{-22}$ eV and a velocity of $v = 100$ km/s, the de Broglie wavelength $\lambda_{dB} \sim 1.2$ kpc is much smaller than the box size required for a large cosmological simulation. Because of their high computational demands, existing wave simulations are therefore usually limited to small box sizes.
 
-In contrast to wave simulations, simulations of the fluid formulation do not need to resolve the de Broglie wavelength to correctly capture large-scale dynamics. In fact, they even allow the adoption of a Lagrangian picture via smoothed-particle hydrodynamics methods incorporating the quantum pressure. The possible simulation volumes are much closer to those attainable in traditional $N$-body and smoothed-particle hydrodynamics approaches for CDM. Their biggest drawback, however, is that they fail to correctly resolve regions of interference because the quantum pressure is ill-defined in regions of vanishing density. Therefore, fluid simulations of the SPS are generally not trustworthy.
+In contrast to wave simulations, simulations of the fluid formulation do not need to resolve the de Broglie wavelength to correctly capture large-scale dynamics. In fact, they even allow the adoption of a Lagrangian picture via smoothed-particle hydrodynamics methods incorporating the quantum pressure. The possible simulation volumes are much closer to those attainable in traditional $N$-body and smoothed-particle hydrodynamics approaches for CDM. Their biggest drawback, however, is that they fail to correctly resolve regions of interference because the quantum pressure is ill-defined in regions of vanishing density. Therefore, fluid simulations of the SPS are generally not trustworthy on small scales.
 
 The ELBDM hybrid scheme solves the fluid formulation of the SPS on a coarse grid on large-scales and the wave formulation on a refined grid on small scales thereby combining the advantages of both approaches: The coarse grid on large scales need not resolve the de Broglie wavelength while the wave formulation on small scales correctly describes interference effects.
 
@@ -48,11 +48,11 @@ For simulations that require capturing both fluid-like and wave-like behaviors o
 
 This option is specific to the ELBDM_HYBRID scheme, defining the fluid dynamics treatment:
 
-    HYBRID_UPWIND: First-order upwind scheme. It's diffusive but stable.
+    HYBRID_UPWIND: First-order upwind scheme. It is diffusive but stable.
     HYBRID_FROMM: Second-order Fromm scheme. It has no limiter but can be unstable.
     HYBRID_MUSCL: Second-order MUSCL scheme. It includes a limiter, balancing accuracy and stability.
 
-For zoom-in simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regions may become unstable otherwise. For fully refined simulations use `--hybrid_scheme HYBRID_FROMM` since it is slightly faster and more accurate than `HYBRID_MUSCL`. In case you encounter instabilities, test the more diffusive, first-order scheme `--hybrid_scheme HYBRID_UPWIND`.
+For zoom-in and fluid-only simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regions may become unstable otherwise. For fully refined simulations use `--hybrid_scheme HYBRID_FROMM` since it is slightly faster and more accurate than `HYBRID_MUSCL`. In case you encounter instabilities, test the more diffusive, first-order scheme `--hybrid_scheme HYBRID_UPWIND`.
 
 ## Configuring the `Input_Parameter` file
 
@@ -203,7 +203,7 @@ $$\frac{\Delta \sqrt{\rho}}{\sqrt{\rho}} = \left(\frac{1}{2} \Delta \log(\rho) +
 with second-order central finite differences for both the gradient operator and the Laplacian.
 The resulting semi-discrete scheme is discretised with a third-order RK method described. A second-order discretisation also works well, but requires a more stringent CFL condition.
 The combined scheme requires the CFL conditions
-$$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x \frac{m}{2 \hbar \sum_{i=1}^3{|\partial_i S|}}\right]$$
+$$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x m/\left(2 \hbar \sum_{i=1}^3{|\partial_i S|}\right)\right]$$
 where the constants $C_D$ (`DT_HYBRID_CFL`) and $C_K$ (`DT_HYBRID_VELOCITY`) were determined empirically.
 
 ## Stability
