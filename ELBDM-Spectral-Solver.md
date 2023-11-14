@@ -22,7 +22,6 @@
 - **GPU Solver Limitations**: GPU solver is slower for required double-precision operations.
 - **No mass conservation**: Scheme inherently not conservative. (Mass can move from physical into extended domain.) 
 - **Stability only empirical**: Requires filter because of spectral blocking
-![SpectralBlocking](https://github.com/gamer-project/gamer/assets/6187378/28fd76c9-823b-4982-8185-ba0838745e40)
 
 ## Test problem 
 - Observe difference in accuracy for all inbuilt test problems that output L1 error
