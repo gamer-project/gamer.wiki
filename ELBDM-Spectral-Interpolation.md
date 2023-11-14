@@ -76,4 +76,10 @@ The Python code generates two types of tables essential for the spectral interpo
 - **Optimal Parameters**: Parameters `Gamma = 150`, `g = 63`, `nd = 32`, and `m = 8` strike a balance between stability and accuracy. 
 - **Artifacts and Behavior**: Higher values of `m` can lead to interpolation artifacts, while lower values might reduce accuracy but result in smoother interpolation.
 
+The following plots show a number of accuracy comparisons between quartic interpolation and the spectral interpolation method: 
+![exp](https://github.com/hyschive/gamer-fork/assets/6187378/09ec67cb-3362-479c-a901-d212011fcc24)
+![high-freq](https://github.com/hyschive/gamer-fork/assets/6187378/374cf84f-4dc1-4a09-86f8-47b31c23b05c)
+![sine](https://github.com/hyschive/gamer-fork/assets/6187378/34e2f303-916b-443a-8e18-097adfbe32ff)
+
+
                                        
