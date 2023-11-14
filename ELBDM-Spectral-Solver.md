@@ -34,7 +34,41 @@
 4. **Avoidance of Gibbs Phenomenon**: Smooth extensions largely prevent the Gibbs phenomenon.
 5. **Discarding Extended Domain**: After computation, the extended domain is discarded.
 
-### Performance Metrics
+## Differences between GRAMFE_MATMUL and GRAMFE_FFT Schemes
+
+### Overview
+Understanding the differences between the `GRAMFE_MATMUL` and `GRAMFE_FFT` schemes in GAMER is crucial for users to choose the appropriate method for their specific simulation needs. Both schemes are based on the Gram-Fourier extension algorithm but differ in their computational approach and performance characteristics.
+
+### GRAMFE_MATMUL Scheme
+
+#### Description
+- **Matrix Multiplication Approach**: In the `GRAMFE_MATMUL` scheme, the entire operation sequence - GramFE extension, FFT, time evolution, IFFT, and discarding of extension data - is precomputed and represented as a single matrix (which is possible because of linearity).
+- **Application to Input Vectors**: This precomputed matrix can be directly applied to input vectors, eliminating the need to compute each operation at runtime.
+
+#### Advantages
+- **Reduced Runtime Computation**: By precomputing the entire operation sequence, the `GRAMFE_MATMUL` scheme minimizes runtime computational overhead.
+- **Efficiency for Small Data Sizes**: This scheme is particularly efficient for smaller data sizes where the cost of matrix multiplication is lower.
+
+#### Disadvantages
+- **Memory Usage**: The precomputed matrix, especially for large patch sizes, can consume significant memory resources.
+- **Precomputation Time**: There is an upfront cost in time to compute and store the matrix, which might be substantial depending on the accuracy used. 
+
+### GRAMFE_FFT Scheme
+
+#### Description
+- **Runtime Computation**: The `GRAMFE_FFT` scheme performs the GramFE extension, FFT, time evolution, IFFT, and discarding of extension data operations at runtime.
+
+#### Advantages
+- **Scalability for Large Patch Sizes**: This scheme is more scalable for larger patch sizes, as it does not require storing large precomputed matrices.
+- **Better round-off errors**: Slightly better mass conservation properties than matrix multiplication scheme. This gap may be overcome by using higher precision for the precomputation of the time evolution matrix in the matrix multiplication scheme. 
+#### Disadvantages
+- **Increased Runtime Operations**: Each step of the operation sequence is computed at runtime, which can increase the computational overhead, especially for larger simulations.
+- **Dependence on FFT Performance**: The efficiency of the scheme is closely tied to the performance of the FFT algorithm used.
+
+### Conclusion
+- **Choice of Scheme**: By default `GRAMFE_MATMUL` should be used. `GRAMFE_FFT` should be considered for larger patch sizes and debugging. 
+
+## Performance Metrics
 - The performance ratio `Perf_FD / Perf_Spectral` indicates the efficiency compared to the finite difference scheme. This varies based on patch size (e.g., 4.3 for `PATCH_SIZE=8` and 2.6 for `PATCH_SIZE=16` for `GRAMFE_FFT) and comparable performance of `GRAMFE_MATMUL` and `WAVE_FD` for `PATCH_SIZE=8`.
 
 ## Issues and Considerations
