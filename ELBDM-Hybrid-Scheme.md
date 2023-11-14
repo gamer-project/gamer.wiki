@@ -203,7 +203,7 @@ $$\frac{\Delta \sqrt{\rho}}{\sqrt{\rho}} = \left(\frac{1}{2} \Delta \log(\rho) +
 with second-order central finite differences for both the gradient operator and the Laplacian.
 The resulting semi-discrete scheme is discretised with a third-order RK method described. A second-order discretisation also works well, but requires a more stringent CFL condition.
 The combined scheme requires the CFL conditions
-$$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x m/\left(2 \hbar \sum_{i=1}^3{|\partial_i S|}\right)\right]$$
+$$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x \cdot m \left(2 \hbar \sum_{i=1}^3{|\partial_i S|}\right)^2\right]$$
 where the constants $C_D$ (`DT_HYBRID_CFL`) and $C_K$ (`DT_HYBRID_VELOCITY`) were determined empirically.
 
 ## Stability
