@@ -42,25 +42,15 @@ The hybrid scheme is particularly suited for cosmological simulations where a si
 
 The configure.py script is the starting point for setting up a simulation. For the hybrid scheme, ensure the following flags are set:
 
-### --elbdm_scheme
+- `--elbdm_scheme = ELBDM_HYBRID`: Determines the scheme type for ELBDM simulations. There are two options:
+    - ELBDM_WAVE: Wave-only scheme.
+    - ELBDM_HYBRID: Fluid-wave hybrid scheme.
+- `--hybrid_scheme`: This option is specific to the ELBDM_HYBRID scheme, defining the fluid dynamics treatment:
+    - `HYBRID_UPWIND`: First-order upwind scheme. It is diffusive but stable.
+    - `HYBRID_FROMM`: Second-order Fromm scheme. It has no limiter but can be unstable.
+    - `HYBRID_MUSCL`: Second-order MUSCL scheme. It includes a limiter, balancing accuracy and stability.
 
-Determines the scheme type for ELBDM simulations. There are two options:
-
-    ELBDM_WAVE: Wave-only scheme.
-    ELBDM_HYBRID: Fluid-wave hybrid scheme.
-
-For simulations that require capturing both fluid-like and wave-like behaviors of ELBDM, use:
---elbdm_scheme ELBDM_HYBRID
-
-### --hybrid_scheme
-
-This option is specific to the ELBDM_HYBRID scheme, defining the fluid dynamics treatment:
-
-    HYBRID_UPWIND: First-order upwind scheme. It is diffusive but stable.
-    HYBRID_FROMM: Second-order Fromm scheme. It has no limiter but can be unstable.
-    HYBRID_MUSCL: Second-order MUSCL scheme. It includes a limiter, balancing accuracy and stability.
-
-For zoom-in and fluid-only simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regions may become unstable otherwise. For fully refined simulations use `--hybrid_scheme HYBRID_FROMM` since it is slightly faster and more accurate than `HYBRID_MUSCL`. In case you encounter instabilities, test the more diffusive, first-order scheme `--hybrid_scheme HYBRID_UPWIND`.
+    For zoom-in and fluid-only simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regions may become unstable otherwise. For       fully refined simulations use `--hybrid_scheme HYBRID_FROMM` since it is slightly faster and more accurate than `HYBRID_MUSCL`. In case you encounter instabilities, test the more diffusive, first-order scheme `--hybrid_scheme HYBRID_UPWIND`.
 
 ## Configuring the `Input_Parameter` file
 
