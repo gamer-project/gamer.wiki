@@ -45,7 +45,7 @@ The configure.py script is the starting point for setting up a simulation. For t
 - `--elbdm_scheme = ELBDM_HYBRID`: Determines the scheme type for ELBDM simulations. There are two options:
     - ELBDM_WAVE: Wave-only scheme.
     - ELBDM_HYBRID: Fluid-wave hybrid scheme.
-- `--hybrid_scheme`: This option is specific to the ELBDM_HYBRID scheme, defining the fluid dynamics treatment:
+- `--hybrid_scheme`: This option is specific to the hybrid scheme, defining the fluid dynamics treatment:
     - `HYBRID_UPWIND`: First-order upwind scheme. It is diffusive but stable.
     - `HYBRID_FROMM`: Second-order Fromm scheme. It has no limiter but can be unstable.
     - `HYBRID_MUSCL`: Second-order MUSCL scheme. It includes a limiter, balancing accuracy and stability.
