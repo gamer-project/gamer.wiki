@@ -112,6 +112,7 @@ Understanding the differences between the `GRAMFE_MATMUL` and `GRAMFE_FFT` schem
 - **Not conservative**: Scheme not conservative, no fluxes for flux-fixup operation. 
 
 ## Possible improvements
+- **Stability and Accuracy**: Fine-tune the parameters of the GramFE extension, the boundary size as well as the filter parameters to achieve a good compromise between stability, accuracy and the size of the ghost zone
 - **Mass conservation**: Solve continuity equation (possibly using Gram-FE and DFT) to ensure mass conservation and compute estimate for fluxes
 - **Density & Phase**: Compute extension for density & phase or another set of more suitable variables (i.e. density * sin(phase/N), density * cos(phase/N) to avoid phase discontinuity at vortices) for higher accuracy
 
