@@ -29,9 +29,8 @@
      - It features a traveling Gaussian wave refined around the center.
      - The following plots generated with the default visualisation scripts of the test problem highlight the mismatch between the wave function on level 0 and level 1 before and after time evolution.
      - Using the finite-difference scheme on all levels, there is a large mismatch between the evolution of the wave function on different levels.
-![FD1_1](https://github.com/gamer-project/gamer/assets/6187378/22fdc630-3caf-4134-beec-0fa9f8efcc)
+![FD1_1](https://github.com/gamer-project/gamer/assets/6187378/22fdc630-3caf-4134-beec-0fa9f8efcc78)
 ![FD1_2](https://github.com/gamer-project/gamer/assets/6187378/3385ddaf-0c19-4525-9674-c27049958c1a)
-78)
      - Using the base-level spectral method together with the finite-difference scheme on level 1 reduces the mismatch slightly.
 ![FD2_1](https://github.com/gamer-project/gamer/assets/6187378/40652423-025f-4376-b227-736134a71dff)
 ![FD2_2](https://github.com/gamer-project/gamer/assets/6187378/c55eda48-ddc0-46b5-847a-006099d4033a)
