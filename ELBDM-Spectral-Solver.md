@@ -55,10 +55,11 @@
 - Expand a non-periodic function in terms of a suitable basis at the left and right boundaries.
 - Compute SVD extensions (orange) of basis functions (blue) (left: constant polynomials, center: linear polynomial, right: quadratic polynomial).
 ![Extensions](https://github.com/gamer-project/gamer/assets/6187378/2662f3ef-dd0b-4d84-8a06-d8cf41d4b2a0)
-
+(Figure taken from [Mark Lyon's PhD thesis](https://thesis.library.caltech.edu/2992/), DOI: 10.7907/3FFW-GK56) 
 - Express periodic extension as a suitable linear combination of SVD basis functions at the left and right boundaries.
 ![Boundary](https://github.com/gamer-project/gamer/assets/6187378/2f4faa42-0aa0-4057-aba8-67d0ef1a5e24)
 ![ApplyExtension](https://github.com/gamer-project/gamer/assets/6187378/5c0acbb1-b77d-40ba-ad07-f8b9f052cf12)
+(Figures taken from [Mark Lyon's PhD thesis](https://thesis.library.caltech.edu/2992/), DOI: 10.7907/3FFW-GK56) 
 
 ### Steps of the Algorithm
 1. **Boundary Polynomial Expansion**: Expand real and imaginary parts at boundaries (not the same as GAMER's ghost boundaries).
