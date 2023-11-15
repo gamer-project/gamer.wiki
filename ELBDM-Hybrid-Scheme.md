@@ -1,15 +1,15 @@
-The hybrid scheme in GAMER is designed to efficiently simulate the behavior of Extremely Light Bosonic Dark Matter (ELBDM) in cosmological simulations. 
+The hybrid scheme in GAMER is designed to efficiently simulate the behavior of Extremely Light Bosonic Dark Matter (ELBDM) in cosmological simulations.
 
 # Quick Start
 - Switch to `psidm` branch
 - Copy test problem `examples/test_problem/LSS_Hybrid` to `bin` folder
 - Compile GAMER using Makefile created by executing `bin/LSS_Hybrid/generate_make.sh`
-- Switch to `bin/LSS_Hybrid/`, execute `download_light_halo.sh` 
+- Switch to `bin/LSS_Hybrid/`, execute `download_light_halo.sh`
 - **To use spectral interpolation**: Execute `download_spectral_interpolation_tables.sh` and set `OPT__FLU_INT_SCHEME` and `OPT__REF_FLU_INT_SCHEME` to `8`
 - Run GAMER
 - Plot results at $z=0$ with `python plot_script/plot_slice.py -s 69 -e 69`, `python plot_script/plot_projection.py -s 69 -e 69` and `python plot_script/plot_power_spectrum.py -s 0 -e 69`.
 
- The slice (z-axis), projection (x-axis) and power spectrum plots should look as follows: 
+ The slice (z-axis), projection (x-axis) and power spectrum plots should look as follows:
 ![Data_000069_Proj_x_density](https://github.com/gamer-project/gamer/assets/6187378/b412cf7e-8de5-4817-a039-58fecec72d13)
 ![Data_000069_Proj_x_density_grid](https://github.com/gamer-project/gamer/assets/6187378/4f416be0-0be2-4468-9182-9a77879545be)
 ![Data_000069_Lv_10_Slice_z_density_x1](https://github.com/gamer-project/gamer/assets/6187378/d51ed4b8-af8f-4df2-a89a-f4aef66793e9)
@@ -17,8 +17,8 @@ The hybrid scheme in GAMER is designed to efficiently simulate the behavior of E
 ![Data_000069_Lv_10_Slice_z_density_x10](https://github.com/gamer-project/gamer/assets/6187378/a891a4b8-3814-4131-a42c-14ba297392af)
 ![Data_000069_PS](https://github.com/gamer-project/gamer/assets/6187378/260649c1-69e7-4a44-8dc9-06ccf6fe798d)
 
-The wave scheme (`GRAMFE_MATMUL`) is used for the dark grey and black grids. 
-The relative mass conservation error at $z=0$ with spectral interpolation on is $6.72e-04$. 
+The wave scheme (`GRAMFE_MATMUL`) is used for the dark grey and black grids.
+The relative mass conservation error at $z=0$ with spectral interpolation on is $6.72e-04$.
 
 
 # Motivation
@@ -72,7 +72,7 @@ The Input_Flag_Interference file consists of rows of parameters, each correspond
     PhaseLap: The minimum phase laplacian to consider for interference effects.
     OnlyAtExtrema: A flag to indicate whether to consider interference only at extrema of the wave function (0 = No, 1 = Yes).
 
-An example configuration might look as follows 
+An example configuration might look as follows
 
     Level    QP    Density  PhaseLap  OnlyAtExtrema
 
@@ -82,14 +82,14 @@ An example configuration might look as follows
     ...
     10     0.03     0       1.0          0
 
-In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03, and the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also observed to be unstable in cosmological simulations. 
+In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03, and the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also observed to be unstable in cosmological simulations.
 
 # Test problems
-The ELBDM hybrid scheme is shipped with a series of dedicated test problems highlighting different features of the hybrid scheme. 
+The ELBDM hybrid scheme is shipped with a series of dedicated test problems highlighting different features of the hybrid scheme.
 
 ## VortexPairLinear_Hybrid
 
-This test case simulates a pair of vortices moving linearly in a two-dimensional space. It evolves the wave function of the vortices over a fixed period under periodic boundary conditions. The initial setup involves a background wave function with an added periodic component along the x and y axes. If needed, a wave in the z-direction can be added as an option. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices. This test demonstrates refinement using `Input_Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices. By enabling a wave in the z-direction, this test can also be used to verify the properties of the hybrid scheme in a true 3D simulation. 
+This test case simulates a pair of vortices moving linearly in a two-dimensional space. It evolves the wave function of the vortices over a fixed period under periodic boundary conditions. The initial setup involves a background wave function with an added periodic component along the x and y axes. If needed, a wave in the z-direction can be added as an option. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices. This test demonstrates refinement using `Input_Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices. By enabling a wave in the z-direction, this test can also be used to verify the properties of the hybrid scheme in a true 3D simulation.
 
 Compilation flags:
 
@@ -102,13 +102,13 @@ Characteristics:
     Vortices move linearly with a specific wave function described by given parameters (A, kx, ky, Omega, Phase0).
     If mass conservation is important, it can be ensured by enabling CONSERVE_MASS due to the periodic boundaries.
 
-Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`. The L1 errors are as follows: error of density = $3.89e-02$ and error of phase $1.71e-03$.The result should look as follows: 
-    
+Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`. The L1 errors are as follows: error of density = $3.89e-02$ and error of phase $1.71e-03$.The result should look as follows:
+
 ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b52a00b3-944d-498b-b288-510aa1996cc6)
 
 ## VortexPairRotating_Hybrid
 
-This test problem is aimed at simulating a rotating pair of vortices in two dimensions. The boundary conditions for this simulation are based on the analytical solution, and it involves a wave function that is a function of the radial distance and azimuthal angle. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices.  Like the linear vortex pair test, this test demonstrates refinement using `Input_Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices. 
+This test problem is aimed at simulating a rotating pair of vortices in two dimensions. The boundary conditions for this simulation are based on the analytical solution, and it involves a wave function that is a function of the radial distance and azimuthal angle. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices.  Like the linear vortex pair test, this test demonstrates refinement using `Input_Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices.
 
 Compilation flags:
 
@@ -121,7 +121,7 @@ Characteristics:
     The wave function is described in polar coordinates and evolves over time.
     This simulation references the work of Tzihong Chiueh and others, which discusses vortex turbulence in the context of linear Schrödinger wave mechanics.
 
-Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 9 -e 9 -i ./`. The L1 errors are as follows: error of density = $9.57e-02$ and error of phase $8.42e-02$.  The result should look as follows: 
+Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 9 -e 9 -i ./`. The L1 errors are as follows: error of density = $9.57e-02$ and error of phase $8.42e-02$.  The result should look as follows:
 
 ![Data_000009_z_axis](https://github.com/gamer-project/gamer/assets/6187378/2b54547b-215c-4b0c-ac1b-6884d801f7ca)
 
@@ -151,15 +151,15 @@ Simulation parameters include:
     Perturbation_NDim: Dimensionality of the problem, with unused dimensions set to zero amplitude.
 
 Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`.
-The result should look as follows: 
+The result should look as follows:
 ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/53d87857-fdce-46ec-b86d-32f36cff5945)
 
-Note that the initial resolution is lower and adaptive mesh refinement is used in this test problem. 
+Note that the initial resolution is lower and adaptive mesh refinement is used in this test problem.
 
-A reference solution obtained with a $1024^2$ cells simulation using the base-level spectral solver produces the following plot: 
+A reference solution obtained with a $1024^2$ cells simulation using the base-level spectral solver produces the following plot:
 ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b3bac9c5-b9e9-4952-95fe-c49c9af1fe97)
 
-It is obvious that the two disagree. This is confirmed by plotting the respective 2D power spectra with the script `example/yt/extract_power_spectrum.py`. Therefore, it is clear that the default refinement settings still need modifications to obtain reliable results. 
+It is obvious that the two disagree. This is confirmed by plotting the respective 2D power spectra with the script `example/yt/extract_power_spectrum.py`. Therefore, it is clear that the default refinement settings still need modifications to obtain reliable results.
 ![i=20](https://github.com/gamer-project/gamer/assets/6187378/a3a59d29-1aa1-401e-a7c4-2954ec573c4f)
 
 
@@ -177,7 +177,7 @@ Default setup and characteristics:
     The resolution is set to strike a balance between performance and accuracy.
     Parameters such as ELBDM_MASS, A_INIT, OMEGA_M0, HUBBLE0, and BOX_SIZE are specified to define the cosmological framework of the simulation.
 
-For more detailed information see the `README` file of the test problem and for reference plots, see the quick start section. 
+For more detailed information see the `README` file of the test problem and for reference plots, see the quick start section.
 
 # The algorithm
 The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the SPS.
@@ -205,10 +205,10 @@ $$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x \cdot
 where the constants $C_D$ (`DT_HYBRID_CFL`) and $C_K$ (`DT_HYBRID_VELOCITY`) were determined empirically.
 
 ## Stability
-While the fluid scheme has been observed to be stable in fluid-only runs, hybrid runs pose additional challenges. When vortices form on wave levels, the phase field develops discontinuities and the quantum pressure becomes ill-defined. To handle this case, the fluid scheme implements to additional check 
+While the fluid scheme has been observed to be stable in fluid-only runs, hybrid runs pose additional challenges. When vortices form on wave levels, the phase field develops discontinuities and the quantum pressure becomes ill-defined. To handle this case, the fluid scheme implements to additional check
 - switch to a first-order scheme in time and space in fully refined patches
 - switch to a second-order centered-in-space finite difference scheme wherever the fluid equation produces unphysical data
-This modification to the fluid scheme is work in progress and must be modified if it proves to be unstable in production runs. 
+This modification to the fluid scheme is work in progress and must be modified if it proves to be unstable in production runs.
 
 # Known Issues in the Hybrid Scheme
 

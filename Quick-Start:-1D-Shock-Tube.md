@@ -217,7 +217,7 @@ CUDA_PATH   := /usr/local/cuda
 **Update**: If you are using
 [configure.py](https://github.com/gamer-project/gamer/wiki/Installation%3A-Configure.py),
 you can first set `CUDA_PATH` in your machine configuration file in `gamer/config/YOUR_MACHINE.config`
-and then add `--machine=YOUR_MACHINE --openmp=true --gpu=true --gpu_arch=TURING` when running `configure.py`. 
+and then add `--machine=YOUR_MACHINE --openmp=true --gpu=true --gpu_arch=TURING` when running `configure.py`.
 
 2\. Remove all old log and data files, if necessary.
 Run the code with the new executable.

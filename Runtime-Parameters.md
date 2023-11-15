@@ -102,7 +102,7 @@ example,
     DT__FLUID     -1.0     # hydro CFL factor (<0.0=auto) [-1.0]
     ```
 
-    indicates that if the parameter `DT__FLUID` is assigned with a 
+    indicates that if the parameter `DT__FLUID` is assigned with a
 negative value (which is also the default value as suggested by `[-1.0]`),
 it will be reset later depending on other configurations
 (in this case, it's value depends on the adopted hydro scheme).
@@ -183,7 +183,7 @@ used by [[OPT__FLAG_RHO | Runtime Parameters:-Refinement#OPT__FLAG_RHO]]:
 
 In this example, cells on levels 0, 1, and 2 will be flagged for
 refinement if their gas mass densities exceed 8.0, 64.0, and 512.0,
-respectively. 
+respectively.
 
 To add new flag tables, edit `src/Init/Init_Load_FlagCriteria.cpp`.
 

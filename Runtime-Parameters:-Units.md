@@ -14,7 +14,7 @@ Parameters described on this page:
 [UNIT_V](#UNIT_V), &nbsp;
 [UNIT_D](#UNIT_D) &nbsp;
 
-Other related parameters: 
+Other related parameters:
 [[NEWTON_G| GRAVITY#NEWTON_G]], &nbsp;
 [[ELBDM_MASS | Wave Dark Matter#ELBDM_MASS]], &nbsp;
 [[ELBDM_PLANCK_CONST | Wave Dark Matter#ELBDM_PLANCK_CONST]] &nbsp;

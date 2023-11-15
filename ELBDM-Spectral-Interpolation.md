@@ -17,7 +17,7 @@ This section provides an overview of the spectral interpolation method in GAMER 
 
 - **Script**: Use `compute_interpolation_tables.py` located in `tool/table_maker/GramFE`.
 - **Execution**: Run `mpirun -n 16 python3 compute_interpolation_tables.py` for table generation.
-- **Time Consumption**: The script may take several hours to execute without additional output. 
+- **Time Consumption**: The script may take several hours to execute without additional output.
 
 ## Advantages and Disadvantages of the Spectral Interpolation Algorithm
 
@@ -44,7 +44,7 @@ This section provides an overview of the spectral interpolation method in GAMER 
 ## Implementation Details of the Spectral Interpolation Algorithm
 
 ### Overview
-- The spectral interpolation method in GAMER is implemented through a Gram-Fourier continuation algorithm in the Jupyter notebook `GramFE.ipynb`, located in `tool/table_maker/GramFE`. The basic idea is to find a periodic extension of a given the interpolant. This periodic function can then be interpolated using a DFT. This interpolation is not monotonic and not conservative, but highly accurate.  
+- The spectral interpolation method in GAMER is implemented through a Gram-Fourier continuation algorithm in the Jupyter notebook `GramFE.ipynb`, located in `tool/table_maker/GramFE`. The basic idea is to find a periodic extension of a given the interpolant. This periodic function can then be interpolated using a DFT. This interpolation is not monotonic and not conservative, but highly accurate.
 ### Algorithm References
 - Lyon and Bruno's Original Work:
   - [Journal of Computational Physics, 2009](https://doi.org/10.1016/j.jcp.2009.11.020)
@@ -73,20 +73,20 @@ The Python code generates two types of tables essential for the spectral interpo
 
 #### Accuracy Considerations
 - **Determining Factors**: The interpolation's accuracy heavily depends on the quality of the periodic extension.
-- **Optimal Parameters**: Parameters `Gamma = 150`, `g = 63`, `nd = 32`, and `m = 8` strike a balance between stability and accuracy. 
+- **Optimal Parameters**: Parameters `Gamma = 150`, `g = 63`, `nd = 32`, and `m = 8` strike a balance between stability and accuracy.
 - **Artifacts and Behavior**: Higher values of `m` can lead to interpolation artifacts, while lower values might reduce accuracy but result in smoother interpolation.
 
-The following plots show a number of accuracy comparisons between quartic interpolation and the spectral interpolation method: 
+The following plots show a number of accuracy comparisons between quartic interpolation and the spectral interpolation method:
 ![exp](https://github.com/hyschive/gamer-fork/assets/6187378/09ec67cb-3362-479c-a901-d212011fcc24)
 ![high-freq](https://github.com/hyschive/gamer-fork/assets/6187378/374cf84f-4dc1-4a09-86f8-47b31c23b05c)
 ![sine](https://github.com/hyschive/gamer-fork/assets/6187378/34e2f303-916b-443a-8e18-097adfbe32ff)
 
-The last function (https://en.wikipedia.org/wiki/Runge%27s_phenomenon) demonstrates that while the high-order boundary polynomials used in the boundary matching of the GramFE algorithm suffer from the Runge phenomenon, for larger N the numerical properties of the algorithm are determined by the plane wave basis and convergence sets in. 
-Potentially, the large error of the GramFE method in this case can be remedied by switching to lower-order boundary polynomials for small N at the cost of sacrificing accuracy on more well-behaved functions. 
+The last function (https://en.wikipedia.org/wiki/Runge%27s_phenomenon) demonstrates that while the high-order boundary polynomials used in the boundary matching of the GramFE algorithm suffer from the Runge phenomenon, for larger N the numerical properties of the algorithm are determined by the plane wave basis and convergence sets in.
+Potentially, the large error of the GramFE method in this case can be remedied by switching to lower-order boundary polynomials for small N at the cost of sacrificing accuracy on more well-behaved functions.
 
 
 
 ## Performance
-The following plots shows a performance comparison between quartic interpolation and the spectral interpolation using matrix multiplication and FFT. It demonstrates that for $N < 30$, the matrix multiplication interpolation is faster. 
+The following plots shows a performance comparison between quartic interpolation and the spectral interpolation using matrix multiplication and FFT. It demonstrates that for $N < 30$, the matrix multiplication interpolation is faster.
 ![timing](https://github.com/hyschive/gamer-fork/assets/6187378/1e2f5ecc-8003-45ac-9886-47bb1811ea31)
-                                       
+

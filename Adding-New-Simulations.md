@@ -19,7 +19,7 @@ Mandatory steps are marked by &#x1F4CC;.
    *  [External Acceleration](#external-acceleration)
    *  [External Potential](#external-potential)
    *  [Equation of State](#equation-of-state)
-   *  [Feedback](#feedback) 
+   *  [Feedback](#feedback)
 7. [Add Problem-specific Validators](#vii-add-problem-specific-validators)
 8. [Store Problem-specific Input Files](#viii-store-problem-specific-input-files)
 
@@ -251,7 +251,7 @@ after every update when enabling
 
     The third parameter should be set to either `INTERP_FRAC_YES` or `INTERP_FRAC_NO`.
 It controls whether the new field will be converted to mass fraction during interpolation
-when enabling 
+when enabling
 [[ OPT__INT_FRAC_PASSIVE_LR | Hydro#OPT__INT_FRAC_PASSIVE_LR ]].
 
     One must also set the function pointer `Init_Field_User_Ptr` in the problem
@@ -335,7 +335,7 @@ For example,
     }
     ```
 
- 
+
 ## VI. Add Problem-specific Functionalities
 
 ### Output
@@ -434,7 +434,7 @@ Add user-specified (i.e., inflow) boundary conditions.
 * **Description:**
   Reset fluid and magnetic fields in specified regions after every sub-step.
 This can be used to implement sinks and sources of fluid and magnetic fields.
- 
+
   To reset the magnetic field, one can specify either the magnetic field directly
 (via `MHD_ResetByUser_BField_Ptr`) or the vector potential
 (via both `MHD_ResetByUser_BField_Ptr` and `MHD_ResetByNewProblem_VecPot`).

@@ -1,4 +1,4 @@
-This file records the CPU memory consumption. 
+This file records the CPU memory consumption.
 
 Example:
 ``` markdown

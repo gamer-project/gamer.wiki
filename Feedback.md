@@ -31,7 +31,7 @@ Must be [[MAX_LEVEL | Runtime Parameters:-Refinement#MAX_LEVEL ]] for now.
 <a name="FB_RSEED"></a>
 * #### `FB_RSEED` &ensp; (&#8805;0) &ensp; [456]
     * **Description:**
-Random seed used by feedback. 
+Random seed used by feedback.
     * **Restriction:**
 
 <a name="FB_SNE"></a>
@@ -56,7 +56,7 @@ Follow the steps below to define your feedback when
 [[adding a new simulation | Adding-New-Simulations]] named `NewProblem`.
 
 1. Go to the new test problem folder and copy the feedback template.
-   
+
     ```bash
     cd src/TestProblem/Hydro/NewProblem
     cp ../../../Feedback/User_Template/FB_User_Template.cpp FB_NewProblem.cpp
@@ -64,7 +64,7 @@ Follow the steps below to define your feedback when
 
 2. Edit the feedback source file `FB_NewProblem.cpp`.
     1. Rename `User_Template` as `NewProblem`.
-    
+
     2. Follow the example `src/TestProblem/Hydro/Plummer/FB_Plummer.cpp` to edit
        `FB_Init_NewProblem()`, `FB_End_NewProblem()`, and `FB_NewProblem()`.
 

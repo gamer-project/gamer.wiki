@@ -28,7 +28,7 @@ Follow the steps below to define your EoS when
 [[adding a new simulation | Adding-New-Simulations]] named `NewProblem`.
 
 1. Go to the new test problem folder and copy the EoS template.
-   
+
     ```bash
     cd src/TestProblem/Hydro/NewProblem
     cp ../../../EoS/User_Template/CPU_EoS_User_Template.cpp CPU_EoS_NewProblem.cpp
@@ -38,7 +38,7 @@ Follow the steps below to define your EoS when
 2. Edit the EoS source file `CPU_EoS_NewProblem.cpp`.
     1. Rename `User_Template` as `NewProblem`. For example, with the `vim` editor
 you can do `%s/User_Template/NewProblem/g` in the command line mode.
-    
+
     2. [Optional] Set the auxiliary array `AuxArray[]` in `void EoS_SetAuxArray_NewProblem()`.
 This array must be constant across the simulation period and domain and will be passed to
 all EoS conversion functions (see below) automatically. The array size is set by `EOS_NAUX_MAX`
