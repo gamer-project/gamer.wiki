@@ -49,13 +49,13 @@
 ![OptimisationProblem](https://github.com/gamer-project/gamer/assets/6187378/bf8ecfc5-174c-43f6-8684-2fbcfb462dc1)
 - This approach gives excellent periodic extension up to arbitrary precision with the right choice of hyperparameters.
 ![FourierExtension](https://github.com/gamer-project/gamer/assets/6187378/4c55a306-a573-4966-aa11-14311f64f20e)
+(Figure taken from [Mark Lyon's PhD thesis](https://thesis.library.caltech.edu/2992/), DOI: 10.7907/3FFW-GK56) 
 - **Drawback**: Cost for SVD of $n\times m$ matrix $\mathcal{O}(\min(m, n)^2 \cdot \max(m, n))$.
 - How to make SVD extensions efficient?
 - Key idea: Use **linearity** of optimisation problem.
 - Expand a non-periodic function in terms of a suitable basis at the left and right boundaries.
 - Compute SVD extensions (orange) of basis functions (blue) (left: constant polynomials, center: linear polynomial, right: quadratic polynomial).
 ![Extensions](https://github.com/gamer-project/gamer/assets/6187378/2662f3ef-dd0b-4d84-8a06-d8cf41d4b2a0)
-(Figure taken from [Mark Lyon's PhD thesis](https://thesis.library.caltech.edu/2992/), DOI: 10.7907/3FFW-GK56) 
 - Express periodic extension as a suitable linear combination of SVD basis functions at the left and right boundaries.
 ![Boundary](https://github.com/gamer-project/gamer/assets/6187378/2f4faa42-0aa0-4057-aba8-67d0ef1a5e24)
 ![ApplyExtension](https://github.com/gamer-project/gamer/assets/6187378/5c0acbb1-b77d-40ba-ad07-f8b9f052cf12)
