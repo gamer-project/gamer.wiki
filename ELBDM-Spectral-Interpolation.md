@@ -4,14 +4,14 @@ This section provides an overview of the spectral interpolation method in GAMER 
 ## Setup and Configuration
 
 ### Compilation and Runtime Settings
-- **Compile-Time Flag**: Ensure GAMER is compiled with `SUPPORT_SPECTRAL_INT`.
-- **Runtime Parameters**: Set `OPT__FLU_INT_SCHEME` and `OPT__REF_FLU_INT_SCHEME` to `8` for enabling spectral interpolation. Set `INT_SPEC_TABLE_PATH` to the directory containing `interpolation_tables` and `boundary2extension_tables`.
+- **Compile-Time Flag**: Ensure GAMER is compiled with `SUPPORT_SPECTRAL_INT` (or configured with `--spectral_interpolation`).
+- **Runtime Parameters**: Set `OPT__FLU_INT_SCHEME` and `OPT__REF_FLU_INT_SCHEME` to `8` for enabling spectral interpolation. Set `SPEC_INT_TABLE_PATH` to the directory containing `interpolation_tables` and `boundary2extension_tables`.
 
 ### Obtaining Interpolation Tables
 
 #### Downloading Interpolation Tables
 
-- **Script**: Use `download_spectral_interpolation_tables.sh` located in `example\test_problem\ELBDM\LSS_Hybrid`
+- **Script**: Use `download_spectral_interpolation_tables.sh` located in `example/test_problem/ELBDM/LSS_Hybrid`.
 
 #### Generating Interpolation Tables
 
@@ -27,7 +27,7 @@ This section provides an overview of the spectral interpolation method in GAMER 
 
 ### Disadvantages
 - **Non-conservative and Non-monotonic**: Interpolation results may not always preserve these properties.
-- **Computationally Intensive**: Spectral interpolation is slower than polynomial interpolation with a local stencil (i.e. interpolation options `1=MinMod-3D, 2=MinMod-1D, 3=vanLeer, 4=CQuad, 5=Quad, 6=CQuar, 7=Quar`)
+- **Computationally Intensive**: Spectral interpolation is slower than polynomial interpolation with a local stencil (i.e. interpolation options `1=MinMod-3D, 2=MinMod-1D, 3=vanLeer, 4=CQuad, 5=Quad, 6=CQuar, 7=Quar`).
 
 ## Known issues
 
@@ -38,13 +38,13 @@ This section provides an overview of the spectral interpolation method in GAMER 
 - **Proposed Solution**: A preliminary solution involves applying a density floor when preparing density ghost zones in `Flu_Prepare()`. This adjustment could prevent the generation of negative density values during spectral interpolation. Further details and implementation suggestions can be found in the related GitHub comment thread.
 
 #### Recommendations for Users
-- Users encountering similar issues or observing unexpected results in density and flux calculations should use GAMER's other more reliable interpolation algorithms (i.e. `6=CQuar` (conservative quartic interpolation)) .
+- Users encountering similar issues or observing unexpected results in density and flux calculations should use GAMER's other more reliable interpolation algorithms (i.e. `6=CQuar` (conservative quartic interpolation)).
 
 
 ## Implementation Details of the Spectral Interpolation Algorithm
 
 ### Overview
-- The spectral interpolation method in GAMER is implemented through a Gram-Fourier continuation algorithm in the Jupyter notebook `GramFE.ipynb`, located in `tool/table_maker/GramFE`. The basic idea is to find a periodic extension of a given the interpolant. This periodic function can then be interpolated using a DFT. This interpolation is not monotonic and not conservative, but highly accurate.
+- The spectral interpolation method in GAMER is implemented through a Gram-Fourier continuation algorithm in the Jupyter notebook `GramFE.ipynb`, located in `tool/table_maker/GramFE`. The basic idea is to find a periodic extension of a given interpolant. This periodic function can then be interpolated using a DFT. This interpolation is not monotonic and not conservative, but highly accurate.
 ### Algorithm References
 - Lyon and Bruno's Original Work:
   - [Journal of Computational Physics, 2009](https://doi.org/10.1016/j.jcp.2009.11.020)
@@ -69,24 +69,26 @@ The Python code generates two types of tables essential for the spectral interpo
 - **Runtime Computation**: For large inputs, the extension and DFTs are computed at runtime using the FFT algorithm.
 - **Table Utilization**: The tables `%ld_%ld_%d_%d.bin` are used, where `nd`, `m`, `Gamma`, `g` represent the table parameters. By applying these tables to the boundary data (size `2 * m`), an extension of size `nd` is produced.
 - **Adaptive Size Selection**: The size `nd` is adaptively chosen during runtime to optimize the FFT algorithm's performance, favoring sizes with small prime factorizations.
-- **Matrix and FFT Operations**: The interpolation involves `2 * m * m` matrix operations and an additional `O(N log N)` operations for the FFT, managed by the FFTW library.
+- **Matrix and FFT Operations**: The interpolation involves `2 * m * m` matrix operations and additional `O(N log N)` operations for the FFT, managed by the FFTW library.
 
 #### Accuracy Considerations
 - **Determining Factors**: The interpolation's accuracy heavily depends on the quality of the periodic extension.
 - **Optimal Parameters**: Parameters `Gamma = 150`, `g = 63`, `nd = 32`, and `m = 8` strike a balance between stability and accuracy.
 - **Artifacts and Behavior**: Higher values of `m` can lead to interpolation artifacts, while lower values might reduce accuracy but result in smoother interpolation.
 
-The following plots show a number of accuracy comparisons between quartic interpolation and the spectral interpolation method:
+The following plots show a number of accuracy comparisons between quartic interpolation and spectral interpolation:
+
 ![exp](https://github.com/hyschive/gamer-fork/assets/6187378/09ec67cb-3362-479c-a901-d212011fcc24)
 ![high-freq](https://github.com/hyschive/gamer-fork/assets/6187378/374cf84f-4dc1-4a09-86f8-47b31c23b05c)
 ![sine](https://github.com/hyschive/gamer-fork/assets/6187378/34e2f303-916b-443a-8e18-097adfbe32ff)
 
-The last function (https://en.wikipedia.org/wiki/Runge%27s_phenomenon) demonstrates that while the high-order boundary polynomials used in the boundary matching of the GramFE algorithm suffer from the Runge phenomenon, for larger N the numerical properties of the algorithm are determined by the plane wave basis and convergence sets in.
+The last function demonstrates that while the high-order boundary polynomials used in the boundary matching of the GramFE algorithm suffer from the [Runge phenomenon](https://en.wikipedia.org/wiki/Runge%27s_phenomenon), for larger N the numerical properties of the algorithm are determined by the plane wave basis and convergence sets in.
 Potentially, the large error of the GramFE method in this case can be remedied by switching to lower-order boundary polynomials for small N at the cost of sacrificing accuracy on more well-behaved functions.
 
 
 
 ## Performance
-The following plots shows a performance comparison between quartic interpolation and the spectral interpolation using matrix multiplication and FFT. It demonstrates that for $N < 30$, the matrix multiplication interpolation is faster.
+The following plots show a performance comparison between quartic interpolation and spectral interpolation using matrix multiplication and FFT. It demonstrates that for $N < 30$, the matrix multiplication interpolation is faster.
+
 ![timing](https://github.com/hyschive/gamer-fork/assets/6187378/1e2f5ecc-8003-45ac-9886-47bb1811ea31)
 
