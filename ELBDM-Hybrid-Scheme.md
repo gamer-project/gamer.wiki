@@ -56,15 +56,15 @@ The configure.py script is the starting point for setting up a simulation. For t
 
 - `ELBDM_FIRST_WAVE_LEVEL` determines on which level the hybrid scheme switches to the wave solver. This level requires careful consideration as it directly impacts the accuracy and performance of your simulation. It must be set based on trial and error. If it is set too low, the hybrid scheme becomes inefficient because a large part of the simulation domain will use the wave solver. If it is set too high, simulation regions with destructive interference tend to be overrefined. See the `LSS_Hybrid` test problem for a rough estimate of how to set this parameter.
 - `OPT__FLAG_INTERFERENCE` must be set in conjunction with the `Input__Flag_Interference` file. It refines fluid levels based on the quantum pressure and should generally be used in all hybrid simulations to ensure that regions where the fluid scheme fails are refined.
-- The `DT__HYBRID_*` parameters control the time-step size based on different aspects of the hybrid solver. Set these to negative for automatic determination, which is recommended unless you have specific requirements. The constants were determined empirically. `DT_HYBRID_VELOCITY` with a value of up to `3.5` has never shown any instability in tests, but is set to `1.0` by default.
+- The `DT__HYBRID_*` parameters control the time-step size based on different aspects of the hybrid solver. Set these to negative for automatic determination, which is recommended unless you have specific requirements. The constants were determined empirically. `DT__HYBRID_VELOCITY` with a value of up to `3.5` has never shown any instability in tests, but is set to `1.0` by default.
 - `OPT__LB_EXCHANGE_FATHER` is crucial for proper load balancing in MPI runs with `ELBDM_MATCH_PHASE` and should always be set to 1 for the hybrid scheme. Its purpose is to ensure that all MPI ranks exchange information about the father patches of physical patches. This is required for backward phase matching in the restriction operation.
-- `ELBDM_MATCH_PHASE` ensures that the phase at the fluid-wave-level transitions is unwrapped during the restriction operation. Alternatively, one could unwrap the phase directly in the fluid solver. The latter approach has the advantage that one could turn off `ELBDM_MATCH_PHASE`  (and `OPT__LB_EXCHANGE_FATHER` in MPI runs), but has the disadvantage that one needs to ensure that the resolution on the fluid solver levels is high enough to resolve 2PI phase jumps.
+- `ELBDM_MATCH_PHASE` ensures that the phase at the fluid-wave-level transitions is unwrapped during the restriction operation. Alternatively, one could unwrap the phase directly in the fluid solver. The latter approach has the advantage that one could turn off `ELBDM_MATCH_PHASE`  (and `OPT__LB_EXCHANGE_FATHER` in MPI runs), but has the disadvantage that one needs to ensure that the resolution on the fluid solver levels is high enough to resolve $2\pi$ phase jumps.
 
 ## Configuring the `Input__Flag_Interference` file
 
 The `Input__Flag_Interference` file is used in GAMER to control when to refine regions with interference within the ELBDM hybrid scheme. This file allows users to specify parameters that determine when and where to apply interference conditions throughout different levels of the simulation.
 
-The Input__Flag_Interference file consists of rows of parameters, each corresponding to a specific level in the simulation. The columns represent different conditions that must be met for interference to be flagged. The parameters are as follows:
+The `Input__Flag_Interference` file consists of rows of parameters, each corresponding to a specific level in the simulation. The columns represent different conditions that must be met for interference to be flagged. The parameters are as follows:
 
     Level: The refinement level in the adaptive mesh at which the parameters will apply.
     QP: The quantum potential threshold for flagging interference.
@@ -82,14 +82,14 @@ An example configuration might look as follows
     ...
     10     0.03     0       1.0          0
 
-In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03, and the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also been observed to be unstable in cosmological simulations.
+In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03 and the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also been observed to be unstable in cosmological simulations.
 
 # Test problems
 The ELBDM hybrid scheme is shipped with a series of dedicated test problems highlighting different features of the hybrid scheme.
 
 ## VortexPairLinear_Hybrid
 
-This test case simulates a pair of vortices moving linearly in a two-dimensional space. It evolves the wave function of the vortices over a fixed period under periodic boundary conditions. The initial setup involves a background wave function with an added periodic component along the x and y axes. If needed, a wave in the z-direction can be added as an option. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices. This test demonstrates refinement using `Input__Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices. By enabling a wave in the z-direction, this test can also be used to verify the properties of the hybrid scheme in a true 3D simulation.
+This test case simulates a pair of vortices moving linearly in a two-dimensional space. It evolves the wave function of the vortices over a fixed period under periodic boundary conditions. The initial setup involves a background wave function with an added periodic component along the x and y axes. If needed, a wave in the z-direction can be added as an option. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices. This test demonstrates refinement using `Input__Flag_Interference` and also demonstrates the $2\pi$ phase jump connecting the two vortices. By enabling a wave in the z-direction, this test can also be used to verify the properties of the hybrid scheme in a true 3D simulation.
 
 Compilation flags:
 
@@ -102,13 +102,13 @@ Characteristics:
     Vortices move linearly with a specific wave function described by given parameters (A, kx, ky, Omega, Phase0).
     If mass conservation is important, it can be ensured by enabling CONSERVE_MASS due to the periodic boundaries.
 
-Run the test case in the default configuration (purely 2D) and plot the density and phase field at the final time using `python plot_slice -s 20 -e 20 -i ./`. The L1 errors are as follows: error of density = $3.89e-02$ and error of phase $1.71e-03$.The result should look as follows:
+Run the test case in the default configuration (purely 2D) and plot the density and phase field at the final time using `python plot_slice -s 20 -e 20 -i ./`. The L1 errors are as follows: error of density = $3.89e-02$ and error of phase $1.71e-03$. The result should look as follows:
 
 ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b52a00b3-944d-498b-b288-510aa1996cc6)
 
 ## VortexPairRotating_Hybrid
 
-This test problem is aimed at simulating a rotating pair of vortices in two dimensions. The boundary conditions for this simulation are based on the analytical solution, and it involves a wave function that is a function of the radial distance and azimuthal angle. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices.  Like the linear vortex pair test, this test demonstrates refinement using `_` and also demonstrates the 2PI phase jump connecting the two vortices.
+This test problem is aimed at simulating a rotating pair of vortices in two dimensions. The boundary conditions for this simulation are based on the analytical solution, and it involves a wave function that is a function of the radial distance and azimuthal angle. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices.  Like the linear vortex pair test, this test demonstrates refinement using `Input__Flag_Interference` and also demonstrates the $2\pi$ phase jump connecting the two vortices.
 
 Compilation flags:
 
@@ -121,13 +121,13 @@ Characteristics:
     The wave function is described in polar coordinates and evolves over time.
     This simulation references the work of Tzihong Chiueh and others, which discusses vortex turbulence in the context of linear Schrödinger wave mechanics.
 
-Run the test case in the default configuration (purely 2D) and plot the density and phase field at the final time using `python plot_slice -s 9 -e 9 -i ./`. The L1 errors are as follows: error of density = $9.57e-02$ and error of phase $8.42e-02$.  The result should look as follows:
+Run the test case in the default configuration (purely 2D) and plot the density and phase field at the final time using `python plot_slice -s 9 -e 9 -i ./`. The L1 errors are as follows: error of density = $9.57e-02$ and error of phase $8.42e-02$. The result should look as follows:
 
 ![Data_000009_z_axis](https://github.com/gamer-project/gamer/assets/6187378/2b54547b-215c-4b0c-ac1b-6884d801f7ca)
 
 
 
-# Perturbation
+## Perturbation
 
 This simulation investigates the gravitational collapse that can occur in one, two, or three dimensions. The focus is on the evolution of small-amplitude plane waves superimposed on a homogeneous background density, a setup that can help understand the early stages of structure formation in the universe.
 
@@ -140,7 +140,7 @@ Default setup and characteristics:
 
     Designed to study gravitational collapse in multiple dimensions.
     Periodic boundary conditions are used.
-    The hybrid scheme's refinement capabilities are showcased using the Input__Flag_Interference.
+    The hybrid scheme's refinement capabilities are showcased using Input__Flag_Interference.
     Compared to a comoving reference simulation, it supports multi-dimensional collapse without assuming a comoving frame.
 
 Simulation parameters include:
