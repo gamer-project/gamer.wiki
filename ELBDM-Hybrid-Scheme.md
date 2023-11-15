@@ -27,7 +27,7 @@ The wave-based solver in GAMER uses a finite-difference or spectral method to di
 
 In contrast to wave simulations, simulations of the fluid formulation do not need to resolve the de Broglie wavelength to correctly capture large-scale dynamics. In fact, they even allow the adoption of a Lagrangian picture via smoothed-particle hydrodynamics methods incorporating the quantum pressure. The possible simulation volumes are much closer to those attainable in traditional $N$-body and smoothed-particle hydrodynamics approaches for CDM. Their biggest drawback, however, is that they fail to correctly resolve regions of interference because the quantum pressure is ill-defined in regions of vanishing density. Therefore, fluid simulations of the SPS are generally not trustworthy on small scales.
 
-The ELBDM hybrid scheme solves the fluid formulation of the SPS on a coarse grid on large-scales and the wave formulation on a refined grid on small scales thereby combining the advantages of both approaches: The coarse grid on large scales need not resolve the de Broglie wavelength while the wave formulation on small scales correctly describes interference effects.
+The ELBDM hybrid scheme solves the fluid formulation of the SPS on a coarse grid on large scales and the wave formulation on a refined grid on small scales thereby combining the advantages of both approaches: The coarse grid on large scales need not resolve the de Broglie wavelength while the wave formulation on small scales correctly describes interference effects.
 
 ## Use cases
 The hybrid scheme is particularly suited for cosmological simulations where a significant part of the simulation domain features a smooth density field and high infall velocities.
@@ -50,21 +50,21 @@ The configure.py script is the starting point for setting up a simulation. For t
     - `HYBRID_FROMM`: Second-order Fromm scheme. It has no limiter but can be unstable.
     - `HYBRID_MUSCL`: Second-order MUSCL scheme. It includes a limiter, balancing accuracy and stability.
 
-    For zoom-in and fluid-only simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regions may become unstable otherwise. For       fully refined simulations use `--hybrid_scheme HYBRID_FROMM` since it is slightly faster and more accurate than `HYBRID_MUSCL`. In case you encounter instabilities, test the more diffusive, first-order scheme `--hybrid_scheme HYBRID_UPWIND`.
+    For zoom-in and fluid-only simulations, use `--hybrid_scheme HYBRID_MUSCL` since unrefined regions may become unstable otherwise. For fully refined simulations use `--hybrid_scheme HYBRID_FROMM` since it is slightly faster and more accurate than `HYBRID_MUSCL`. In case you encounter instabilities, test the more diffusive, first-order scheme `--hybrid_scheme HYBRID_UPWIND`.
 
-## Configuring the `Input_Parameter` file
+## Configuring the `Input__Parameter` file
 
-- `ELBDM_FIRST_WAVE_LEVEL` determines on which level the hybrid scheme switches to the wave solver. This level requires careful consideration as it directly impacts the accuracy and performance of your simulation. It must be set based on trial and error. If it is set too low, the hybrid scheme becomes inefficient because a large part of simulation domain will use the wave solver. If it is set too high, simulation regions with destructive interference tend to be overrefined. See the `LSS_Hybrid` test problem for a rough estimate of how to set this parameter.
+- `ELBDM_FIRST_WAVE_LEVEL` determines on which level the hybrid scheme switches to the wave solver. This level requires careful consideration as it directly impacts the accuracy and performance of your simulation. It must be set based on trial and error. If it is set too low, the hybrid scheme becomes inefficient because a large part of the simulation domain will use the wave solver. If it is set too high, simulation regions with destructive interference tend to be overrefined. See the `LSS_Hybrid` test problem for a rough estimate of how to set this parameter.
 - `OPT__FLAG_INTERFERENCE` must be set in conjunction with the `Input__Flag_Interference` file. It refines fluid levels based on the quantum pressure and should generally be used in all hybrid simulations to ensure that regions where the fluid scheme fails are refined.
 - The `DT__HYBRID_*` parameters control the time-step size based on different aspects of the hybrid solver. Set these to negative for automatic determination, which is recommended unless you have specific requirements. The constants were determined empirically. `DT_HYBRID_VELOCITY` with a value of up to `3.5` has never shown any instability in tests, but is set to `1.0` by default.
 - `OPT__LB_EXCHANGE_FATHER` is crucial for proper load balancing in MPI runs with `ELBDM_MATCH_PHASE` and should always be set to 1 for the hybrid scheme. Its purpose is to ensure that all MPI ranks exchange information about the father patches of physical patches. This is required for backward phase matching in the restriction operation.
-- `ELBDM_MATCH_PHASE` ensures that the phase at the fluid-wave-level transitions is unwrapped during the restriction operation. Alternatively, one could unwrap the phase in directly in the fluid solver. The latter approach has the advantage that one could turn off `ELBDM_MATCH_PHASE`  (and `OPT__LB_EXCHANGE_FATHER` in MPI runs), but has the disadvantage that one needs to ensure that the resolution on the fluid solver levels is high enough to resolve 2PI phase jumps.
+- `ELBDM_MATCH_PHASE` ensures that the phase at the fluid-wave-level transitions is unwrapped during the restriction operation. Alternatively, one could unwrap the phase directly in the fluid solver. The latter approach has the advantage that one could turn off `ELBDM_MATCH_PHASE`  (and `OPT__LB_EXCHANGE_FATHER` in MPI runs), but has the disadvantage that one needs to ensure that the resolution on the fluid solver levels is high enough to resolve 2PI phase jumps.
 
-## Configuring the `Input_Flag_Interference` file
+## Configuring the `Input__Flag_Interference` file
 
-The `Input_Flag_Interference` file is used in GAMER to control when to refine regions with interference within the ELBDM hybrid scheme. This file allows users to specify parameters that determine when and where to apply interference conditions throughout different levels of the simulation.
+The `Input__Flag_Interference` file is used in GAMER to control when to refine regions with interference within the ELBDM hybrid scheme. This file allows users to specify parameters that determine when and where to apply interference conditions throughout different levels of the simulation.
 
-The Input_Flag_Interference file consists of rows of parameters, each corresponding to a specific level in the simulation. The columns represent different conditions that must be met for interference to be flagged. The parameters are as follows:
+The Input__Flag_Interference file consists of rows of parameters, each corresponding to a specific level in the simulation. The columns represent different conditions that must be met for interference to be flagged. The parameters are as follows:
 
     Level: The refinement level in the adaptive mesh at which the parameters will apply.
     QP: The quantum potential threshold for flagging interference.
@@ -82,14 +82,14 @@ An example configuration might look as follows
     ...
     10     0.03     0       1.0          0
 
-In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03, and the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also observed to be unstable in cosmological simulations.
+In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03, and the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also been observed to be unstable in cosmological simulations.
 
 # Test problems
 The ELBDM hybrid scheme is shipped with a series of dedicated test problems highlighting different features of the hybrid scheme.
 
 ## VortexPairLinear_Hybrid
 
-This test case simulates a pair of vortices moving linearly in a two-dimensional space. It evolves the wave function of the vortices over a fixed period under periodic boundary conditions. The initial setup involves a background wave function with an added periodic component along the x and y axes. If needed, a wave in the z-direction can be added as an option. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices. This test demonstrates refinement using `Input_Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices. By enabling a wave in the z-direction, this test can also be used to verify the properties of the hybrid scheme in a true 3D simulation.
+This test case simulates a pair of vortices moving linearly in a two-dimensional space. It evolves the wave function of the vortices over a fixed period under periodic boundary conditions. The initial setup involves a background wave function with an added periodic component along the x and y axes. If needed, a wave in the z-direction can be added as an option. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices. This test demonstrates refinement using `Input__Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices. By enabling a wave in the z-direction, this test can also be used to verify the properties of the hybrid scheme in a true 3D simulation.
 
 Compilation flags:
 
@@ -102,13 +102,13 @@ Characteristics:
     Vortices move linearly with a specific wave function described by given parameters (A, kx, ky, Omega, Phase0).
     If mass conservation is important, it can be ensured by enabling CONSERVE_MASS due to the periodic boundaries.
 
-Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`. The L1 errors are as follows: error of density = $3.89e-02$ and error of phase $1.71e-03$.The result should look as follows:
+Run the test case in the default configuration (purely 2D) and plot the density and phase field at the final time using `python plot_slice -s 20 -e 20 -i ./`. The L1 errors are as follows: error of density = $3.89e-02$ and error of phase $1.71e-03$.The result should look as follows:
 
 ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/b52a00b3-944d-498b-b288-510aa1996cc6)
 
 ## VortexPairRotating_Hybrid
 
-This test problem is aimed at simulating a rotating pair of vortices in two dimensions. The boundary conditions for this simulation are based on the analytical solution, and it involves a wave function that is a function of the radial distance and azimuthal angle. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices.  Like the linear vortex pair test, this test demonstrates refinement using `Input_Flag_Interference` and also demonstrates the 2PI phase jump connecting the two vortices.
+This test problem is aimed at simulating a rotating pair of vortices in two dimensions. The boundary conditions for this simulation are based on the analytical solution, and it involves a wave function that is a function of the radial distance and azimuthal angle. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices.  Like the linear vortex pair test, this test demonstrates refinement using `_` and also demonstrates the 2PI phase jump connecting the two vortices.
 
 Compilation flags:
 
@@ -121,7 +121,7 @@ Characteristics:
     The wave function is described in polar coordinates and evolves over time.
     This simulation references the work of Tzihong Chiueh and others, which discusses vortex turbulence in the context of linear Schrödinger wave mechanics.
 
-Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 9 -e 9 -i ./`. The L1 errors are as follows: error of density = $9.57e-02$ and error of phase $8.42e-02$.  The result should look as follows:
+Run the test case in the default configuration (purely 2D) and plot the density and phase field at the final time using `python plot_slice -s 9 -e 9 -i ./`. The L1 errors are as follows: error of density = $9.57e-02$ and error of phase $8.42e-02$.  The result should look as follows:
 
 ![Data_000009_z_axis](https://github.com/gamer-project/gamer/assets/6187378/2b54547b-215c-4b0c-ac1b-6884d801f7ca)
 
@@ -150,7 +150,7 @@ Simulation parameters include:
     Perturbation_N: Number of Fourier modes in the perturbation, with a maximum of 4.
     Perturbation_NDim: Dimensionality of the problem, with unused dimensions set to zero amplitude.
 
-Run the test case in the default configuration (purely 2D) and plot the density and phase field at final time using `python plot_slice -s 20 -e 20 -i ./`.
+Run the test case in the default configuration (purely 2D) and plot the density and phase field at the final time using `python plot_slice -s 20 -e 20 -i ./`.
 The result should look as follows:
 ![Data_000020_z_axis](https://github.com/gamer-project/gamer/assets/6187378/53d87857-fdce-46ec-b86d-32f36cff5945)
 
@@ -172,7 +172,7 @@ Compilation flags:
 
 Default setup and characteristics:
 
-    Initial conditions can be obtained through provided scripts, which also facilitate the conversion to the hybrid IC format.
+    Initial conditions can be obtained through the provided scripts, which also facilitate the conversion to the hybrid IC format.
     The simulation uses a base-level resolution and transitions between a fluid solver at lower levels to a wave solver at higher refinement levels.
     The resolution is set to strike a balance between performance and accuracy.
     Parameters such as ELBDM_MASS, A_INIT, OMEGA_M0, HUBBLE0, and BOX_SIZE are specified to define the cosmological framework of the simulation.
@@ -193,10 +193,10 @@ $$\Delta \phi(x, t) - 4\pi G a^2 \rho_b(t) \delta(x, t) = 0$$
 This allows the unique reconstruction of the wave function $\psi(x, t)$ without additional computational overhead. At the same time, it leads to what we call the \textit{reverse boundary matching problem} in the following.
 The velocity $v$ can be easily obtained from the wave function via differentiation. Yet, the phase is only determined by the wave function up to a multiple of $2\pi$:
 $$S(x, t) = \arctan\left(\frac{\Im(\psi(x, t))}{\Re(\psi(x, t)}\right).$$
-We must therefore determine the correct phase by requiring continuity at the matching boundary. On a discrete grid, this translates into the requirement that the phase field $S(x, t)$ must not change by more than $2 \pi$ between neighbouring grid points at the matching boundary. In other words, we must resolve the de Broglie wavelength at the matching boundary in order for the reverse boundary matching problem to admit a unique solution. This immediately shows that a useful hybrid scheme based on this approach necessarily requires an AMR-algorithm with at least two refinement levels for the phase equation: An outer refinement level where the grid need not resolve the de Broglie wavelength and an second refinement level where the de Broglie wavelength is resolved and the reverse boundary matching problem has a unique solution.
+We must therefore determine the correct phase by requiring continuity at the matching boundary. On a discrete grid, this translates into the requirement that the phase field $S(x, t)$ must not change by more than $2 \pi$ between neighbouring grid points at the matching boundary. In other words, we must resolve the de Broglie wavelength at the matching boundary in order for the reverse boundary matching problem to admit a unique solution. This immediately shows that a useful hybrid scheme based on this approach necessarily requires an AMR algorithm with at least two refinement levels for the phase equation: An outer refinement level where the grids need not resolve the de Broglie wavelength and a second refinement level where the de Broglie wavelength is resolved and the reverse boundary matching problem has a unique solution.
 
 ## Implementation
-We evolve the continuity equation using a first-order upwind scheme (`HYBRID_UPWIND`), the second-order Fromm scheme without limiter (`HYBRID_FROMM`) or a MUSCL scheme with linear subgrid model together with the van Albada limiter (`HYBRID_MUSCL`). As for the HJ scheme, we use a finite difference scheme. The convection term is discretised via the Sethian-Osher flux. The velocities at the cell faces are then computed as regular finite differences. We treat the cell averages $\bar{\rho}$ in the finite volume scheme as point values $\rho$ in the discretisation of the quantum pressure term. Technically, we use the MUSCL scheme as conservative finite difference method and not as finite volume scheme. This has the consequence that the maximum order of accuracy we can reach with the linear subgrid MUSCL scheme is second order. The quantum pressure term is discretised as
+We evolve the continuity equation using a first-order upwind scheme (`HYBRID_UPWIND`), the second-order Fromm scheme without limiter (`HYBRID_FROMM`) or a MUSCL scheme with a linear subgrid model together with the van Albada limiter (`HYBRID_MUSCL`). As for the HJ scheme, we use a finite difference scheme. The convection term is discretised via the Sethian-Osher flux. The velocities at the cell faces are then computed as regular finite differences. We treat the cell averages $\bar{\rho}$ in the finite volume scheme as point values $\rho$ in the discretisation of the quantum pressure term. Technically, we use the MUSCL scheme as a conservative finite-difference method and not as a finite volume scheme. This has the consequence that the maximum order of accuracy we can reach with the linear subgrid MUSCL scheme is second order. The quantum pressure term is discretised as
 $$\frac{\Delta \sqrt{\rho}}{\sqrt{\rho}} = \left(\frac{1}{2} \Delta \log(\rho) + \frac{1}{4} \left(\nabla \log(\rho)\right)^2\right)$$
 with second-order central finite differences for both the gradient operator and the Laplacian.
 The resulting semi-discrete scheme is discretised with a third-order RK method described. A second-order discretisation also works well, but requires a more stringent CFL condition.
@@ -205,10 +205,10 @@ $$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x \cdot
 where the constants $C_D$ (`DT_HYBRID_CFL`) and $C_K$ (`DT_HYBRID_VELOCITY`) were determined empirically.
 
 ## Stability
-While the fluid scheme has been observed to be stable in fluid-only runs, hybrid runs pose additional challenges. When vortices form on wave levels, the phase field develops discontinuities and the quantum pressure becomes ill-defined. To handle this case, the fluid scheme implements to additional check
+While the fluid scheme has been observed to be stable in fluid-only runs, hybrid runs pose additional challenges. When vortices form on wave levels, the phase field develops discontinuities and the quantum pressure becomes ill-defined. To handle this case, the fluid scheme implements the following additional checks.
 - switch to a first-order scheme in time and space in fully refined patches
 - switch to a second-order centered-in-space finite difference scheme wherever the fluid equation produces unphysical data
-This modification to the fluid scheme is work in progress and must be modified if it proves to be unstable in production runs.
+This modification to the fluid scheme is work-in-progress and must be modified if it proves to be unstable in production runs.
 
 # Known Issues in the Hybrid Scheme
 
@@ -241,4 +241,4 @@ This modification to the fluid scheme is work in progress and must be modified i
 
 ## Zoom-In Simulation
 
-- Ensure that transitions at the zoom-in boundary are handled correctly. Currently mismatch between fluid and wave scheme requires using wave scheme outside of zoom-in region
+- Ensure that transitions at the zoom-in boundary are handled correctly. Currently, the mismatch between fluid and wave scheme requires using wave scheme outside of the zoom-in region.
