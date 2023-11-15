@@ -84,7 +84,7 @@ The following plots show a number of accuracy comparisons between quartic interp
 ![runge-function](https://github.com/gamer-project/gamer/assets/6187378/837c1519-1a5b-4425-95f5-8d8f4f9f599b)
 
 The last function demonstrates that while the high-order boundary polynomials used in the boundary matching of the GramFE algorithm suffer from the [Runge phenomenon](https://en.wikipedia.org/wiki/Runge%27s_phenomenon), for larger N the numerical properties of the algorithm are determined by the plane wave basis and convergence sets in.
-Potentially, the large error of the GramFE method in this case can be remedied by switching to lower-order boundary polynomials for small N at the cost of sacrificing accuracy on more well-behaved functions.
+Potentially, the large error of the GramFE method in this case can be remedied by switching to lower-order boundary polynomials for small N at the cost of sacrificing accuracy for more well-behaved functions.
 
 
 
