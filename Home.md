@@ -7,12 +7,12 @@ parallel scalability and supports a rich set of physics modules.
 
 ### Physics Modules
 * Hydrodynamics
-* [Special relativistic hydrodynamics](https://arxiv.org/abs/2012.11130)
 * [Magnetohydrodynamics](https://arxiv.org/abs/1804.03479)
 * Self-gravity and external gravity
 * Particles
 * Chemistry and radiative processes with [GRACKLE](http://grackle.readthedocs.io/en/latest/index.html)
 * General equation of state
+* Cosmic rays with anisotropic diffusion
 
 ### Other Features
 * Adaptive mesh refinement
@@ -23,10 +23,12 @@ parallel scalability and supports a rich set of physics modules.
 * [HDF5](https://support.hdfgroup.org/HDF5) output
 * Data analysis with [yt](http://yt-project.org)
 * In situ Python analysis with [libyt](https://github.com/yt-project/libyt)
+* Source-term interface
+* Feedback interface
 
 ### Upcoming Physics and Features
 * [Wave dark matter (&psi;DM)](http://www.nature.com/nphys/journal/v10/n7/covers/index.html)
-* Non-Cartesian coordinates
+* [Special relativistic hydrodynamics](https://arxiv.org/abs/2012.11130)
 
 ### Need Helps?
 * Project leader: Hsi-Yu Schive (hyschive@phys.ntu.edu.tw)
