@@ -25,9 +25,9 @@ The relative mass conservation error at $z=0$ with spectral interpolation on is 
 
 The wave-based solver in GAMER uses a finite-difference or spectral method to discretise the Schrödinger equation.  The drawback of solving the wave formulation is the need to resolve the de Broglie wavelength of the matter wave even in regions where the density is low and smooth. The reason is that the velocity is related to the gradient of the phase of the wave function, i.e. a given velocity translates into a phase that varies on the scale of the de Broglie wavelength $\lambda_{dB} = \frac{2\pi}{m v}$.  If the latter is not resolved, the velocity field is not represented correctly. This is in contrast to conventional CDM simulations with AMR that only require higher spatial resolution in regions with higher density. In an FDM simulation with $m = 10^{-22}$ eV and a velocity of $v = 100$ km/s, the de Broglie wavelength $\lambda_{dB} \sim 1.2$ kpc is much smaller than the box size required for a large cosmological simulation. Because of their high computational demands, existing wave simulations are therefore usually limited to small box sizes.
 
-In contrast to wave simulations, simulations of the fluid formulation do not need to resolve the de Broglie wavelength to correctly capture large-scale dynamics. In fact, they even allow the adoption of a Lagrangian picture via smoothed-particle hydrodynamics methods incorporating the quantum pressure. The possible simulation volumes are much closer to those attainable in traditional $N$-body and smoothed-particle hydrodynamics approaches for CDM. Their biggest drawback, however, is that they fail to correctly resolve regions of interference because the quantum pressure is ill-defined in regions of vanishing density. Therefore, fluid simulations of the SPS are generally not trustworthy on small scales.
+In contrast to wave simulations, simulations of the fluid formulation do not need to resolve the de Broglie wavelength to correctly capture large-scale dynamics. In fact, they even allow the adoption of a Lagrangian picture via smoothed-particle hydrodynamics methods incorporating the quantum pressure. The possible simulation volumes are much closer to those attainable in traditional $N$-body and smoothed-particle hydrodynamics approaches for CDM. Their biggest drawback, however, is that they fail to correctly resolve regions of interference because the quantum pressure is ill-defined in regions of vanishing density. Therefore, fluid simulations of the Schrödinger-Poisson equations are generally not trustworthy on small scales.
 
-The ELBDM hybrid scheme solves the fluid formulation of the SPS on a coarse grid on large scales and the wave formulation on a refined grid on small scales thereby combining the advantages of both approaches: The coarse grid on large scales need not resolve the de Broglie wavelength while the wave formulation on small scales correctly describes interference effects.
+The ELBDM hybrid scheme solves the fluid formulation of the Schrödinger-Poisson equations on a coarse grid on large scales and the wave formulation on a refined grid on small scales thereby combining the advantages of both approaches: The coarse grid on large scales need not resolve the de Broglie wavelength while the wave formulation on small scales correctly describes interference effects.
 
 ## Use cases
 The hybrid scheme is particularly suited for cosmological simulations where a significant part of the simulation domain features a smooth density field and high infall velocities.
@@ -82,7 +82,7 @@ An example configuration might look as follows
     ...
     10     0.03     0       1.0          0
 
-In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03 and the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also been observed to be unstable in cosmological simulations.
+In the above configuration, for all levels from 0 to 10, the simulation will flag interference when the quantum potential exceeds 0.03 or the phase Laplacian is at least 1.0, regardless of density and not exclusively at wave function extrema. The thresholds were determined empirically. Raising the Density parameter prevents refinement in low-density regions, but can make the scheme unstable. Setting `OnlyAtExtrema = 1` has also been observed to be unstable in cosmological simulations.
 
 # Test problems
 The ELBDM hybrid scheme is shipped with a series of dedicated test problems highlighting different features of the hybrid scheme.
@@ -90,11 +90,6 @@ The ELBDM hybrid scheme is shipped with a series of dedicated test problems high
 ## VortexPairLinear_Hybrid
 
 This test case simulates a pair of vortices moving linearly in a two-dimensional space. It evolves the wave function of the vortices over a fixed period under periodic boundary conditions. The initial setup involves a background wave function with an added periodic component along the x and y axes. If needed, a wave in the z-direction can be added as an option. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices. This test demonstrates refinement using `Input__Flag_Interference` and also demonstrates the $2\pi$ phase jump connecting the two vortices. By enabling a wave in the z-direction, this test can also be used to verify the properties of the hybrid scheme in a true 3D simulation.
-
-Compilation flags:
-
-    Enable: MODEL=ELBDM, ELBDM_SCHEME=ELBDM_HYBRID
-    Disable: GRAVITY, PARTICLE
 
 Characteristics:
 
@@ -109,11 +104,6 @@ Run the test case in the default configuration (purely 2D) and plot the density 
 ## VortexPairRotating_Hybrid
 
 This test problem is aimed at simulating a rotating pair of vortices in two dimensions. The boundary conditions for this simulation are based on the analytical solution, and it involves a wave function that is a function of the radial distance and azimuthal angle. The fluid scheme is used on level 0 and the wave scheme is used on level 1 close to the vortices.  Like the linear vortex pair test, this test demonstrates refinement using `Input__Flag_Interference` and also demonstrates the $2\pi$ phase jump connecting the two vortices.
-
-Compilation flags:
-
-    Enable: MODEL=ELBDM, ELBDM_SCHEME=HYBRID
-    Disable: GRAVITY, PARTICLE
 
 Characteristics:
 
@@ -130,11 +120,6 @@ Run the test case in the default configuration (purely 2D) and plot the density 
 ## Perturbation
 
 This simulation investigates the gravitational collapse that can occur in one, two, or three dimensions. The focus is on the evolution of small-amplitude plane waves superimposed on a homogeneous background density, a setup that can help understand the early stages of structure formation in the universe.
-
-Compilation flags:
-
-    Enable: MODEL=ELBDM, HYBRID, GRAVITY
-    Disable: PARTICLE, COMOVING
 
 Default setup and characteristics:
 
@@ -165,10 +150,6 @@ It is obvious that the two disagree. This is confirmed by plotting the respectiv
 
 ## LSS_Hybrid
 This simulation is aimed at modeling cosmological large-scale structures using the hybrid scheme. The test problem is comprehensive, including scripts for setting up initial conditions (IC), converting wave IC to hybrid IC, and providing information on resolution and computational details relevant to the cosmological context.
-Compilation flags:
-
-    Enable: MODEL=ELBDM, ELBDM_SCHEME=ELBDM_HYBRID, GRAVITY, COMOVING
-    Disable: PARTICLE
 
 Default setup and characteristics:
 
@@ -180,7 +161,7 @@ Default setup and characteristics:
 For more detailed information see the `README` file of the test problem and for reference plots, see the quick start section.
 
 # The algorithm
-The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the SPS.
+The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the Schrödinger-Poisson equations.
 The Madelung transform
 $$\psi(x, t) \equiv \sqrt{\frac{\rho(x, t)}{m}} e^{i S(x, t)}$$
 splits the wave function up into its norm and its phase. We then take the gradient of the phase to derive the velocity:
@@ -219,7 +200,7 @@ This modification to the fluid scheme is work-in-progress and must be modified i
 
 ## Sudden Overrefinement
 
-- **Issue**: Non-reproducible overrefinement, similar to what occurs in the heavy halo case, still occurs without clear cause.
+- **Issue**: Non-reproducible overrefinement, similar to what occurs in the heavy halo case, still occurs without clear cause. See [this Slack thread](https://calab-ntu.slack.com/archives/C02JV33GF5Y/p1695378046587619) for more information. 
 
 ## Spurious Halos
 
@@ -227,7 +208,7 @@ This modification to the fluid scheme is work-in-progress and must be modified i
 - Insufficient resolution in the wave region.
 - Too large a value for `QP` in the QP refinement criterion.
 - Use of monotonic interpolation which may not capture the complexity of wave functions.
-- Interpolation in low-resolution regions leading to incorrect density estimations.
+- Interpolation in low-resolution regions.
 - Phase interpolation errors, particularly in regions with complex interference patterns.
 
 ## Detecting Fluid Scheme Failures
