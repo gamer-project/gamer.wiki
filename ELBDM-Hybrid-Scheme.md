@@ -182,7 +182,7 @@ For more detailed information see the `README` file of the test problem and for 
 # The algorithm
 The crucial issue in developing a hybrid code combining a fluid solver with a wave solver lies in reconstructing the wave function from the Madelung formulation of the SPS.
 The Madelung transform
-$$\psi(x, t) \equiv \sqrt{\frac{\rho(x, t)}{m}} e^{i S(x, t)}.$$
+$$\psi(x, t) \equiv \sqrt{\frac{\rho(x, t)}{m}} e^{i S(x, t)}$$
 splits the wave function up into its norm and its phase. We then take the gradient of the phase to derive the velocity:
 $$v = \frac{\hbar}{m a}\nabla S.$$
 
@@ -190,7 +190,7 @@ It is clear that the wave function can be locally reconstructed from the density
 $$\partial_t  \rho + 3 H \rho + \frac{1}{a} \nabla \cdot \left(\rho \frac{\hbar}{ma} \nabla S\right)  = 0$$
 $$\partial_t S + H S + \frac{\hbar}{2m a^2}  \left(\nabla S\right)^2 + \frac{m}{\hbar} \phi + \frac{m}{\hbar a^2} Q_P = 0 $$
 $$\Delta \phi(x, t) - 4\pi G a^2 \rho_b(t) \delta(x, t) = 0$$
-This allows the unique reconstruction of the wave function $\psi(x, t)$ without additional computational overhead. At the same time, it leads to what we call the \textit{reverse boundary matching problem} in the following.
+This allows the unique reconstruction of the wave function $\psi(x, t)$ without additional computational overhead. At the same time, it leads to what we call the _reverse boundary matching problem_ in the following.
 The velocity $v$ can be easily obtained from the wave function via differentiation. Yet, the phase is only determined by the wave function up to a multiple of $2\pi$:
 $$S(x, t) = \arctan\left(\frac{\Im(\psi(x, t))}{\Re(\psi(x, t)}\right).$$
 We must therefore determine the correct phase by requiring continuity at the matching boundary. On a discrete grid, this translates into the requirement that the phase field $S(x, t)$ must not change by more than $2 \pi$ between neighbouring grid points at the matching boundary. In other words, we must resolve the de Broglie wavelength at the matching boundary in order for the reverse boundary matching problem to admit a unique solution. This immediately shows that a useful hybrid scheme based on this approach necessarily requires an AMR algorithm with at least two refinement levels for the phase equation: An outer refinement level where the grids need not resolve the de Broglie wavelength and a second refinement level where the de Broglie wavelength is resolved and the reverse boundary matching problem has a unique solution.
@@ -199,15 +199,15 @@ We must therefore determine the correct phase by requiring continuity at the mat
 We evolve the continuity equation using a first-order upwind scheme (`HYBRID_UPWIND`), the second-order Fromm scheme without limiter (`HYBRID_FROMM`) or a MUSCL scheme with a linear subgrid model together with the van Albada limiter (`HYBRID_MUSCL`). As for the HJ scheme, we use a finite difference scheme. The convection term is discretised via the Sethian-Osher flux. The velocities at the cell faces are then computed as regular finite differences. We treat the cell averages $\bar{\rho}$ in the finite volume scheme as point values $\rho$ in the discretisation of the quantum pressure term. Technically, we use the MUSCL scheme as a conservative finite-difference method and not as a finite volume scheme. This has the consequence that the maximum order of accuracy we can reach with the linear subgrid MUSCL scheme is second order. The quantum pressure term is discretised as
 $$\frac{\Delta \sqrt{\rho}}{\sqrt{\rho}} = \left(\frac{1}{2} \Delta \log(\rho) + \frac{1}{4} \left(\nabla \log(\rho)\right)^2\right)$$
 with second-order central finite differences for both the gradient operator and the Laplacian.
-The resulting semi-discrete scheme is discretised with a third-order RK method described. A second-order discretisation also works well, but requires a more stringent CFL condition.
+The resulting semi-discrete scheme is discretised with a third-order RK method. A second-order discretisation also works well, but requires a more stringent CFL condition.
 The combined scheme requires the CFL conditions
 $$\Delta \tau \leq  \min\left[C_D \frac{m}{\hbar} \Delta x^2, C_K \Delta x \cdot m \left(2 \hbar \sum_{i=1}^3{|\partial_i S|}\right)^2\right]$$
-where the constants $C_D$ (`DT_HYBRID_CFL`) and $C_K$ (`DT_HYBRID_VELOCITY`) were determined empirically.
+where the constants $C_D$ (`DT__HYBRID_CFL`) and $C_K$ (`DT__HYBRID_VELOCITY`) were determined empirically.
 
 ## Stability
 While the fluid scheme has been observed to be stable in fluid-only runs, hybrid runs pose additional challenges. When vortices form on wave levels, the phase field develops discontinuities and the quantum pressure becomes ill-defined. To handle this case, the fluid scheme implements the following additional checks.
 - switch to a first-order scheme in time and space in fully refined patches
-- switch to a second-order centered-in-space finite difference scheme wherever the fluid equation produces unphysical data
+- switch to a second-order centered-in-space finite difference scheme wherever the fluid equation produces unphysical data.
 This modification to the fluid scheme is work-in-progress and must be modified if it proves to be unstable in production runs.
 
 # Known Issues in the Hybrid Scheme
@@ -241,4 +241,4 @@ This modification to the fluid scheme is work-in-progress and must be modified i
 
 ## Zoom-In Simulation
 
-- Ensure that transitions at the zoom-in boundary are handled correctly. Currently, the mismatch between fluid and wave scheme requires using wave scheme outside of the zoom-in region.
+- Ensure that transitions at the zoom-in boundary are handled correctly. Currently, the mismatch between fluid and wave schemes requires using the wave scheme outside of the zoom-in region.
