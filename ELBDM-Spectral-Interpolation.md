@@ -30,17 +30,17 @@ This section provides an overview of the spectral interpolation method in GAMER 
 - **Computationally Intensive**: Spectral interpolation is slower than polynomial interpolation with a local stencil (i.e. interpolation options `1=MinMod-3D, 2=MinMod-1D, 3=vanLeer, 4=CQuad, 5=Quad, 6=CQuar, 7=Quar`).
 
 ## Testing the Spectral Interpolation Algorithm
-Different algorithms in GAMER introduce discretisation errors for an ELBDM run
+Different algorithms in GAMER introduce different discretisation errors:
 - numerical PDE solvers
 - interpolation (new patches during refinement and ghost boundaries for neighbouring patches on different AMR levels)
 - time interpolation for flexible time-steps (first-order) 
 - restriction operation (first-order) 
-- flux fixup operation to ensure mass conservation
+- flux-fixup operation to ensure mass conservation
 
 ### Minimising errors
 
 To minimise these errors and measure the performance of different interpolation algorithms, you may consider the following settings
-- use one of the vortex pair test problems 
+- Use vortex pair test problems 
 - **Compile time parameters**: `ELBDM_SCHEME=ELBDM_WAVE`, `WAVE_SCHEME=WAVE_GRAMFE` and `GRAMFE_SCHEME == GRAMFE_MAMTUL`
 - **Runtime parameters**: Turn `OPT_FIXUP_FLUX`, `OPT_INIT_RESTRICT`, `OPT_FIXUP_RESTRICT`, `OPT_PHASE_INT` off, set `OPT__DT_LEVEL = 1`
 
