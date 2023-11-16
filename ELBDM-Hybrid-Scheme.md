@@ -200,7 +200,7 @@ This modification to the fluid scheme is work-in-progress and must be modified i
 
 ## Sudden Overrefinement
 
-- **Issue**: Non-reproducible overrefinement, similar to what occurs in the heavy halo case, still occurs without clear cause. See [this Slack thread](https://calab-ntu.slack.com/archives/C02JV33GF5Y/p1695378046587619) for more information. 
+- **Issue**: Non-reproducible overrefinement, similar to what occurs in the heavy halo case, still occurs without clear cause. See [this Slack thread](https://calab-ntu.slack.com/archives/C02JV33GF5Y/p1695378046587619) for more information.
 
 ## Spurious Halos
 
