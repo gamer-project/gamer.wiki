@@ -137,7 +137,7 @@ in the input file
 [[Input__Parameter | Runtime-Parameters#input__parameter]].
 The following example uses 4 threads.
 ```
-OMP_NTHREAD      4      # number of OpenMP threads (<=0=auto -> omp_get_max_threads) [-1]
+OMP_NTHREAD      4      # number of OpenMP threads (<=0=auto) [-1]
 ```
 **Caution: all input files `Input__*` must be put in the
 same directory as the executable `gamer`.**
