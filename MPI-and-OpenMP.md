@@ -59,8 +59,8 @@ Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) 
 * #### `OMP_NTHREAD` &ensp; (&#8805;1; <1 &#8594; set to default) &ensp; [-1]
     * **Description:**
 Number of OpenMP threads associated with each MPI process.
-When enabling MPI, the default is set to the total number of CPU cores over
-the total number of MPI processes. When disabling MPI, the default
+When enabling MPI, the default is set to the ratio between the total number of CPU cores
+and the total number of MPI processes. When disabling MPI, the default
 is set to the maximum number of threads available, which can be controlled
 by the environment variable `OMP_NUM_THREADS`.
 Having `OMP_NTHREAD=1` is equivalent to disabling the OpenMP parallelization.
