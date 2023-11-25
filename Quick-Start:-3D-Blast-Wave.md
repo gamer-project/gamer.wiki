@@ -84,7 +84,7 @@ Input__Flag_Lohner  Input__Parameter  Input__TestProb  README  clean.sh  gamer  
 to set the total number of OpenMP threads per MPI process.
 The following example will launch 10 threads per process.
 ```
-OMP_NTHREAD      10      # number of OpenMP threads (<=0=auto -> omp_get_max_threads) [-1]
+OMP_NTHREAD      10      # number of OpenMP threads (<=0=auto) [-1]
 ```
 
 **Caution: see [[Hybrid MPI/OpenMP/GPU | MPI-and-OpenMP#hybrid-mpiopenmpgpu]]
