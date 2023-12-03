@@ -146,7 +146,7 @@ or a problem-specific function (for the latter, see
     * **Description:**
 Constraints on the timesteps of adjacent levels.
         * `1`: All levels must share the same timestep
-        * `2`: Timesteps of adjacent levels must differ by 2
+        * `2`: Timesteps of a parent level is fixed to be twice smaller than its parent level
         * `3`: No constraint (except that the timestep of a children level cannot be larger than that of a parent level)
     * **Restriction:**
 
