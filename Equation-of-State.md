@@ -4,6 +4,7 @@ compilation option [[EOS | Installation: Simulation-Options#EOS]].
 * [`EOS_GAMMA`](#EOS_GAMMA): constant-gamma EoS
 * [`EOS_ISOTHERMAL`](#EOS_ISOTHERMAL): isothermal EoS
 * [`EOS_COSMIC_RAY`](#EOS_COSMIC_RAY): cosmic-ray EoS
+* [`EOS_TAUBMATHEWS`](#EOS_TAUBMATHEWS): special relativistic EoS
 * [`EOS_USER`](#EOS_USER): user-specified EoS
 
 
@@ -21,6 +22,11 @@ An isothermal EoS with a constant sound speed set by
 A cosmic-ray EoS with an adiabatic index for fluid [[GAMMA | Hydro#gamma]]
 and an effective adiabatic index for cosmic rays [[GAMMA_CR | CosmicRay#gamma_cr]].
 Must enable [[COSMIC_RAY | Installation: Simulation-Options#COSMIC_RAY]].
+
+
+## EOS_TAUBMATHEWS
+A special relativistic EoS with a variable gamma by Taub 1948 and Mathews 1971.
+Must enable [[SRHD | Installation: Simulation-Options#SRHD]].
 
 
 ## EOS_USER
