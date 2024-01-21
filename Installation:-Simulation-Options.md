@@ -46,25 +46,26 @@ disabled). See the "Restriction" of each option carefully.**
 ### Physical Modules
 | Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
-| <a name="MODEL"></a> MODEL  | HYDRO<br>ELBDM | Physical models, where ELBDM is for &psi;DM | Must be set in any cases; ELBDM is not released yet |
-| <a name="GRAVITY"></a> GRAVITY | | Enable [[gravity\|Gravity]] | Must enable `SUPPORT_FFTW`; may need to set [[FFTW2/3_PATH\|Installation: External Libraries]] |
-| <a name="PARTICLE"></a> PARTICLE | | Enable [[particles\|Particles]] | Must enable `GRAVITY` or `TRACER` |
-| <a name="SUPPORT_GRACKLE"></a> SUPPORT_GRACKLE | | Enable [[GRACKLE\|Chemistry and Radiation]] | May need to set [[GRACKLE_PATH\|Installation: External Libraries]]; only support `EOS=EOS_GAMMA/EOS_COSMIC_RAY`; doesn't support `COMOVING` |
+| <a name="MODEL"></a> `MODEL`  | `HYDRO`<br>`ELBDM` | Physical models, where `ELBDM` is for &psi;DM | Must be set in any cases; `ELBDM` is not released yet |
+| <a name="GRAVITY"></a> `GRAVITY` | | Enable [[gravity\|Gravity]] | Must enable `SUPPORT_FFTW`; may need to set [[FFTW2/3_PATH\|Installation: External Libraries]] |
+| <a name="PARTICLE"></a> `PARTICLE` | | Enable [[particles\|Particles]] | Must enable `GRAVITY` or `TRACER` |
+| <a name="SUPPORT_GRACKLE"></a> `SUPPORT_GRACKLE` | | Enable [[GRACKLE\|Chemistry and Radiation]] | May need to set [[GRACKLE_PATH\|Installation: External Libraries]]; only support `EOS=EOS_GAMMA/EOS_COSMIC_RAY`; doesn't support `COMOVING` |
 
 ### Hydro Options
 -- see [[Hydro]] for the related runtime parameters and other settings
 
 | Option | Value | Description | Restriction |
 |:---:|:---:|---|---|
-| <a name="FLU_SCHEME"></a> FLU_SCHEME | RTVD<br>MHM<br>MHM_RP<br>CTU | Hydro schemes. RTVD: relaxing TVD; MHM: MUSCL-Hancock; MHM_RP: VL scheme; CTU: corner transport upwind | MHD only supports MHM, MHM_RP, and CTU |
+| <a name="FLU_SCHEME"></a> FLU_SCHEME | RTVD<br>MHM<br>MHM_RP<br>CTU | Hydro schemes. RTVD: relaxing TVD; MHM: MUSCL-Hancock; MHM_RP: VL scheme; CTU: corner transport upwind | `MHD` only supports `MHM`, `MHM_RP`, and `CTU`; `SRHD` only supports `MHM` and `MHM_RP`; `COSMIC_RAY` only supports `MHM_RP` |
 | <a name="LR_SCHEME"></a> LR_SCHEME | PLM<br>PPM | Spatial reconstruction. PLM: piecewise linear; PPM: piecewise parabolic | Useless for FLU_SCHEME=RTVD |
-| <a name="RSOLVER"></a> RSOLVER | EXACT<br>ROE<br>HLLE<br>HLLC<br>HLLD | Riemann solvers | Useless for FLU_SCHEME=RTVD; EXACT is experimental; pure hydrodynamics supports EXACT/ROE/HLLE/HLLC while MHD supports ROE/HLLE/HLLD |
+| <a name="RSOLVER"></a> RSOLVER | EXACT<br>ROE<br>HLLE<br>HLLC<br>HLLD | Riemann solvers | Useless for `FLU_SCHEME=RTVD`; `EXACT` is experimental; pure hydrodynamics supports `EXACT/ROE/HLLE/HLLC`; `MHD` supports `ROE/HLLE/HLLD`; `SRHD` and `COSMIC_RAY` support `HLLE/HLLC` |
 | <a name="DUAL_ENERGY"></a> DUAL_ENERGY | DE_ENPY | Enable dual energy formalism | Not supported for FLU_SCHEME=RTVD |
 | <a name="NCOMP_PASSIVE_USER"></a> NCOMP_PASSIVE_USER | &#8805; 0 | Number of user-defined passive scalars | See [[here\|Adding-New-Simulations#v-add-problem-specific-grid-fields-and-particle-attributes]] for details; not supported for FLU_SCHEME=RTVD |
 | <a name="MHD"></a> MHD | | Magnetohydrodynamics | |
+| <a name="SRHD"></a> SRHD | | Special relativistic hydrodynamics | Must adopt `EOS=EOS_TAUBMATHEWS` |
 | <a name="COSMIC_RAY"></a> COSMIC_RAY | | Cosmic rays | Must adopt `EOS=EOS_COSMIC_RAY` |
 | <a name="CR_DIFFUSION"></a> CR_DIFFUSION | | Cosmic-ray diffusion | Must enable both `COSMIC_RAY` and `MHD` |
-| <a name="EOS"></a> EOS | EOS_GAMMA<br>EOS_ISOTHERMAL<br>EOS_COSMIC_RAY<br>EOS_USER | [[Equation of state \|equation-of-state]] | The following options only support EOS_GAMMA: FLU_SCHEME=RTVD/CTU, RSOLVER=EXACT/ROE, COMOVING, DUAL_ENERGY; see also [BAROTROPIC_EOS](#BAROTROPIC_EOS) |
+| <a name="EOS"></a> EOS | EOS_GAMMA<br>EOS_ISOTHERMAL<br>EOS_COSMIC_RAY<br>EOS_TAUBMATHEWS<br>EOS_USER | [[Equation of state \|equation-of-state]] | The following options only support `EOS_GAMMA`: `FLU_SCHEME=RTVD/CTU`, `RSOLVER=EXACT/ROE`, `COMOVING`, `DUAL_ENERGY`; see also [BAROTROPIC_EOS](#BAROTROPIC_EOS) |
 | <a name="BAROTROPIC_EOS"></a> BAROTROPIC_EOS || Is [EOS](#EOS) barotropic? | Must be disabled for `EOS_GAMMA` and enabled for `EOS_ISOTHERMAL` |
 
 ### Gravity Options
