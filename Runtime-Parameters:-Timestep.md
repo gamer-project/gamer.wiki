@@ -13,6 +13,7 @@ Parameters described on this page:
 [DT__MAX](#DT__MAX), &nbsp;
 [DT__FLUID](#DT__FLUID), &nbsp;
 [DT__FLUID_INIT](#DT__FLUID_INIT), &nbsp;
+[DT__SPEED_OF_LIGHT](#DT__SPEED_OF_LIGHT), &nbsp;
 [DT__GRAVITY](#DT__GRAVITY), &nbsp;
 [DT__PARVEL](#DT__PARVEL), &nbsp;
 [DT__PARVEL_MAX](#DT__PARVEL_MAX), &nbsp;
@@ -63,6 +64,15 @@ CFL safety factor for the hydrodynamic solver _at the first step_. This could be
 useful when the first step requires a much smaller timestep.
     * **Restriction:**
 Useless for restart.
+
+<a name="DT__SPEED_OF_LIGHT"></a>
+* #### `DT__SPEED_OF_LIGHT` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Using the speed of light as the maximum information propagation speed for determining timesteps
+in special relativistic hydrodynamic simulations.
+    * **Restriction:**
+Only applicable when adopting the compilation option
+[[SRHD | Installation: Simulation-Options#SRHD]].
 
 <a name="DT__GRAVITY"></a>
 * #### `DT__GRAVITY` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [-1.0]
