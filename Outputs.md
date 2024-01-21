@@ -22,6 +22,17 @@ Parameters described on this page:
 [OPT__OUTPUT_POT](#OPT__OUTPUT_POT), &nbsp;
 [OPT__OUTPUT_PAR_DENS](#OPT__OUTPUT_PAR_DENS), &nbsp;
 [OPT__OUTPUT_CC_MAG](#OPT__OUTPUT_CC_MAG), &nbsp;
+[OPT__OUTPUT_PRES](#OPT__OUTPUT_PRES), &nbsp;
+[OPT__OUTPUT_TEMP](#OPT__OUTPUT_TEMP), &nbsp;
+[OPT__OUTPUT_ENTR](#OPT__OUTPUT_ENTR), &nbsp;
+[OPT__OUTPUT_CS](#OPT__OUTPUT_CS), &nbsp;
+[OPT__OUTPUT_DIVVEL](#OPT__OUTPUT_DIVVEL), &nbsp;
+[OPT__OUTPUT_MACH](#OPT__OUTPUT_MACH), &nbsp;
+[OPT__OUTPUT_DIVMAG](#OPT__OUTPUT_DIVMAG), &nbsp;
+[OPT__OUTPUT_LORENTZ](#OPT__OUTPUT_LORENTZ), &nbsp;
+[OPT__OUTPUT_3VELOCITY](#OPT__OUTPUT_3VELOCITY), &nbsp;
+[OPT__OUTPUT_ENTHALPY](#OPT__OUTPUT_ENTHALPY), &nbsp;
+[OPT__OUTPUT_USER_FIELD](#OPT__OUTPUT_USER_FIELD), &nbsp;
 [OPT__OUTPUT_MODE](#OPT__OUTPUT_MODE), &nbsp;
 [OPT__OUTPUT_RESTART](#OPT__OUTPUT_RESTART), &nbsp;
 [OUTPUT_STEP](#OUTPUT_STEP), &nbsp;
@@ -128,6 +139,74 @@ Only applicable when enabling [OPT__OUTPUT_TOTAL](#OPT__OUTPUT_TOTAL).
 Output the cell-centered magnetic field (**mandatory for yt analysis**).
     * **Restriction:**
 For [[MHD | Installation: Simulation-Options#MHD]] only.
+
+<a name="OPT__OUTPUT_PRES"></a>
+* #### `OPT__OUTPUT_PRES` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Output the gas pressure (or gas + cosmic-ray pressure when enabling
+[[COSMIC_RAY | Installation: Simulation-Options#COSMIC_RAY]]) on grids.
+Magnetic pressure is always excluded.
+    * **Restriction:**
+
+<a name="OPT__OUTPUT_TEMP"></a>
+* #### `OPT__OUTPUT_TEMP` &ensp; (0=off, 1=on) &ensp; [0 for HD, 1 for SRHD]
+    * **Description:**
+Output the gas temperature on grids.
+    * **Restriction:**
+
+<a name="OPT__OUTPUT_ENTR"></a>
+* #### `OPT__OUTPUT_ENTR` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Output the gas entropy on grids.
+    * **Restriction:**
+Mainly used by the gamma-law EoS.
+
+<a name="OPT__OUTPUT_CS"></a>
+* #### `OPT__OUTPUT_CS` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Output the sound speed on grids.
+    * **Restriction:**
+
+<a name="OPT__OUTPUT_DIVVEL"></a>
+* #### `OPT__OUTPUT_DIVVEL` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Output the divergence of gas velocity on grids.
+    * **Restriction:**
+
+<a name="OPT__OUTPUT_MACH"></a>
+* #### `OPT__OUTPUT_MACH` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Output the Mach number on grids.
+    * **Restriction:**
+
+<a name="OPT__OUTPUT_DIVMAG"></a>
+* #### `OPT__OUTPUT_DIVMAG` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Output $|\nabla \cdot B| \Delta h / |B|$, where $B$ is the magnetic field
+and $\Delta h$ is cell width.
+    * **Restriction:**
+For [[MHD | Installation: Simulation-Options#MHD]] only.
+
+<a name="OPT__OUTPUT_LORENTZ"></a>
+* #### `OPT__OUTPUT_LORENTZ` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Output the SRHD Lorentz factor on grids.
+    * **Restriction:**
+For [[SRHD | Installation: Simulation-Options#SRHD]] only.
+
+<a name="OPT__OUTPUT_3VELOCITY"></a>
+* #### `OPT__OUTPUT_3VELOCITY` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Output the SRHD three-velocity on grids.
+    * **Restriction:**
+For [[SRHD | Installation: Simulation-Options#SRHD]] only.
+
+<a name="OPT__OUTPUT_ENTHALPY"></a>
+* #### `OPT__OUTPUT_ENTHALPY` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Output the SRHD reduced enthalpy on grids.
+    * **Restriction:**
+For [[SRHD | Installation: Simulation-Options#SRHD]] only.
 
 <a name="OPT__OUTPUT_MODE"></a>
 * #### `OPT__OUTPUT_MODE` &ensp; (1=const step, 2=const dt, 3=dump table) &ensp; [none]
