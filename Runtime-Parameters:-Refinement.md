@@ -31,6 +31,7 @@ Parameters described on this page:
 [OPT__FLAG_RHO](#OPT__FLAG_RHO), &nbsp;
 [OPT__FLAG_RHO_GRADIENT](#OPT__FLAG_RHO_GRADIENT), &nbsp;
 [OPT__FLAG_PRES_GRADIENT](#OPT__FLAG_PRES_GRADIENT), &nbsp;
+[OPT__FLAG_LRTZ_GRADIENT](#OPT__FLAG_LRTZ_GRADIENT), &nbsp;
 [OPT__FLAG_VORTICITY](#OPT__FLAG_VORTICITY), &nbsp;
 [OPT__FLAG_JEANS](#OPT__FLAG_JEANS), &nbsp;
 [OPT__FLAG_CURRENT](#OPT__FLAG_CURRENT), &nbsp;
@@ -172,6 +173,18 @@ levels in the input file `Input__Flag_PresGradient` with the
 [[specific format | Runtime Parameters#input__flag_]].
 An example file can be found at `example/input/Input__Flag_PresGradient`.
     * **Restriction:**
+
+<a name="OPT__FLAG_LRTZ_GRADIENT"></a>
+* #### `OPT__FLAG_LRTZ_GRADIENT` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Refinement criterion: Lorentz factor gradient. See
+[OPT__FLAG_RHO_GRADIENT](#OPT__FLAG_RHO_GRADIENT) for the definition
+of normalized slope. Specify the refinement thresholds on different
+levels in the input file `Input__Flag_LrtzGradient` with the
+[[specific format | Runtime Parameters#input__flag_]].
+An example file can be found at `example/input/Input__Flag_LrtzGradient`.
+    * **Restriction:**
+Must compile with [[SRHD | Installation: Simulation-Options#SRHD]].
 
 <a name="OPT__FLAG_VORTICITY"></a>
 * #### `OPT__FLAG_VORTICITY` &ensp; (0=off, 1=on) &ensp; [0]
