@@ -11,7 +11,7 @@ It is recommended to first check [[Quick Start: 1D Shock Tube]].
 * [yt](http://yt-project.org)
 * [HDF5](https://support.hdfgroup.org/HDF5)
 
-2\. Edit the `Makefile` to validate the following settings.
+2\. **[Deprecated; use `configure.py` described below instead]**: Edit the `Makefile` to validate the following settings.
 See [[Installation]] for details.
 
 #### Simulation options:
