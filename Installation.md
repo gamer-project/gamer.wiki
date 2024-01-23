@@ -12,7 +12,7 @@ edit `Makefile` and set the following configurations directly:
 
 **Caution**: on macOS, we recommend using the GNU compiler and set
 [[RANDOM_NUMBER | Installation:-Simulation-Options#RANDOM_NUMBER]] to `RNG_CPP11`
-in the `Makefile`.
+in the `Makefile` (or via `--rng=RNG_CPP11` in `configure.py`).
 
 Compile the code by
 
