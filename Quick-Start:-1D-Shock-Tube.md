@@ -10,7 +10,7 @@ This page includes three demos:
 > cd src
 ```
 
-2\. Edit the `Makefile` to validate the following settings.
+2\. **[Deprecated; use `configure.py` described below instead]**: Edit the `Makefile` to validate the following settings.
 Note that we have enabled
 [[SERIAL | Installation:-Simulation-Options#SERIAL]]
 and disabled
@@ -118,7 +118,7 @@ Total Processing Time : 75.954923 s
 Next, we enable OpenMP for the same test problem.
 Repeat the steps above with the following modifications.
 
-1\. Enable
+1\. **[Deprecated]**: Enable
 [[OPENMP | Installation:-Simulation-Options#OPENMP]]
 in the `Makefile` and recompile the code.
 ``` makefile
@@ -196,7 +196,7 @@ To enable both GPU and OpenMP, repeat the steps in
 [CPU-only with OpenMP](#cpu-only-with-openmp) with the
 following modifications.
 
-1\. Edit the `Makefile` as described below and recompile the code.
+1\.  **[Deprecated]**: Edit the `Makefile` as described below and recompile the code.
 * Enable [[GPU | Installation:-Simulation-Options#GPU]].
 * Set [[GPU_ARCH | Installation:-Simulation-Options#GPU_ARCH]]
 to the GPU architecture in your system
