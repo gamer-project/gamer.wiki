@@ -47,7 +47,6 @@ Parameters described on this page:
 [MIN_DENS](#MIN_DENS), &nbsp;
 [MIN_PRES](#MIN_PRES), &nbsp;
 [MIN_EINT](#MIN_EINT), &nbsp;
-[OPT__CHECK_PRES_AFTER_FLU](#OPT__CHECK_PRES_AFTER_FLU), &nbsp;
 [OPT__LAST_RESORT_FLOOR](#OPT__LAST_RESORT_FLOOR), &nbsp;
 [JEANS_MIN_PRES](#JEANS_MIN_PRES), &nbsp;
 [JEANS_MIN_PRES_LEVEL](#JEANS_MIN_PRES_LEVEL), &nbsp;
@@ -300,14 +299,6 @@ Reset fluid variables during initialization. See [OPT__RESET_FLUID](#OPT__RESET_
     * **Description:**
 Do not evolve fluid variables at all. It can be useful for evolving particles
 in a static gravitational potential of fluid or wave dark matter.
-    * **Restriction:**
-
-<a name="OPT__CHECK_PRES_AFTER_FLU"></a>
-* #### `OPT__CHECK_PRES_AFTER_FLU` &ensp; (<0 &#8594; set to default, 0=off, 1=on) &ensp; [-1]
-    * **Description:**
-Check unphysical pressure at the end of the fluid solver. If it is off,
-the code will only check internal energy. This is particularly useful
-for a complicated equation of state.
     * **Restriction:**
 
 <a name="OPT__LAST_RESORT_FLOOR"></a>
