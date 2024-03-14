@@ -14,6 +14,7 @@ Parameters described on this page:
 [PAR_INIT](#PAR_INIT), &nbsp;
 [PAR_NPAR](#PAR_NPAR), &nbsp;
 [PAR_IC_FORMAT](#PAR_IC_FORMAT), &nbsp;
+[PAR_IC_FLOAT8](#PAR_IC_FLOAT8), &nbsp;
 [PAR_IC_MASS](#PAR_IC_MASS), &nbsp;
 [PAR_IC_TYPE](#PAR_IC_TYPE), &nbsp;
 [PAR_INTERP](#PAR_INTERP), &nbsp;
@@ -71,6 +72,12 @@ Data format of the particle initial condition file `PAR_IC` used by
 [PAR_INIT](#PAR_INIT)=3. See
 [[Setting IC from Files &#8212; Particles | Initial Conditions#IC-File-Particles]]
 for details.
+    * **Restriction:**
+
+<a name="PAR_IC_FLOAT8"></a>
+* #### `PAR_IC_FLOAT8` &ensp; (<0: same as [[FLOAT8 | Installation:-Simulation Options#FLOAT8]], 0=single precision, 1=double precision) &ensp; [-1]
+    * **Description:**
+Floating-point precision of the particle initial condition file `PAR_IC`.
     * **Restriction:**
 
 <a name="PAR_IC_MASS"></a>
