@@ -463,6 +463,7 @@ Parameters described on this page:
 [OPT__UM_IC_NLEVEL](#OPT__UM_IC_NLEVEL), &nbsp;
 [OPT__UM_IC_NVAR](#OPT__UM_IC_NVAR), &nbsp;
 [OPT__UM_IC_FORMAT](#OPT__UM_IC_FORMAT), &nbsp;
+[OPT__UM_IC_FLOAT8](#OPT__UM_IC_FLOAT8), &nbsp;
 [OPT__UM_IC_DOWNGRADE](#OPT__UM_IC_DOWNGRADE), &nbsp;
 [OPT__UM_IC_REFINE](#OPT__UM_IC_REFINE), &nbsp;
 [OPT__UM_IC_LOAD_NRANK](#OPT__UM_IC_LOAD_NRANK), &nbsp;
@@ -544,6 +545,12 @@ See [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
     * **Description:**
 Data format of the uniform-mesh initial condition file. See
 [Setting IC from Files &#8212; Grids](#IC-File-Grids) for details.
+    * **Restriction:**
+
+<a name="OPT__UM_IC_FLOAT8"></a>
+* #### `OPT__UM_IC_FLOAT8` &ensp; (<0: same as [[FLOAT8 | Installation:-Simulation Options#FLOAT8]], 0=single precision, 1=double precision) &ensp; [-1]
+    * **Description:**
+Floating-point precision of the uniform-mesh initial condition file.
     * **Restriction:**
 
 <a name="OPT__UM_IC_DOWNGRADE"></a>
