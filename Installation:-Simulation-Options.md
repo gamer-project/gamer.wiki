@@ -109,8 +109,7 @@ disabled). See the "Restriction" of each option carefully.**
 | <a name="GPU"></a> GPU | | Enable GPU acceleration | Must specify GPU_ARCH as well; may need to set [[CUDA_PATH\|Installation: External Libraries]] |
 | <a name="GPU_ARCH"></a> GPU_ARCH | FERMI<br>KEPLER<br>MAXWELL<br>PASCAL<br>VOLTA<br>TURING<br>AMPERE | GPU architecture (see [CUDA GPU list](https://developer.nvidia.com/cuda-gpus) and [CUDA compute capability](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability)) | Must enable GPU |
 | <a name="GAMER_DEBUG"></a> GAMER_DEBUG | | Run GAMER in a debug mode | |
-| <a name="BITWISE_REPRODUCIBILITY"></a> BITWISE_REPRODUCIBILITY | | Enable [[bitwise reproducibility\|Bitwise Reproducibility]]. It may deteriorate performance, especially for
- runs with a large number of particles. | |
+| <a name="BITWISE_REPRODUCIBILITY"></a> BITWISE_REPRODUCIBILITY | | Enable [[bitwise reproducibility\|Bitwise Reproducibility]]. It may deteriorate performance, especially for runs with a large number of particles. | |
 | <a name="TIMING"></a> TIMING | | Record the wall time of various GAMER routines in the file [[Record__Timing \| Simulation-Logs:-Record__Timing]] (recommended) |
 | <a name="TIMING_SOLVER"></a> TIMING_SOLVER | | Record the wall time of individual GPU solvers in the file [[Record__Timing \| Simulation-Logs:-Record__Timing]]. It will disable the CPU/GPU overlapping and thus deteriorate performance notably. | Must enable TIMING |
 | <a name="FLOAT8"></a> FLOAT8 | | Enable double precision floating-point accuracy. Note that it will have a serious impact on performance. | |
