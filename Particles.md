@@ -3,6 +3,7 @@
 
 Related options:
 [[PARTICLE | Installation: Simulation-Options#PARTICLE]], &nbsp;
+[[FLOAT8_PAR | Installation: Simulation-Options#FLOAT8_PAR]], &nbsp;
 [[STORE_PAR_ACC | Installation: Simulation-Options#STORE_PAR_ACC]], &nbsp;
 [[STAR_FORMATION | Installation: Simulation-Options#STAR_FORMATION]], &nbsp;
 [[PAR_NATT_USER | Installation: Simulation-Options#PAR_NATT_USER]] &nbsp;
@@ -75,7 +76,7 @@ for details.
     * **Restriction:**
 
 <a name="PAR_IC_FLOAT8"></a>
-* #### `PAR_IC_FLOAT8` &ensp; (<0: same as [[FLOAT8 | Installation:-Simulation Options#FLOAT8]], 0=single precision, 1=double precision) &ensp; [-1]
+* #### `PAR_IC_FLOAT8` &ensp; (<0: same as [[FLOAT8_PAR | Installation:-Simulation Options#FLOAT8_PAR]], 0=single precision, 1=double precision) &ensp; [-1]
     * **Description:**
 Floating-point precision of the particle initial condition file `PAR_IC`.
     * **Restriction:**
