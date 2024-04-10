@@ -8,6 +8,14 @@ Parameters described on this page:
 [OPT__RECORD_MEMORY](#OPT__RECORD_MEMORY), &nbsp;
 [OPT__RECORD_PERFORMANCE](#OPT__RECORD_PERFORMANCE), &nbsp;
 [OPT__MANUAL_CONTROL](#OPT__MANUAL_CONTROL), &nbsp;
+[OPT__RECORD_CENTER](#OPT__RECORD_CENTER), &nbsp;
+[COM_CEN_X](#COM_CEN_X), &nbsp;
+[COM_CEN_Y](#COM_CEN_Y), &nbsp;
+[COM_CEN_Z](#COM_CEN_Z), &nbsp;
+[COM_MAX_R](#COM_MAX_R), &nbsp;
+[COM_MIN_RHO](#COM_MIN_RHO), &nbsp;
+[COM_TOLERR_R](#COM_TOLERR_R), &nbsp;
+[COM_MAX_ITER](#COM_MAX_ITER), &nbsp;
 [OPT__RECORD_USER](#OPT__RECORD_USER), &nbsp;
 [OPT__OPTIMIZE_AGGRESSIVE](#OPT__OPTIMIZE_AGGRESSIVE), &nbsp;
 [OPT__SORT_PATCH_BY_LBIDX](#OPT__SORT_PATCH_BY_LBIDX), &nbsp;
@@ -104,6 +112,76 @@ Support enforcing data dump and/or terminating simulations during the runtime. S
 [[Terminating Simulations | Running-the-Code#terminating-simulations]]
 for details.
     * **Restriction:**
+
+<a name="OPT__RECORD_CENTER"></a>
+* #### `OPT__RECORD_CENTER` &ensp; (0=off, 1=on) &ensp; [0]
+    * **Description:**
+Record the position of maximum density, minimum potential, and center of mass in the file
+[[Record__Center | Simulation-Logs:-Record__Center]].
+    * **Restriction:**
+
+<a name="COM_CEN_X"></a>
+* #### `COM_CEN_X` &ensp; (within the simulation domain, if one of COM_CEN_X/Y/Z < 0 -> peak density position x) &ensp; [-1.0]
+    * **Description:**
+x coordinate as an initial guess for determining center of mass in the file
+[[Record__Center | Simulation-Logs:-Record__Center]].
+    * **Restriction:**
+Only work with the option
+[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
+
+<a name="COM_CEN_Y"></a>
+* #### `COM_CEN_Y` &ensp; (within the simulation domain, if one of COM_CEN_X/Y/Z < 0 -> peak density position y) &ensp; [-1.0]
+    * **Description:**
+y coordinate as an initial guess for determining center of mass in the file
+[[Record__Center | Simulation-Logs:-Record__Center]].
+    * **Restriction:**
+Only work with the option
+[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
+
+<a name="COM_CEN_Z"></a>
+* #### `COM_CEN_Z` &ensp; (within the simulation domain, if one of COM_CEN_X/Y/Z < 0 -> peak density position z) &ensp; [-1.0]
+    * **Description:**
+z coordinate as an initial guess for determining center of mass in the file
+[[Record__Center | Simulation-Logs:-Record__Center]].
+    * **Restriction:**
+Only work with the option
+[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
+
+<a name="COM_MAX_R"></a>
+* #### `COM_MAX_R` &ensp; (>0) &ensp; [-1.0]
+    * **Description:**
+maximum radius for determining center of mass in the file
+[[Record__Center | Simulation-Logs:-Record__Center]].
+    * **Restriction:**
+Only work with the option
+[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
+
+<a name="COM_MIN_RHO"></a>
+* #### `COM_MIN_RHO` &ensp; (>=0) &ensp; [-1.0]
+    * **Description:**
+minimum density for determining center of mass in the file
+[[Record__Center | Simulation-Logs:-Record__Center]].
+    * **Restriction:**
+Only work with the option
+[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
+
+<a name="COM_TOLERR_R"></a>
+* #### `COM_TOLERR_R` &ensp; (>0) &ensp; [-1.0]
+    * **Description:**
+maximum tolerated error of deviation in radius during the iterations of determining center of mass in the file
+[[Record__Center | Simulation-Logs:-Record__Center]].
+    * **Restriction:**
+Only work with the option
+[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
+
+<a name="COM_MAX_ITER"></a>
+* #### `COM_MAX_ITER` &ensp; (>=1) &ensp; [10]
+    * **Description:**
+maximum number of iterations for determining center of mass in the file
+[[Record__Center | Simulation-Logs:-Record__Center]].
+    * **Restriction:**
+Only work with the option
+[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
 
 <a name="OPT__RECORD_USER"></a>
 * #### `OPT__RECORD_USER` &ensp; (0=off, 1=on) &ensp; [0]

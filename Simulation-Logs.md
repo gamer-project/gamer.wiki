@@ -6,6 +6,7 @@ and runtime/compilation parameters. Click the filename for details.
 
 | Filename | Description | Option(s) |
 |:---|:---|:---|
+| [[Record__Center \| Simulation-Logs:-Record__Center]] | Position of maximum density, minimum potential, and center of mass | [[OPT__RECORD_CENTER \| Runtime Parameters:-Miscellaneous#OPT__RECORD_CENTER]] |
 | [[Record__Conservation \| Simulation-Logs:-Record__Conservation]] | Integrated values of conservative quantities | [[OPT__CK_CONSERVATION \| Runtime Parameters:-Miscellaneous#OPT__CK_CONSERVATION]] |
 | [[Record__Dump \| Simulation-Logs:-Record__Dump]] | Physical time of each data dump | [[ OPT__OUTPUT_TOTAL \| Outputs#OPT__OUTPUT_TOTAL ]], [[OPT__OUTPUT_PART \| Outputs#OPT__OUTPUT_PART]], [[OPT__OUTPUT_USER\| Outputs#OPT__OUTPUT_USER]] |
 | [[Record__LoadBalance \| Simulation-Logs:-Record__LoadBalance]] | Load-balancing estimation | [[OPT__RECORD_LOAD_BALANCE \| MPI and OpenMP#OPT__RECORD_LOAD_BALANCE]] |
