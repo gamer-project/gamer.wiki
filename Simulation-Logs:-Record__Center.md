@@ -15,29 +15,18 @@ Table format:
 * `Time`: physical time
 * `Step`: cumulative root-level updates
 * `MaxDens`: value of the maximum fluid density
-* `MaxDens_x`: x coordinate of the maximum fluid density position
-* `MaxDens_y`: y coordinate of the maximum fluid density position
-* `MaxDens_z`: z coordinate of the maximum fluid density position
+* `MaxDens_x/y/z`: x/y/z coordinate of the maximum fluid density position
 * `MaxParDens`: value of the maximum particle density
-* `MaxParDens_x`: x coordinate of the maximum particle density position
-* `MaxParDens_y`: y coordinate of the maximum particle density position
-* `MaxParDens_z`: z coordinate of the maximum particle density position
+* `MaxParDens_x/y/z`: x/y/z coordinate of the maximum particle density position
 * `MaxTotalDens`: value of the maximum fluid+particle density
-* `MaxTotalDens_x`: x coordinate of the maximum fluid+particle density position
-* `MaxTotalDens_y`: y coordinate of the maximum fluid+particle density position
-* `MaxTotalDens_z`: z coordinate of the maximum fluid+particle density position
+* `MaxTotalDens_x/y/z`: x/y/z coordinate of the maximum fluid+particle density position
 * `MinPote`: value of the minimum gravitational potential
-* `MinPote_x`: x coordinate of the minimum gravitational potential position
-* `MinPote_y`: y coordinate of the minimum gravitational potential position
-* `MinPote_z`: z coordinate of the minimum gravitational potential position
-* `MinPote_z`: z coordinate of the minimum gravitational potential position
-* `Final_NIter`: Total number of iterations for finding the center of mass (see also
+* `MinPote_x/y/z`: x/y/z coordinate of the minimum gravitational potential position
+* `Final_NIter`: total number of iterations for finding the center of mass (see also
 [[COM_MAX_ITER | Runtime-Parameters:-Miscellaneous#COM_MAX_ITER]])
 * `Final_dR`: distance of the center coordinates update in the last iteration for finding the center of mass (see also
 [[COM_TOLERR_R | Runtime-Parameters:-Miscellaneous#COM_TOLERR_R]])
-* `CoM_x`: x coordinate of the center of mass position
-* `CoM_y`: y coordinate of the center of mass position
-* `CoM_z`: z coordinate of the center of mass position (see also
+* `CoM_x/y/z`: x/y/z coordinate of the center of mass (see also
 [[COM_CEN_X | Runtime-Parameters:-Miscellaneous#COM_CEN_X]],
 [[COM_CEN_Y | Runtime-Parameters:-Miscellaneous#COM_CEN_Y]],
 [[COM_CEN_Z | Runtime-Parameters:-Miscellaneous#COM_CEN_Z]],
