@@ -121,67 +121,47 @@ Record the position of maximum density, minimum potential, and center of mass in
     * **Restriction:**
 
 <a name="COM_CEN_X"></a>
-* #### `COM_CEN_X` &ensp; (within the simulation domain, if one of COM_CEN_X/Y/Z < 0 -> peak density position x) &ensp; [-1.0]
+* #### `COM_CEN_X` &ensp; (within the simulation domain; if one of COM_CEN_X/Y/Z < 0.0 -> peak density position x) &ensp; [-1.0]
     * **Description:**
-x coordinate as an initial guess for determining center of mass in the file
-[[Record__Center | Simulation-Logs:-Record__Center]].
+x coordinate as an initial guess for determining the center of mass for [OPT__RECORD_CENTER](#OPT__RECORD_CENTER).
     * **Restriction:**
-Only work with the option
-[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
 
 <a name="COM_CEN_Y"></a>
-* #### `COM_CEN_Y` &ensp; (within the simulation domain, if one of COM_CEN_X/Y/Z < 0 -> peak density position y) &ensp; [-1.0]
+* #### `COM_CEN_Y` &ensp; (within the simulation domain; if one of COM_CEN_X/Y/Z < 0.0 -> peak density position y) &ensp; [-1.0]
     * **Description:**
-y coordinate as an initial guess for determining center of mass in the file
-[[Record__Center | Simulation-Logs:-Record__Center]].
+y coordinate as an initial guess for determining the center of mass for [OPT__RECORD_CENTER](#OPT__RECORD_CENTER).
     * **Restriction:**
-Only work with the option
-[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
 
 <a name="COM_CEN_Z"></a>
-* #### `COM_CEN_Z` &ensp; (within the simulation domain, if one of COM_CEN_X/Y/Z < 0 -> peak density position z) &ensp; [-1.0]
+* #### `COM_CEN_Z` &ensp; (within the simulation domain; if one of COM_CEN_X/Y/Z < 0.0 -> peak density position z) &ensp; [-1.0]
     * **Description:**
-z coordinate as an initial guess for determining center of mass in the file
-[[Record__Center | Simulation-Logs:-Record__Center]].
+z coordinate as an initial guess for determining the center of mass for [OPT__RECORD_CENTER](#OPT__RECORD_CENTER).
     * **Restriction:**
-Only work with the option
-[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
 
 <a name="COM_MAX_R"></a>
-* #### `COM_MAX_R` &ensp; (>0) &ensp; [-1.0]
+* #### `COM_MAX_R` &ensp; (>0.0; <0.0 &#8594; `__FLT_MAX__`) &ensp; [-1.0]
     * **Description:**
-maximum radius for determining center of mass in the file
-[[Record__Center | Simulation-Logs:-Record__Center]].
+Maximum radius for determining the center of mass for [OPT__RECORD_CENTER](#OPT__RECORD_CENTER).
     * **Restriction:**
-Only work with the option
-[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
 
 <a name="COM_MIN_RHO"></a>
-* #### `COM_MIN_RHO` &ensp; (>=0) &ensp; [-1.0]
+* #### `COM_MIN_RHO` &ensp; (&#8805;0.0) &ensp; [-1.0]
     * **Description:**
-minimum density for determining center of mass in the file
-[[Record__Center | Simulation-Logs:-Record__Center]].
+Minimum density for determining the center of mass for [OPT__RECORD_CENTER](#OPT__RECORD_CENTER).
     * **Restriction:**
-Only work with the option
-[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
 
 <a name="COM_TOLERR_R"></a>
-* #### `COM_TOLERR_R` &ensp; (>0) &ensp; [-1.0]
+* #### `COM_TOLERR_R` &ensp; (>0.0; <0.0 &#8594; maximum spatial resolution) &ensp; [-1.0]
     * **Description:**
-maximum tolerated error of deviation in radius during the iterations of determining center of mass in the file
-[[Record__Center | Simulation-Logs:-Record__Center]].
+Maximum tolerated error of deviation in distance during the iterations of determining the center of mass
+for [OPT__RECORD_CENTER](#OPT__RECORD_CENTER).
     * **Restriction:**
-Only work with the option
-[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
 
 <a name="COM_MAX_ITER"></a>
-* #### `COM_MAX_ITER` &ensp; (>=1) &ensp; [10]
+* #### `COM_MAX_ITER` &ensp; (&#8805;1) &ensp; [10]
     * **Description:**
-maximum number of iterations for determining center of mass in the file
-[[Record__Center | Simulation-Logs:-Record__Center]].
+Maximum number of iterations for determining the center of mass for [OPT__RECORD_CENTER](#OPT__RECORD_CENTER).
     * **Restriction:**
-Only work with the option
-[[OPT__RECORD_CENTER | Runtime-Parameters:-Miscellaneous#OPT__RECORD_CENTER]].
 
 <a name="OPT__RECORD_USER"></a>
 * #### `OPT__RECORD_USER` &ensp; (0=off, 1=on) &ensp; [0]
