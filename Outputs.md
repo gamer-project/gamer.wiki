@@ -119,7 +119,7 @@ Only output the base-level (i.e., root level) data for
     * **Restriction:**
 
 <a name="OPT__OUTPUT_POT"></a>
-* #### `OPT__OUTPUT_POT` &ensp; (0=off, 1=on) &ensp; [0]
+* #### `OPT__OUTPUT_POT` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
 Output the gravitational potential data on grids.
     * **Restriction:**
