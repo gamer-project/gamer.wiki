@@ -22,7 +22,7 @@ SIMU_OPTION += -DMODEL=HYDRO
 #SIMU_OPTION += -DSUPPORT_GRACKLE
 
 SIMU_OPTION += -DGPU
-SIMU_OPTION += -DGPU_ARCH=TURING
+SIMU_OPTION += -DGPU_COMPUTE_CAPABILITY=860
 #SIMU_OPTION += -DSERIAL
 SIMU_OPTION += -DLOAD_BALANCE=HILBERT
 SIMU_OPTION += -DOPENMP
@@ -30,7 +30,7 @@ SIMU_OPTION += -DSUPPORT_HDF5
 ```
 See step 1 in
 [[Quick Start: 1D Shock Tube -- Hybrid OpenMP/GPU | Quick-Start:-1D-Shock-Tube#hybrid-openmpgpu]]
-about how to set `GPU_ARCH`.
+about how to set `GPU_COMPUTE_CAPABILITY`.
 
 **Caution: to enable MPI, one must comment out `SIMU_OPTION += -DSERIAL` and set
 `SIMU_OPTION += -DLOAD_BALANCE=HILBERT`.**
@@ -51,11 +51,11 @@ Replace these paths with your local installation.
 
 **Update**: If you are using
 [configure.py](https://github.com/gamer-project/gamer/wiki/Installation%3A-Configure.py),
-you can first set `CUDA_PATH`, `MPI_PATH`, `HDF5_PATH`, and `CXX_MPI`
+you can first set `CUDA_PATH`, `MPI_PATH`, `HDF5_PATH`, `CXX_MPI`, and `GPU_COMPUTE_CAPABILITY`
 in your machine configuration file in `gamer/config/YOUR_MACHINE.config`
 and then generate a `Makefile` by
 ``` bash
-python configure.py --machine=YOUR_MACHINE --openmp=true --gpu=true --gpu_arch=TURING --mpi=true --hdf5=true
+python configure.py --machine=YOUR_MACHINE --openmp=true --gpu=true --mpi=true --hdf5=true
 ```
 
 3\. Compile the code.
