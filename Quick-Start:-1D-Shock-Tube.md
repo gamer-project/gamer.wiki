@@ -198,26 +198,23 @@ following modifications.
 
 1\.  **[Deprecated]**: Edit the `Makefile` as described below and recompile the code.
 * Enable [[GPU | Installation:-Simulation-Options#GPU]].
-* Set [[GPU_ARCH | Installation:-Simulation-Options#GPU_ARCH]]
-to the GPU architecture in your system
-(see [CUDA GPU list](https://developer.nvidia.com/cuda-gpus) and
-[CUDA compute capability](http://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html#compute-capability)).
-It supports various values such as `MAXWELL`, `PASCAL`, `TURING`, AND `AMPERE`.
+* Set [[GPU_COMPUTE_CAPABILITY | Installation:-Simulation-Options#GPU_COMPUTE_CAPABILITY]]
+to match the GPU on your system (e.g., `GPU_COMPUTE_CAPABILITY=890` for GeForce RTX 4090).
 * Set `CUDA_PATH` to the location of your CUDA installation.
 
 The following example assumes that the `TURING` architecture
 is adopted and CUDA is installed at `/usr/local/cuda`.
 ``` makefile
 SIMU_OPTION += -DGPU
-SIMU_OPTION += -DGPU_ARCH=TURING
+SIMU_OPTION += -DDGPU_COMPUTE_CAPABILITY=860
 
 CUDA_PATH   := /usr/local/cuda
 ```
 
 **Update**: If you are using
 [configure.py](https://github.com/gamer-project/gamer/wiki/Installation%3A-Configure.py),
-you can first set `CUDA_PATH` in your machine configuration file in `gamer/config/YOUR_MACHINE.config`
-and then add `--machine=YOUR_MACHINE --openmp=true --gpu=true --gpu_arch=TURING` when running `configure.py`.
+you can first set `CUDA_PATH` and `GPU_COMPUTE_CAPABILITY` in your machine configuration file in `gamer/config/YOUR_MACHINE.config`
+and then add `--machine=YOUR_MACHINE --openmp=true --gpu=true` when running `configure.py`.
 
 2\. Remove all old log and data files, if necessary.
 Run the code with the new executable.
