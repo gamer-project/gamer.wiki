@@ -5,7 +5,7 @@ To enable GPU:
     1. Turn on
 [[GPU | Installation: Simulation-Options#GPU]]
     2. Set
-[[GPU_ARCH | Installation: Simulation-Options#GPU_ARCH]]
+[[GPU_COMPUTE_CAPABILITY | Installation: Simulation-Options#GPU_COMPUTE_CAPABILITY]]
 according to the GPU architecture on your system
     3. Recompile the code with `make clean; make`
 
@@ -18,7 +18,7 @@ according to the GPU architecture on your system
 
 Related options:
 [[GPU | Installation: Simulation-Options#GPU]], &nbsp;
-[[GPU_ARCH | Installation: Simulation-Options#GPU_ARCH]] &nbsp;
+[[GPU_COMPUTE_CAPABILITY | Installation: Simulation-Options#GPU_COMPUTE_CAPABILITY]] &nbsp;
 
 
 ## Runtime Parameters
