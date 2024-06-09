@@ -27,7 +27,7 @@
 **Developer Guide**
    * [[ Adding Parameters | Adding-Parameters ]]
    * [[ AMR Structure | AMR-Structure ]]
-   * [[ ELBDM Hybrid Scheme | ELBDM Hybrid Scheme ]]
+   * [[ ELBDM Hybrid Scheme | ELBDM-Hybrid-Scheme ]]
    * [[ ELBDM Spectral Solver | ELBDM Spectral Solver ]]
    * [[ ELBDM Spectral Interpolation | ELBDM Spectral Interpolation ]]
    * [[ Style Guide | Style-Guide ]]
