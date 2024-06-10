@@ -110,7 +110,7 @@ it will be reset later depending on other configurations
 * For boolean options, 0=off and 1=on.
 
 * All dimensional variables must be set consistently with the adopted unit
-system (set by [[OPT__UNIT | Runtime Parameters:-Units#OPT__UNIT]]) unless otherwise specified.
+system (set by [[OPT__UNIT | Runtime-Parameters:-Units#OPT__UNIT]]) unless otherwise specified.
 
 * Parameter names are case sensitive.
 
