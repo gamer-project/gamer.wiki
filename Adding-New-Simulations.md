@@ -235,7 +235,7 @@ and get the field index. For example,
     void AddNewField_NewProblem()
     {
        if ( NewFieldIdx == Idx_Undefined )
-          NewFieldIdx = AddField( "NewFieldLabel", NORMALIZE_YES, INTERP_FRAC_YES );
+          NewFieldIdx = AddField( "NewFieldLabel", FIXUP_FLUX_YES, FIXUP_REST_YES, NORMALIZE_YES, INTERP_FRAC_YES );
     }
     ```
 
@@ -244,12 +244,21 @@ in the output files, and the field index `NewFieldIdx` can be used to
 access the field data (see the next step). The check `if ( NewFieldIdx == Idx_Undefined )`
 is just to avoid redundant assignments to the same field index variable.
 
-    The second parameter should be set to either `NORMALIZE_YES` or `NORMALIZE_NO`.
+    The second parameter should be set to either `FIXUP_FLUX_YES` or `FIXUP_FLUX_NO`.
+It controls whether or not to apply the flux fix-up operation to this field.
+Use `FIXUP_FLUX_YES` for a passively advected scalar to ensure mass conservation
+and `FIXUP_FLUX_NO` for other general-purpose fields.
+
+    The third parameter should be set to either `FIXUP_REST_YES` or `FIXUP_REST_NO`.
+Similar to the second parameter, it controls whether or not to apply the
+restriction fix-up operation to this field to ensure mass conservation.
+
+    The fourth parameter should be set to either `NORMALIZE_YES` or `NORMALIZE_NO`.
 It controls whether the new field will be renormalized by the total gas density
 after every update when enabling
 [[ OPT__NORMALIZE_PASSIVE | Hydro#OPT__NORMALIZE_PASSIVE ]].
 
-    The third parameter should be set to either `INTERP_FRAC_YES` or `INTERP_FRAC_NO`.
+    The fifth parameter should be set to either `INTERP_FRAC_YES` or `INTERP_FRAC_NO`.
 It controls whether the new field will be converted to mass fraction during interpolation
 when enabling
 [[ OPT__INT_FRAC_PASSIVE_LR | Hydro#OPT__INT_FRAC_PASSIVE_LR ]].
