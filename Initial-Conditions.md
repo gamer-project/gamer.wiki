@@ -363,7 +363,7 @@ in the regions satisfying any refinement criterion.
 
 A custom routine for assigning data to each cell from the loaded data
 can be specified using the function pointer
-[[Init_ByFile_User_Ptr | Adding-New-Simulations#initial-condition-by-file---grids]].
+[[Init_ByFile_User_Ptr | Adding-New-Simulations#initial-condition-from-files---grids]].
 
 The initial condition file `UM_IC` can be loaded concurrently by multiple
 MPI processes using [[OPT__UM_IC_LOAD_NRANK | Runtime-Parameters:-Initial-Conditions#OPT__UM_IC_LOAD_NRANK]].
@@ -452,7 +452,7 @@ For `PTYPE_TRACER`, one must also enable the compilation option
 
 A custom routine for assigning particle attributes from the loaded data
 can be specified using the function pointer
-[[Par_Init_ByFile_User_Ptr | Adding-New-Simulations#initial-condition-by-file---particles]].
+[[Par_Init_ByFile_User_Ptr | Adding-New-Simulations#initial-condition-from-files---particles]].
 
 Note that it is not required to adopt [[OPT__INIT | Runtime-Parameters:-Initial-Conditions#OPT__INIT]]=3 and
 [[PAR_INIT | Runtime-Parameters:-Particles#PAR_INIT]]=3 at the same time. In other words,
