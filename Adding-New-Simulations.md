@@ -8,8 +8,8 @@ Mandatory steps are marked by &#x1F4CC;.
 5. [Add Problem-specific Grid Fields and Particle Attributes](#v-add-problem-specific-grid-fields-and-particle-attributes)
 6. [Add Problem-specific Functionalities](#vi-add-problem-specific-functionalities)
    *  [Output](#output)
-   *  [Initial Condition by File - Grids](#initial-condition-by-file---grids)
-   *  [Initial Condition by File - Particles](#initial-condition-by-file---particles)
+   *  [Initial Condition from Files - Grids](#initial-condition-from-files---grids)
+   *  [Initial Condition from Files - Particles](#initial-condition-from-files---particles)
    *  [Work Before Output](#work-before-output)
    *  [Refinement Criteria](#refinement-criteria)
    *  [Work Before Refine](#work-before-refine)
@@ -382,9 +382,9 @@ Other user-specified functionalities such as refinement criteria and
 timestep constraints can be added in a similar way and are outlined below.
 
 
-### Initial Condition by File - Grids
+### Initial Condition from Files - Grids
 * **Description:**
-Provide a customized routine for [[Setting Grids' IC from Files | Initial-Conditions#IC-File-Grids]].
+Provide a custom routine for [[Setting IC from Files - Grids | Initial-Conditions#IC-File-Grids]].
 * **Prototype:**
 `void Init_ByFile_NewProblem( real fluid_out[], const real fluid_in[], const int nvar_in,
                               const double x, const double y, const double z, const double Time,
@@ -396,9 +396,9 @@ Provide a customized routine for [[Setting Grids' IC from Files | Initial-Condit
 * **Example:**
 `src/Init/Init_ByFile.cpp` &#8594; `Init_ByFile_Default()`
 
-### Initial Condition by File - Particles
+### Initial Condition from Files - Particles
 * **Description:**
-Provide a customized routine for [[Setting Particles' IC from Files | Initial-Conditions#IC-File-Particles]].
+Provide a custom routine for [[Setting IC from Files - Particles | Initial-Conditions#IC-File-Particles]].
 * **Prototype:**
 `void Par_Init_ByFile_NewProblem();`
 * **Function Pointer:**
