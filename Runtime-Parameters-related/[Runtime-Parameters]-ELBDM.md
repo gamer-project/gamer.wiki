@@ -27,23 +27,29 @@ Parameters described on this page:
 Parameters below are shown in the format: &ensp; **`Name` &ensp; (Valid Values) &ensp; [Default Value]**
 
 <a name="ELBDM_MASS"></a>
-* #### `ELBDM_MASS` &ensp; (>0) &ensp; [none]
+* #### `ELBDM_MASS` &ensp; (>0.0) &ensp; [none]
     * **Description:**
-Particle mass in ev/c^2.
-(Input unit is fixed even when [[OPT__UNIT | [Runtime-Parameters]-Units#OPT__UNIT]] or [[--comoving | [Installation]-Option-List#--comoving]] is on)
+Particle mass in $eV/c^2$.
+Note that the input unit is fixed regardless of whether
+[[OPT__UNIT | [Runtime-Parameters]-Units#OPT__UNIT]]
+or
+[[--comoving | [Installation]-Option-List#--comoving]]
+is enabled.
     * **Restriction:**
 
 <a name="ELBDM_PLANCK_CONST"></a>
-* #### `ELBDM_PLANCK_CONST` &ensp; (>0) &ensp; [conform to the unit system set by [[OPT__UNIT | [Runtime-Parameters]-Units#OPT__UNIT]] or [[--comoving | [Installation]-Option-List#--comoving]]]
+* #### `ELBDM_PLANCK_CONST` &ensp; (>0.0) &ensp; [conform to the unit system set by [[OPT__UNIT | [Runtime-Parameters]-Units#OPT__UNIT]] or [[--comoving | [Installation]-Option-List#--comoving]]]
     * **Description:**
-Reduced planck constant in g.cm^2/s^2.
+Reduced Planck constant in $g\ cm^2/s$.
     * **Restriction:**
-It will be overwritten by the default value when [[OPT__UNIT | [Runtime-Parameters]-Units#OPT__UNIT]] or [[--comoving | [Installation]-Option-List#--comoving]]
-is on; no default when [[OPT__UNIT | [Runtime-Parameters]-Units#OPT__UNIT]] and
-[[--comoving | [Installation]-Option-List#--comoving]] is off.
+The input value will be overwritten by the default value when
+[[OPT__UNIT | [Runtime-Parameters]-Units#OPT__UNIT]]
+or
+[[--comoving | [Installation]-Option-List#--comoving]]
+is enabled.
 
 <a name="ELBDM_LAMBDA"></a>
-* #### `ELBDM_LAMBDA` &ensp; (none) &ensp; [1]
+* #### `ELBDM_LAMBDA` &ensp; (none) &ensp; [1.0]
     * **Description:**
 Quartic self-interaction coefficient in ELBDM.
     * **Restriction:**
