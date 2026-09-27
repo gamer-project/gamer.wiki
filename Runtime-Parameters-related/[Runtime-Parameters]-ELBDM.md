@@ -18,6 +18,7 @@ Parameters described on this page:
 [ELBDM_FIRST_WAVE_LEVEL](#ELBDM_FIRST_WAVE_LEVEL), &nbsp;
 [ELBDM_RESCALE_MASS_ERROR](#ELBDM_RESCALE_MASS_ERROR), &nbsp;
 [ELBDM_RESCALE_MASS_STEPS](#ELBDM_RESCALE_MASS_STEPS), &nbsp;
+[OPT__INT_PHASE](#OPT__INT_PHASE), &nbsp;
 [OPT__RES_PHASE](#OPT__RES_PHASE), &nbsp;
 [SPEC_INT_TABLE_PATH](#SPEC_INT_TABLE_PATH), &nbsp;
 [SPEC_INT_XY_INSTEAD_DEPHA](#SPEC_INT_XY_INSTEAD_DEPHA), &nbsp;
@@ -136,11 +137,24 @@ See [ELBDM_RESCALE_MASS_ERROR](#ELBDM_RESCALE_MASS_ERROR).
     * **Restriction:**
 Only applicable when enabling [ELBDM_RESCALE_MASS_ERROR](#ELBDM_RESCALE_MASS_ERROR).
 
+<a name="OPT__INT_PHASE"></a>
+* #### `OPT__INT_PHASE` &ensp; (0=off, 1=on) &ensp; [1]
+    * **Description:**
+Perform data interpolation on the phase field rather than the wave function itself
+when both the parent and child patches are on wave levels.
+The interpolation scheme is determined by
+[[OPT__FLU_INT_SCHEME | [Runtime-Parameters]-Interpolation#OPT__FLU_INT_SCHEME]] and
+[[OPT__REF_FLU_INT_SCHEME | [Runtime-Parameters]-Interpolation#OPT__REF_FLU_INT_SCHEME]].
+See also [OPT__RES_PHASE](#OPT__RES_PHASE).
+    * **Restriction:**
+The "1D MinMod limiter" interpolation scheme is not supported.
+
 <a name="OPT__RES_PHASE"></a>
 * #### `OPT__RES_PHASE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
 Perform data restriction on the phase field rather than the wave function itself
 when both the parent and child patches are on wave levels.
+See also [OPT__INT_PHASE](#OPT__INT_PHASE).
     * **Restriction:**
 
 <a name="SPEC_INT_TABLE_PATH"></a>
