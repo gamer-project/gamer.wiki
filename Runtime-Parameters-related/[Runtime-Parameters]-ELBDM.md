@@ -181,7 +181,7 @@ Only applicable when enabling the compilation option
 and adopting [[Interpolation Scheme | [Runtime-Parameters]-Interpolation]]=8.
 
 <a name="SPEC_INT_VORTEX_THRESHOLD"></a>
-* #### `SPEC_INT_VORTEX_THRESHOLD` &ensp; (&#8805;0) &ensp; [0.1]
+* #### `SPEC_INT_VORTEX_THRESHOLD` &ensp; (&#8805;0.0) &ensp; [0.1]
     * **Description:**
 Vortex detection threshold for [SPEC_INT_XY_INSTEAD_DEPHA](#SPEC_INT_XY_INSTEAD_DEPHA),
 triggered when $\nabla^2 S\ dx^2 > \rm threshold$, indicating a significant phase jump.
