@@ -53,7 +53,7 @@ for the exact formulae.
 <a name="DT__FLUID_INIT"></a>
 * #### `DT__FLUID_INIT` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [[DT__FLUID](#DT__FLUID)]
     * **Description:**
-CFL safety factor for the hydrodynamic solver _at the first step_. This could be
+CFL safety factor for the hydrodynamic solver _at the first step_. This can be
 useful when the first step requires a much smaller timestep.
     * **Restriction:**
 Useless for restart.
@@ -168,12 +168,10 @@ Only applicable when adopting the compilation options
 <a name="DT__HYBRID_CFL_INIT"></a>
 * #### `DT__HYBRID_CFL_INIT` &ensp; (0 &#8804; input &#8804; 0.49; <0.0 &#8594; set to default) &ensp; [[DT__HYBRID_CFL](#DT__HYBRID_CFL)]
     * **Description:**
-CFL safety factor for the Hamilton-Jacobi equation _at the first step_. This could be
+The value of [DT__HYBRID_CFL](#DT__HYBRID_CFL) used for the first step. This can be
 useful when the first step requires a much smaller timestep.
-`DT__HYBRID_CFL_INIT` > 0.49 is unstable.
     * **Restriction:**
-Only applicable when adopting the compilation option
-[[--model | [Installation]-Option-List#--model]]=ELBDM and [[--elbdm_scheme | [Installation]-Option-List#--elbdm_scheme]]=HYBRID.
+See [DT__HYBRID_CFL](#DT__HYBRID_CFL).
 Useless for restart.
 
 <a name="DT__HYBRID_VELOCITY"></a>
