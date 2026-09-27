@@ -49,7 +49,7 @@ or
 is enabled.
 
 <a name="ELBDM_LAMBDA"></a>
-* #### `ELBDM_LAMBDA` &ensp; (none) &ensp; [1.0]
+* #### `ELBDM_LAMBDA` &ensp; (any floating value) &ensp; [1.0]
     * **Description:**
 Quartic self-interaction coefficient in ELBDM.
     * **Restriction:**
@@ -73,13 +73,13 @@ when [[--laplacian_four | [Installation]-Option-List#--laplacian_four]]
 is enabled (or disabled), respectively.
 
 <a name="ELBDM_TAYLOR3_AUTO"></a>
-* #### `ELBDM_TAYLOR3_AUTO` &ensp; (none) &ensp; [0]
+* #### `ELBDM_TAYLOR3_AUTO` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-If this parameter is set to 1, the code will automatically determine the coefficient
+Automatically determine
 [ELBDM_TAYLOR3_COEFF](#ELBDM_TAYLOR3_COEFF) to minimize the amplitude error
-for the smallest wavelength.
+at the smallest wavelength.
     * **Restriction:**
-Useless if [[ OPT__FREEZE_FLUID | [Runtime-Parameters]-Hydro#OPT__FREEZE_FLUID]] is on.
+Useless if [[OPT__FREEZE_FLUID | [Runtime-Parameters]-Hydro#OPT__FREEZE_FLUID]] is on.
 
 <a name="ELBDM_REMOVE_MOTION_CM"></a>
 * #### `ELBDM_REMOVE_MOTION_CM` &ensp; (0=none, 1=init, 2=every step) &ensp; [0]
