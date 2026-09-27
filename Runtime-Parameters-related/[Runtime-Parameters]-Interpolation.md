@@ -106,10 +106,12 @@ Interpolation scheme for computing the gravitational potential on the newly refi
 <a name="OPT__INT_PHASE"></a>
 * #### `OPT__INT_PHASE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-Enable phase interpolation (does not support MinMod-1D).
-The interpolation scheme follows `OPT__REF_FLU_INT_SCHEME`.
+Enable phase interpolation when interpolating the wave function. The interpolation scheme is determined by
+[OPT__FLU_INT_SCHEME](#OPT__FLU_INT_SCHEME) and
+[OPT__REF_FLU_INT_SCHEME](#OPT__REF_FLU_INT_SCHEME).
     * **Restriction:**
 For [[--model | [Installation]-Option-List#--model]]=ELBDM only.
+The "1D MinMod limiter" interpolation scheme is not supported.
 
 <a name="INT_MONO_COEFF"></a>
 * #### `INT_MONO_COEFF` &ensp; (1.0 &#8804; input &#8804; 4.0) &ensp; [2.0]
