@@ -175,24 +175,23 @@ See [DT__HYBRID_CFL](#DT__HYBRID_CFL).
 Useless for restart.
 
 <a name="DT__HYBRID_VELOCITY"></a>
-* #### `DT__HYBRID_VELOCITY` &ensp; (0 &#8804; input &#8804; 3.5; <0.0 &#8594; set to default) &ensp; [-1]
+* #### `DT__HYBRID_VELOCITY` &ensp; (0 &#8804; input &#8804; 3.5; <0.0 &#8594; set to default) &ensp; [-1.0]
     * **Description:**
-CFL safety factor for the Hamilton-Jacobi equation (refer to [DT__FLUID](#DT__FLUID) CFL) .
-The default value is 1.
-`DT__HYBRID_VELOCITY` > 3.5 is unstable.
+CFL safety factor for the velocity term in the Hamilton-Jacobi equation.
+See Eq. [23] in [Kunkel et al. 2025, ApJS, 279, 39](https://iopscience.iop.org/article/10.3847/1538-4365/addc59).
+The default value is 1.0.
     * **Restriction:**
-Only applicable when adopting the compilation option
+Only applicable when adopting the compilation options
 [[--model | [Installation]-Option-List#--model]]=ELBDM and [[--elbdm_scheme | [Installation]-Option-List#--elbdm_scheme]]=HYBRID.
+`DT__HYBRID_VELOCITY` > 3.5 is unstable.
 
 <a name="DT__HYBRID_VELOCITY_INIT"></a>
 * #### `DT__HYBRID_VELOCITY_INIT` &ensp; (0 &#8804; input &#8804; 3.5; <0.0 &#8594; set to default) &ensp; [[DT__HYBRID_VELOCITY](#DT__HYBRID_VELOCITY)]
     * **Description:**
-CFL safety factor for the Hamilton-Jacobi equation _at the first step_. This could be
+The value of [DT__HYBRID_VELOCITY](#DT__HYBRID_VELOCITY) used for the first step. This can be
 useful when the first step requires a much smaller timestep.
-`DT__HYBRID_VELOCITY_INIT` > 3.5 is unstable.
     * **Restriction:**
-Only applicable when adopting the compilation option
-[[--model | [Installation]-Option-List#--model]]=ELBDM and [[--elbdm_scheme | [Installation]-Option-List#--elbdm_scheme]]=HYBRID.
+See [DT__HYBRID_VELOCITY](#DT__HYBRID_VELOCITY).
 Useless for restart.
 
 <a name="OPT__DT_USER"></a>
