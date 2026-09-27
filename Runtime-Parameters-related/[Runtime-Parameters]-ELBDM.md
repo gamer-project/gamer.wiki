@@ -59,15 +59,18 @@ Only applicable when the compilation option
 <a name="ELBDM_TAYLOR3_COEFF"></a>
 * #### `ELBDM_TAYLOR3_COEFF` &ensp; (&#8805;0.125) &ensp; [1.0/6.0]
     * **Description:**
-Coefficient for the 3rd-order Taylor expansion of the wave function.
-Values below 0.125 are always unstable.
-Values &#8804; 1/6 become unstable if
-[[DT__FLUID | [Runtime-Parameters]-Timestep#DT__FLUID]] >
-$\sqrt{3}\pi/8$ or $\sqrt{27}\pi/32$ (when [[--laplacian_four | [Installation]-Option-List#--laplacian_four]] is enabled).
+Coefficient of the 3rd-order term in the Taylor expansion for the finite-difference wave solver.
     * **Restriction:**
 Only applicable when the compilation option
-[[--wave_scheme | [Installation]-Option-List#--wave_scheme]]=`FD`.
+[[--wave_scheme | [Installation]-Option-List#--wave_scheme]]=`FD`
+is enabled.
 Ignored if [ELBDM_TAYLOR3_AUTO](#ELBDM_TAYLOR3_AUTO) is enabled.
+Values &#8804; 0.125 are always unstable.
+Values &#8804; 1/6 are unstable if
+[[DT__FLUID | [Runtime-Parameters]-Timestep#DT__FLUID]] > $\sqrt{27}\pi/32$
+(or $\sqrt{3}\pi/8$)
+when [[--laplacian_four | [Installation]-Option-List#--laplacian_four]]
+is enabled (or disabled), respectively.
 
 <a name="ELBDM_TAYLOR3_AUTO"></a>
 * #### `ELBDM_TAYLOR3_AUTO` &ensp; (none) &ensp; [0]
