@@ -104,12 +104,12 @@ and periodic boundary conditions in all directions:
 <a name="ELBDM_MATCH_PHASE"></a>
 * #### `ELBDM_MATCH_PHASE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-Match child phases with father phases during data restriction.
+Match the child-patch phases with the parent-patch phases during data restriction.
     * **Restriction:**
 Only applicable when enabling the compilation option
 [[ --elbdm_scheme | [Installation]-Option-List#--elbdm_scheme]]=`HYBRID`.
 Requires [[ OPT__UM_IC_LEVEL | [Runtime-Parameters]-Initial-Conditions#OPT__UM_IC_LEVEL ]]
-&#8805; [ELBDM_FIRST_WAVE_LEVEL](#ELBDM_FIRST_WAVE_LEVEL).
+< [ELBDM_FIRST_WAVE_LEVEL](#ELBDM_FIRST_WAVE_LEVEL).
 
 <a name="ELBDM_FIRST_WAVE_LEVEL"></a>
 * #### `ELBDM_FIRST_WAVE_LEVEL` &ensp; (1 &#8804; input &#8804; [[ MAX_LEVEL | [Runtime-Parameters]-Refinement#MAX_LEVEL]]) &ensp; [none]
