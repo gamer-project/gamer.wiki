@@ -95,10 +95,10 @@ Not supported when
 <a name="ELBDM_BASE_SPECTRAL"></a>
 * #### `ELBDM_BASE_SPECTRAL` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Adopt the spectral method to evolve base-level wave function.
+Adopt the spectral method to evolve the base-level wave function.
     * **Restriction:**
 Requires [[--fftw | [Installation]-Option-List#--fftw]]=FFTW2/FFTW3
-and periodic boundary conditions for all directions:
+and periodic boundary conditions in all directions:
 [[OPT__BC_FLU | [Runtime-Parameters]-Hydro#OPT__BC_FLU_XM]]=1.
 
 <a name="ELBDM_MATCH_PHASE"></a>
