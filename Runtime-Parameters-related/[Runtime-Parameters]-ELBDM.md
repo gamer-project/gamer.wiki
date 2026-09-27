@@ -139,7 +139,8 @@ Only applicable when enabling [ELBDM_RESCALE_MASS_ERROR](#ELBDM_RESCALE_MASS_ERR
 <a name="OPT__RES_PHASE"></a>
 * #### `OPT__RES_PHASE` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Restriction on phase. (i.e., the averages of fine-grid data equal the coarse-grid data)
+Perform data restriction on the phase field rather than the wave function itself
+when both the parent and child patches are on wave levels.
     * **Restriction:**
 
 <a name="SPEC_INT_TABLE_PATH"></a>
