@@ -84,12 +84,13 @@ Useless if [[OPT__FREEZE_FLUID | [Runtime-Parameters]-Hydro#OPT__FREEZE_FLUID]] 
 <a name="ELBDM_REMOVE_MOTION_CM"></a>
 * #### `ELBDM_REMOVE_MOTION_CM` &ensp; (0=none, 1=init, 2=every step) &ensp; [0]
     * **Description:**
-Remove the motion of center-of-mass.
+Remove the center-of-mass velocity.
     * **Restriction:**
-Only applicable when enabled
-[[ OPT__CK_CONSERVATION | [Runtime-Parameters]-Miscellaneous#OPT__CK_CONSERVATION ]].
+Only applicable when
+[[OPT__CK_CONSERVATION | [Runtime-Parameters]-Miscellaneous#OPT__CK_CONSERVATION]]
+is enabled.
 Not supported when
-[[ --bitwise_reproducibility | [Installation]-Option-List#--bitwise_reproducibility ]]=true.
+[[--bitwise_reproducibility | [Installation]-Option-List#--bitwise_reproducibility]]=true.
 
 <a name="ELBDM_BASE_SPECTRAL"></a>
 * #### `ELBDM_BASE_SPECTRAL` &ensp; (0=off, 1=on) &ensp; [0]
