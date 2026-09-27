@@ -156,12 +156,14 @@ Only applicable when adopting the compilation option
 <a name="DT__HYBRID_CFL"></a>
 * #### `DT__HYBRID_CFL` &ensp; (0 &#8804; input &#8804; 0.49; <0.0 &#8594; set to default) &ensp; [-1.0]
     * **Description:**
-CFL safety factor for the Hamilton-Jacobi equation (refer to [DT__FLUID](#DT__FLUID) CFL) .
-The default value is set to 0.4, or 0.2 if [[--gravity | [Installation]-Option-List#--gravity]] is enabled.
-`DT__HYBRID_CFL` > 0.49 is unstable.
+CFL safety factor for the quantum-pressure term in the Hamilton-Jacobi equation.
+See Eq. [23] in [Kunkel et al. 2025, ApJS, 279, 39](https://iopscience.iop.org/article/10.3847/1538-4365/addc59).
+The default value is 0.2 when [[--gravity | [Installation]-Option-List#--gravity]] is enabled
+and 0.4 when it is disabled.
     * **Restriction:**
-Only applicable when adopting the compilation option
+Only applicable when adopting the compilation options
 [[--model | [Installation]-Option-List#--model]]=ELBDM and [[--elbdm_scheme | [Installation]-Option-List#--elbdm_scheme]]=HYBRID.
+`DT__HYBRID_CFL` > 0.49 is unstable.
 
 <a name="DT__HYBRID_CFL_INIT"></a>
 * #### `DT__HYBRID_CFL_INIT` &ensp; (0 &#8804; input &#8804; 0.49; <0.0 &#8594; set to default) &ensp; [[DT__HYBRID_CFL](#DT__HYBRID_CFL)]
