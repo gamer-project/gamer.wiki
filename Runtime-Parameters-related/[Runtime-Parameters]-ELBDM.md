@@ -104,7 +104,8 @@ and periodic boundary conditions in all directions:
 <a name="ELBDM_MATCH_PHASE"></a>
 * #### `ELBDM_MATCH_PHASE` &ensp; (0=off, 1=on) &ensp; [1]
     * **Description:**
-Match the child-patch phases with the parent-patch phases during data restriction.
+During data restriction, unwrap the average phases of child patches on a wave level
+to match the phases of their corresponding parent patches on a fluid level.
     * **Restriction:**
 Only applicable when enabling the compilation option
 [[ --elbdm_scheme | [Installation]-Option-List#--elbdm_scheme]]=`HYBRID`.
