@@ -122,17 +122,18 @@ Only applicable when enabling the compilation option
 <a name="ELBDM_RESCALE_MASS_ERROR"></a>
 * #### `ELBDM_RESCALE_MASS_ERROR` &ensp; (0=off, 1=on) &ensp; [0]
     * **Description:**
-Rescale total ELBDM mass to its initial value every [ELBDM_RESCALE_MASS_STEPS](#ELBDM_RESCALE_MASS_STEPS) of steps.
+Rescale the total ELBDM mass to its initial value every [ELBDM_RESCALE_MASS_STEPS](#ELBDM_RESCALE_MASS_STEPS) steps
+to ensure mass conservation.
     * **Restriction:**
-Only applicable when enabled
+Only applicable when enabling
 [[ OPT__CK_CONSERVATION | [Runtime-Parameters]-Miscellaneous#OPT__CK_CONSERVATION ]].
 
 <a name="ELBDM_RESCALE_MASS_STEPS"></a>
 * #### `ELBDM_RESCALE_MASS_STEPS` &ensp; (&#8805;1) &ensp; [100]
     * **Description:**
-Number of steps between two mass rescaling when [ELBDM_RESCALE_MASS_ERROR](#ELBDM_RESCALE_MASS_ERROR) is on.
+See [ELBDM_RESCALE_MASS_ERROR](#ELBDM_RESCALE_MASS_ERROR).
     * **Restriction:**
-Only applicable when [ELBDM_RESCALE_MASS_ERROR](#ELBDM_RESCALE_MASS_ERROR)=1.
+Only applicable when enabling [ELBDM_RESCALE_MASS_ERROR](#ELBDM_RESCALE_MASS_ERROR).
 
 <a name="OPT__RES_PHASE"></a>
 * #### `OPT__RES_PHASE` &ensp; (0=off, 1=on) &ensp; [0]
