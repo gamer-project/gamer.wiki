@@ -46,7 +46,7 @@ too large time-steps on lower levels.
 Courant–Friedrichs–Lewy (CFL) safety factor for the hydrodynamic solver.
 The default value and stable regime depend on the adopted
 [[fluid scheme | [Installation]-Option-List#--flu_scheme]].
-See Section 2.6, Eqs. [1-2] in the [GAMER-2 code paper](https://arxiv.org/abs/1712.07070)
+See Section 2.6, Eqs. [1-2] in the [GAMER-2 code paper](https://academic.oup.com/mnras/article/481/4/4815/5106358)
 for the exact formulae.
     * **Restriction:**
 
@@ -71,7 +71,7 @@ Only applicable when adopting the compilation option
 * #### `DT__GRAVITY` &ensp; (&#8805;0.0; <0.0 &#8594; set to default) &ensp; [-1.0]
     * **Description:**
 Safety factor when determining timestep from the gravitational acceleration of fluid.
-See Section 2.6, Eq. [3] in the [GAMER-2 code paper](https://arxiv.org/abs/1712.07070)
+See Section 2.6, Eq. [3] in the [GAMER-2 code paper](https://academic.oup.com/mnras/article/481/4/4815/5106358)
 for the exact formula.
     * **Restriction:**
 
@@ -79,7 +79,7 @@ for the exact formula.
 * #### `DT__PARVEL` &ensp; (&#8805;0.0) &ensp; [0.5]
     * **Description:**
 Safety factor when determining timestep from the particle velocity.
-See Section 2.6, Eq. [4] in the [GAMER-2 code paper](https://arxiv.org/abs/1712.07070)
+See Section 2.6, Eq. [4] in the [GAMER-2 code paper](https://academic.oup.com/mnras/article/481/4/4815/5106358)
 for the exact formula.
     * **Restriction:**
 
@@ -95,7 +95,7 @@ for which the timestep determined from the particle velocity is infinity.
 * #### `DT__PARACC` &ensp; (>0.0; &#8804;0.0 &#8594; off) &ensp; [0.5]
     * **Description:**
 Safety factor when determining timestep from the particle acceleration.
-See Section 2.6, Eq. [3] in the [GAMER-2 code paper](https://arxiv.org/abs/1712.07070)
+See Section 2.6, Eq. [3] in the [GAMER-2 code paper](https://academic.oup.com/mnras/article/481/4/4815/5106358)
 for the exact formula.
     * **Restriction:**
 Only applicable when adopting the compilation option
@@ -131,7 +131,7 @@ Only applicable when adopting the compilation option
     * **Description:**
 Allow timestep to _increase_ by `1.0+DT__SYNC_PARENT` to help synchronize
 with the parent level. See also Section 2.1 in the
-[GAMER-2 code paper](https://arxiv.org/abs/1712.07070) for more details
+[GAMER-2 code paper](https://academic.oup.com/mnras/article/481/4/4815/5106358) for more details
     * **Restriction:**
 For [OPT__DT_LEVEL](#OPT__DT_LEVEL)=3 only.
 
@@ -140,7 +140,7 @@ For [OPT__DT_LEVEL](#OPT__DT_LEVEL)=3 only.
     * **Description:**
 Allow timestep to _decrease_ by `1.0+DT__SYNC_CHILDREN_LV` to help synchronize
 with the children level. See also Section 2.1 in the
-[GAMER-2 code paper](https://arxiv.org/abs/1712.07070) for more details
+[GAMER-2 code paper](https://academic.oup.com/mnras/article/481/4/4815/5106358) for more details
     * **Restriction:**
 For [OPT__DT_LEVEL](#OPT__DT_LEVEL)=3 only.
 
@@ -154,7 +154,7 @@ Only applicable when adopting the compilation option
 [[--model | [Installation]-Option-List#--model]]=ELBDM.
 
 <a name="DT__HYBRID_CFL"></a>
-* #### `DT__HYBRID_CFL` &ensp; (0 &#8804; input &#8804; 0.49; <0.0 &#8594; set to default) &ensp; [-1]
+* #### `DT__HYBRID_CFL` &ensp; (0 &#8804; input &#8804; 0.49; <0.0 &#8594; set to default) &ensp; [-1.0]
     * **Description:**
 CFL safety factor for the Hamilton-Jacobi equation (refer to [DT__FLUID](#DT__FLUID) CFL) .
 The default value is set to 0.4, or 0.2 if [[--gravity | [Installation]-Option-List#--gravity]] is enabled.
