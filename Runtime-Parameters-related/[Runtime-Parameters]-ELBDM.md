@@ -53,7 +53,8 @@ is enabled.
     * **Description:**
 Quartic self-interaction coefficient in ELBDM.
     * **Restriction:**
-[[--self_interaction | [Installation]-Option-List#--self_interaction]] must be enabled during compilation.
+Only applicable when the compilation option
+[[--self_interaction | [Installation]-Option-List#--self_interaction]] is enabled.
 
 <a name="ELBDM_TAYLOR3_COEFF"></a>
 * #### `ELBDM_TAYLOR3_COEFF` &ensp; (&#8805;0.125) &ensp; [1.0/6.0]
