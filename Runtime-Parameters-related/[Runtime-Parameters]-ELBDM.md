@@ -160,9 +160,9 @@ See also [OPT__INT_PHASE](#OPT__INT_PHASE).
 <a name="SPEC_INT_TABLE_PATH"></a>
 * #### `SPEC_INT_TABLE_PATH` &ensp; (none) &ensp; [none]
     * **Description:**
-Path to the table of the spectral interpolation.
+Path to the spectral interpolation table.
 See [[ELBDM Spectral Interpolation | [ELBDM]-Spectral-Interpolation]] for details.
-Table download script is available at
+A script for downloading the table is available at
 `example/test_problem/ELBDM/LSS_Hybrid/download_spectral_interpolation_tables.sh`.
     * **Restriction:**
 Only applicable when enabling the compilation option
@@ -174,7 +174,7 @@ and adopting [[Interpolation Scheme | [Runtime-Parameters]-Interpolation]]=8.
     * **Description:**
 Interpolate x and y (real and imaginary parts in current implementation) around vortices
 instead of density and phase for the spectral interpolation,
-which has the advantage of being well-defined across vortices
+which has the advantage of being well-defined across vortices.
     * **Restriction:**
 Only applicable when enabling the compilation option
 [[--spectral_interpolation | [Installation]-Option-List#--spectral_interpolation]]
@@ -184,7 +184,7 @@ and adopting [[Interpolation Scheme | [Runtime-Parameters]-Interpolation]]=8.
 * #### `SPEC_INT_VORTEX_THRESHOLD` &ensp; (&#8805;0) &ensp; [0.1]
     * **Description:**
 Vortex detection threshold for [SPEC_INT_XY_INSTEAD_DEPHA](#SPEC_INT_XY_INSTEAD_DEPHA),
-triggered when Lap(S) * dx**2 > threshold, indicating a significant phase jump.
+triggered when $\nabla^2 S\ dx^2 > \rm threshold$, indicating a significant phase jump.
     * **Restriction:**
 Only applicable when enabling the compilation option
 [[--spectral_interpolation | [Installation]-Option-List#--spectral_interpolation]]
@@ -193,7 +193,7 @@ and adopting [[Interpolation Scheme | [Runtime-Parameters]-Interpolation]]=8.
 <a name="SPEC_INT_GHOST_BOUNDARY"></a>
 * #### `SPEC_INT_GHOST_BOUNDARY` &ensp; (&#8805;1) &ensp; [4]
     * **Description:**
-Ghost boundary size for spectral interpolation.
+Ghost boundary size for the spectral interpolation.
     * **Restriction:**
 Only applicable when enabling the compilation option
 [[--spectral_interpolation | [Installation]-Option-List#--spectral_interpolation]]
